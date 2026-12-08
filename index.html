@@ -184,7 +184,7 @@
     <div style="padding: 0 20px;">
       <h1 style="font-family:'Syne'; font-size: 26px; margin-bottom: 20px; font-weight: 800;">Settings</h1>
       <div class="result-item"><strong>Auto-Domain Engine</strong><span id="setting-domains" style="color:#fff;">Loading...</span></div>
-      <div class="result-item"><strong>App Version</strong><span>v7.0 Perfect Search</span></div>
+      <div class="result-item"><strong>App Version</strong><span>v7.2 (Perfect Setup)</span></div>
     </div>
   </div>
 
@@ -236,6 +236,7 @@
     const IMG_BASE = 'https://image.tmdb.org/t/p/w500';
     const BG_BASE = 'https://image.tmdb.org/t/p/original';
 
+    // Original Working 16 Sites (CinemaOS included, Sinot/Movieslink removed)
     const defaultSites = [
       { name: "MovieLinkBD", base: "https://serjy4.movielinkbd.de", path: "/?s=", type: "wp", cat: "bengali" },
       { name: "RogMovies", base: "https://rogmovies.beauty", path: "/?s=", type: "wp", cat: "hindi" },
@@ -252,9 +253,7 @@
       { name: "SonixHub", base: "https://sonixhub.net", path: "/search?q=", type: "ott", cat: "drama" },
       { name: "Yoflix", base: "https://yupflix.org", path: "/search?q=", type: "ott", cat: "comedy" },
       { name: "Movy", base: "https://www.movy.sx", path: "", type: "copy", cat: "top" },
-      { name: "Cinejoy", base: "https://cinejoy.pk", path: "", type: "copy", cat: "new" },
-      { name: "Sinot", base: "https://sinot.com", path: "/?s=", type: "wp", cat: "trending" },
-      { name: "Movieslink.pd", base: "https://movieslink.pd", path: "/?s=", type: "wp", cat: "bengali" }
+      { name: "Cinejoy", base: "https://cinejoy.pk", path: "", type: "copy", cat: "new" }
     ];
 
     let sites = defaultSites;
@@ -267,7 +266,9 @@
       try {
         const res = await fetch('domains.json?t=' + Date.now());
         if (res.ok) {
-          sites = await res.json();
+          let loadedSites = await res.json();
+          // Safely remove ONLY Sinot and Movieslink.pd if they exist in the JSON
+          sites = loadedSites.filter(s => s.name !== 'Sinot' && s.name !== 'Movieslink.pd');
           document.getElementById('setting-domains').innerText = `${sites.length} Sites Connected`;
           renderProviders();
         }
@@ -441,7 +442,6 @@
       document.getElementById('sheet-overlay').classList.remove('active');
     }
 
-    // --- SMART URL BUILDER (Fixes all 404s and Homepage redirects) ---
     function buildSearchUrl(site, query) {
       const q = encodeURIComponent(query).replace(/%20/g, '+');
       
@@ -504,7 +504,6 @@
 
     function handleEnterSearch(e) { if (e.key === 'Enter') executeSearch(); }
 
-    // --- SMART GLOBAL SEARCH ---
     function executeSearch() {
       const q = document.getElementById('search-input').value.trim();
       if (!q) return;
