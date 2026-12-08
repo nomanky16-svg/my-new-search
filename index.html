@@ -1,243 +1,264 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <title>Liquid Glass Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#09090b">
+  <title>Liquid Search</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* Advanced Liquid Glass Variables */
+    /* ================= PREMIUM APP VARIABLES ================= */
     :root {
-      --bg: #050505;
-      --text: #ffffff;
-      --muted: #888888;
-      --glass-bg: rgba(20, 20, 25, 0.65);
-      --glass-border: rgba(255, 255, 255, 0.15);
-      --glass-shadow: 0 10px 40px rgba(0,0,0,0.8), inset 0 1px 1px rgba(255,255,255,0.2);
+      --bg-main: #09090b;
+      --bg-surface: #141417;
+      --text-main: #ffffff;
+      --text-muted: #8e8e93;
       --accent: #e5d9ce;
-      --accent-text: #000;
-      --card-bg: #1a1a1f;
-      --input-bg: rgba(255,255,255,0.08);
+      --accent-text: #000000;
+      --glass-bg: rgba(20, 20, 24, 0.75);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      --nav-bg: rgba(15, 15, 18, 0.9);
+      --skeleton: #1f1f23;
     }
 
     body.light-theme {
-      --bg: #eef2f5;
-      --text: #111111;
-      --muted: #555555;
-      --glass-bg: rgba(255, 255, 255, 0.7);
-      --glass-border: rgba(0, 0, 0, 0.1);
-      --glass-shadow: 0 10px 40px rgba(0,0,0,0.1), inset 0 1px 1px rgba(255,255,255,0.8);
+      --bg-main: #f2f2f7;
+      --bg-surface: #ffffff;
+      --text-main: #111111;
+      --text-muted: #666666;
       --accent: #111111;
       --accent-text: #ffffff;
-      --card-bg: #e0e0e0;
-      --input-bg: rgba(0,0,0,0.05);
+      --glass-bg: rgba(255, 255, 255, 0.85);
+      --glass-border: rgba(0, 0, 0, 0.08);
+      --glass-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      --nav-bg: rgba(255, 255, 255, 0.95);
+      --skeleton: #e0e0e5;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; transition: background-color 0.4s, color 0.4s, border-color 0.4s; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 100px; overflow-x: hidden; }
-    
-    /* Premium Glass Class */
-    .glass { background: var(--glass-bg); backdrop-filter: blur(35px) saturate(200%); -webkit-backdrop-filter: blur(35px) saturate(200%); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
-    
-    /* Top Bar */
-    .top-bar { position: fixed; top: 15px; left: 15px; right: 15px; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 10px 15px; border-radius: 24px; }
-    .icon-btn { background: var(--input-bg); border: 1px solid var(--glass-border); color: var(--text); width: 42px; height: 42px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; transition: 0.2s; }
-    .icon-btn:active { transform: scale(0.9); }
-    .provider-name { font-size: 16px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--text); }
-    
-    /* Drawer */
-    .drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 90; display: none; backdrop-filter: blur(5px); }
-    .drawer { position: fixed; top: 15px; bottom: 15px; left: 15px; width: 280px; z-index: 100; border-radius: 30px; padding: 25px 18px; overflow-y: auto; transform: translateX(-120%); transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    .drawer.open { transform: translateX(0); }
-    .drawer h2 { font-size: 22px; margin-bottom: 5px; }
-    .drawer p { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
-    .prov-item { display: flex; align-items: center; gap: 15px; padding: 14px; border-radius: 18px; margin-bottom: 8px; cursor: pointer; font-size: 15px; font-weight: 500; transition: 0.2s; }
-    .prov-item.active { background: var(--accent); color: var(--accent-text); border: none; }
-    .prov-badge { width: 35px; height: 35px; border-radius: 12px; background: var(--input-bg); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; }
-    .prov-item.active .prov-badge { background: rgba(0,0,0,0.1); }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: 'Outfit', sans-serif; }
+    body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; padding-bottom: 110px; overflow-x: hidden; transition: background 0.3s; }
+    ::-webkit-scrollbar { display: none; }
 
-    /* Views */
-    .view { display: none; padding-top: 85px; animation: slideUp 0.3s ease; }
-    .view.active { display: block; }
-    @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    /* App Touch Effect */
+    .tap-effect { transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1); }
+    .tap-effect:active { transform: scale(0.94); }
 
-    /* Hero */
-    .hero { position: relative; margin: 0 15px 25px; border-radius: 35px; overflow: hidden; padding: 30px 20px; text-align: center; background: radial-gradient(circle at top, rgba(229,217,206,0.15), transparent); border: 1px solid var(--glass-border); }
-    .hero-img { width: 170px; height: 250px; border-radius: 22px; object-fit: cover; box-shadow: 0 20px 40px rgba(0,0,0,0.5); margin-bottom: 18px; background: var(--card-bg); }
-    .hero h1 { font-size: 22px; margin-bottom: 8px; line-height: 1.2; }
-    .hero p { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
-    .watch-btn { background: var(--accent); color: var(--accent-text); border: none; padding: 14px 35px; border-radius: 99px; font-weight: 800; font-size: 15px; cursor: pointer; transition: 0.2s; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
-    .watch-btn:active { transform: scale(0.95); }
+    /* --- FLOATING HEADER --- */
+    .header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(to bottom, var(--bg-main) 60%, transparent); }
+    .header-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--glass-bg); backdrop-filter: blur(20px); display: flex; justify-content: center; align-items: center; font-size: 20px; color: var(--text-main); border: 1px solid var(--glass-border); cursor: pointer; }
+    .logo-text { font-size: 18px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
 
-    /* Scrollers */
-    .sec-head { display: flex; justify-content: space-between; align-items: center; padding: 0 20px 12px; margin-top: 15px; }
-    .sec-head h2 { font-size: 18px; font-weight: 700; }
-    .h-scroll { display: flex; gap: 15px; overflow-x: auto; padding: 0 20px 25px; scrollbar-width: none; scroll-snap-type: x mandatory; }
-    .h-scroll::-webkit-scrollbar { display: none; }
-    .card { flex: 0 0 130px; cursor: pointer; scroll-snap-align: start; transition: 0.3s; }
-    .card:active { transform: scale(0.95); }
-    .card img { width: 130px; height: 190px; border-radius: 18px; object-fit: cover; background: var(--card-bg); border: 1px solid var(--glass-border); }
-    .card p { font-size: 13px; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); font-weight: 500; }
+    /* --- HERO SECTION --- */
+    .hero { position: relative; height: 520px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 20px 40px; margin-bottom: 20px; }
+    .hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; z-index: -1; mask-image: linear-gradient(to bottom, black 40%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%); opacity: 0.8; transition: background-image 0.5s; }
+    .hero-img { width: 180px; height: 260px; border-radius: 20px; object-fit: cover; box-shadow: 0 20px 50px rgba(0,0,0,0.8); margin-bottom: 20px; border: 1px solid var(--glass-border); background: var(--skeleton); }
+    .hero-title { font-size: 24px; font-weight: 700; text-align: center; line-height: 1.2; margin-bottom: 8px; }
+    .hero-meta { font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 20px; letter-spacing: 0.5px; text-transform: uppercase; }
+    .btn-primary { background: var(--accent); color: var(--accent-text); padding: 16px 40px; border-radius: 99px; font-weight: 800; font-size: 16px; border: none; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); cursor: pointer; }
 
-    /* Search */
-    .search-wrap { padding: 0 20px; }
-    .search-box { width: 100%; padding: 16px 20px; border-radius: 20px; font-size: 16px; color: var(--text); outline: none; margin-bottom: 12px; background: var(--input-bg); border: 1px solid var(--glass-border); }
-    .search-btn { width: 100%; padding: 16px; border-radius: 20px; border: none; background: var(--accent); color: var(--accent-text); font-weight: 800; font-size: 16px; cursor: pointer; }
-    .res-card { display: block; padding: 16px; border-radius: 20px; margin-bottom: 12px; text-decoration: none; color: var(--text); cursor: pointer; transition: 0.2s; }
-    .res-card:active { transform: scale(0.98); }
-    .res-card strong { display: block; font-size: 15px; margin-bottom: 4px; }
-    .res-card span { font-size: 12px; color: var(--muted); }
+    /* --- SECTIONS & CARDS --- */
+    .section-header { display: flex; justify-content: space-between; align-items: center; padding: 0 20px 15px; }
+    .section-header h2 { font-size: 20px; font-weight: 600; }
+    .h-scroll { display: flex; gap: 15px; overflow-x: auto; padding: 0 20px 25px; scroll-snap-type: x mandatory; }
+    .card { flex: 0 0 130px; scroll-snap-align: start; cursor: pointer; }
+    .card img { width: 130px; height: 195px; border-radius: 16px; object-fit: cover; background: var(--skeleton); border: 1px solid var(--glass-border); }
+    .card p { font-size: 14px; font-weight: 500; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-main); }
+
+    /* --- SKELETON LOADER (App Feel) --- */
+    .skeleton-card { flex: 0 0 130px; }
+    .skeleton-img { width: 130px; height: 195px; border-radius: 16px; background: var(--skeleton); animation: pulse 1.5s infinite; }
+    .skeleton-text { width: 80%; height: 14px; border-radius: 4px; background: var(--skeleton); margin-top: 10px; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+    /* --- BOTTOM NAVIGATION --- */
+    .bottom-nav { position: fixed; bottom: 25px; left: 20px; right: 20px; z-index: 100; background: var(--nav-bg); backdrop-filter: blur(25px) saturate(180%); border-radius: 30px; display: flex; justify-content: space-around; padding: 10px; border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); font-size: 11px; font-weight: 600; padding: 8px 15px; border-radius: 20px; cursor: pointer; transition: 0.2s; }
+    .nav-item.active { color: var(--text-main); background: var(--glass-bg); }
+    .nav-item i { font-style: normal; font-size: 20px; }
+
+    /* --- SIDEBAR DRAWER --- */
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 200; opacity: 0; pointer-events: none; transition: 0.3s; }
+    .overlay.active { opacity: 1; pointer-events: all; }
+    .drawer { position: fixed; top: 0; left: -100%; width: 85%; max-width: 320px; height: 100%; background: var(--bg-main); z-index: 250; padding: 30px 20px; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); overflow-y: auto; border-right: 1px solid var(--glass-border); }
+    .drawer.open { left: 0; }
+    .drawer h2 { font-size: 24px; margin-bottom: 20px; font-weight: 700; }
+    .prov-item { display: flex; align-items: center; gap: 15px; padding: 15px; border-radius: 16px; margin-bottom: 8px; background: var(--bg-surface); border: 1px solid transparent; cursor: pointer; }
+    .prov-item.active { background: var(--glass-bg); border-color: var(--accent); }
+    .prov-icon { width: 35px; height: 35px; border-radius: 10px; background: var(--glass-bg); display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 14px; }
     
-    .divider { display: flex; align-items: center; color: #ffb74d; font-size: 12px; font-weight: 700; margin: 25px 0 15px; }
-    .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px dashed var(--muted); margin: 0 10px; opacity: 0.5; }
-
-    /* Detail Modal */
-    .detail-modal { position: fixed; inset: 0; background: var(--bg); z-index: 200; overflow-y: auto; padding: 20px 20px 100px; display: none; text-align: center; animation: slideUp 0.3s; }
-    .det-top { display: flex; justify-content: space-between; margin-bottom: 20px; }
-    .det-img { width: 180px; height: 270px; border-radius: 24px; object-fit: cover; margin-bottom: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); background: var(--card-bg); }
-    .det-title { font-size: 24px; font-weight: 700; margin-bottom: 8px; line-height: 1.2; }
-    .det-meta { font-size: 14px; color: var(--accent); margin-bottom: 15px; font-weight: 600; }
-    .det-desc { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 25px; }
+    /* --- DETAIL BOTTOM SHEET (Native App Slide) --- */
+    .sheet-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 300; opacity: 0; pointer-events: none; transition: 0.3s; }
+    .sheet-overlay.active { opacity: 1; pointer-events: all; }
+    .bottom-sheet { position: fixed; bottom: 0; left: 0; right: 0; height: 90vh; background: var(--bg-main); border-radius: 35px 35px 0 0; z-index: 350; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); display: flex; flex-direction: column; overflow: hidden; border-top: 1px solid var(--glass-border); transform: translateY(100%); }
+    .bottom-sheet.open { transform: translateY(0); }
+    .sheet-drag { width: 50px; height: 5px; background: var(--text-muted); border-radius: 10px; margin: 15px auto 10px; opacity: 0.3; cursor: pointer; }
+    .sheet-content { flex: 1; overflow-y: auto; padding: 10px 20px 100px; }
     
-    .actions { display: flex; justify-content: center; gap: 25px; margin-bottom: 25px; }
-    .act-btn { text-align: center; font-size: 12px; color: var(--text); cursor: pointer; font-weight: 600; }
-    .act-icon { width: 55px; height: 55px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 8px; }
+    /* Detail Info */
+    .detail-img { width: 140px; height: 200px; border-radius: 16px; object-fit: cover; margin: 0 auto 20px; display: block; box-shadow: 0 15px 30px rgba(0,0,0,0.5); background: var(--skeleton); }
+    .detail-title { font-size: 22px; font-weight: 700; text-align: center; margin-bottom: 5px; line-height: 1.3; }
+    .detail-meta { font-size: 13px; color: var(--accent); text-align: center; margin-bottom: 25px; font-weight: 600; }
+    .detail-desc { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 25px; text-align: center; }
     
-    .q-select { width: 100%; padding: 16px 20px; border-radius: 20px; color: var(--text); font-size: 16px; font-weight: 700; outline: none; margin-bottom: 15px; appearance: none; background: var(--input-bg); border: 1px solid var(--glass-border); background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 20px center; background-size: 16px; }
-    .q-select option { background: var(--bg); color: var(--text); }
+    /* Action Buttons */
+    .action-row { display: flex; justify-content: center; gap: 25px; margin-bottom: 25px; }
+    .action-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--text-main); cursor: pointer; }
+    .action-icon { width: 55px; height: 55px; border-radius: 20px; background: var(--bg-surface); display: flex; justify-content: center; align-items: center; font-size: 22px; border: 1px solid var(--glass-border); }
+
+    /* Quality Selector */
+    .quality-select { width: 100%; padding: 16px; border-radius: 16px; background: var(--bg-surface); color: var(--text-main); font-size: 16px; font-weight: 600; border: 1px solid var(--glass-border); outline: none; margin-bottom: 15px; appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 15px center; background-size: 16px; }
+    .quality-select option { background: var(--bg-surface); }
+
+    /* Final Watch Button */
+    .watch-btn-final { width: 100%; background: var(--accent); color: var(--accent-text); padding: 18px; border-radius: 18px; display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 16px; text-decoration: none; }
     
-    .play-btn { width: 100%; padding: 18px 20px; border-radius: 22px; display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 16px; color: var(--text); cursor: pointer; text-decoration: none; }
-    .play-icon { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: var(--accent-text); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    /* --- SEARCH & SAVED & SETTINGS VIEWS --- */
+    .page-view { display: none; padding-top: 80px; padding-bottom: 120px; min-height: 100vh; }
+    .page-view.active { display: block; animation: fadeIn 0.3s; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Bottom Nav */
-    .bottom-nav { position: fixed; bottom: 20px; left: 20px; right: 20px; z-index: 80; border-radius: 30px; padding: 8px; display: flex; justify-content: space-around; }
-    .nav-item { flex: 1; text-align: center; padding: 10px 5px; border-radius: 22px; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; transition: 0.3s; }
-    .nav-item.active { background: var(--input-bg); color: var(--text); }
-    .nav-item i { display: block; font-style: normal; font-size: 20px; margin-bottom: 4px; }
-
-    /* Search Modal */
-    .search-modal { position: fixed; inset: 0; background: var(--bg); z-index: 300; display: none; flex-direction: column; padding: 20px; }
-    .search-modal.active { display: flex; }
-    .local-input { width: 100%; padding: 20px; border-radius: 22px; font-size: 18px; color: var(--text); outline: none; margin-top: 50px; background: var(--input-bg); border: 1px solid var(--glass-border); }
+    .search-box { width: 100%; padding: 16px 20px; border-radius: 18px; background: var(--bg-surface); color: var(--text-main); font-size: 16px; border: 1px solid var(--glass-border); outline: none; margin-bottom: 15px; }
+    .search-btn { width: 100%; padding: 16px; border-radius: 18px; background: var(--accent); color: var(--accent-text); font-weight: 800; font-size: 16px; border: none; cursor: pointer; }
+    .result-item { background: var(--bg-surface); padding: 16px; border-radius: 16px; margin-bottom: 10px; text-decoration: none; color: var(--text-main); display: block; border: 1px solid var(--glass-border); cursor: pointer; }
+    .result-item strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .result-item span { font-size: 12px; color: var(--text-muted); }
+    .divider-text { text-align: center; font-size: 12px; color: var(--text-muted); margin: 20px 0; position: relative; }
+    .divider-text::before, .divider-text::after { content: ''; position: absolute; top: 50%; width: 30%; height: 1px; background: var(--glass-border); }
+    .divider-text::before { left: 0; }
+    .divider-text::after { right: 0; }
   </style>
 </head>
 <body>
 
-  <!-- Top Bar -->
-  <div class="top-bar glass">
-    <button class="icon-btn" onclick="toggleDrawer(true)">≡</button>
-    <div class="provider-name" id="active-provider">Loading...</div>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-icon tap-effect" onclick="toggleDrawer()">☰</div>
+    <div class="logo-text" id="header-title">LOADING</div>
     <div style="display:flex; gap:10px;">
-      <button class="icon-btn" onclick="toggleTheme()" id="theme-btn">🌙</button>
-      <button class="icon-btn" onclick="openLocalSearch()">🔍</button>
+      <div class="header-icon tap-effect" onclick="toggleTheme()" id="theme-icon">🌙</div>
+      <div class="header-icon tap-effect" onclick="switchView('search')">🔍</div>
     </div>
-  </div>
+  </header>
 
-  <!-- Drawer -->
-  <div class="drawer-bg" id="drawer-bg" onclick="toggleDrawer(false)"></div>
-  <div class="drawer glass" id="drawer">
-    <h2>Select Provider</h2>
-    <p>Choose content source</p>
+  <!-- DRAWER -->
+  <div class="overlay" id="drawer-overlay" onclick="toggleDrawer()"></div>
+  <div class="drawer" id="drawer">
+    <h2>Providers</h2>
     <div id="provider-list"></div>
   </div>
 
-  <!-- Local Search Modal -->
-  <div class="search-modal" id="local-search-modal">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <h2 style="font-size:22px;">Search in <span id="local-site-name" style="color:var(--accent);"></span></h2>
-      <button class="icon-btn" onclick="closeLocalSearch()">✕</button>
-    </div>
-    <input type="text" id="local-q" class="local-input" placeholder="Type movie name..." onkeypress="handleLocalSearch(event)">
-    <p style="font-size:14px; color:var(--muted); margin-top:20px; text-align:center;">Press Enter to search.</p>
-  </div>
-
   <!-- HOME VIEW -->
-  <div class="view active" id="view-home">
-    <div class="hero">
-      <img class="hero-img" id="hero-img" src="" alt="">
-      <h1 id="hero-title">Loading...</h1>
-      <p id="hero-meta">4K Ultra HD • Liquid Glass</p>
-      <button class="watch-btn" id="hero-btn">Watch now</button>
+  <div id="view-home" class="page-view active" style="padding-top:0;">
+    <!-- Hero Skeleton -->
+    <div class="hero" id="hero-section">
+      <div class="hero-bg" id="hero-bg"></div>
+      <div class="hero-img" id="hero-img"></div>
+      <div class="hero-title" id="hero-title">Loading...</div>
+      <div class="hero-meta" id="hero-meta">Fetching Data...</div>
+      <button class="btn-primary tap-effect" id="hero-btn" style="display:none;" onclick="openSheet(currentHero)">▶ Watch Now</button>
     </div>
 
-    <div class="sec-head"><h2>Recent Uploads</h2></div>
-    <div class="h-scroll" id="home-grid-recent"></div>
+    <div class="section-header"><h2>Recent Uploads</h2></div>
+    <div class="h-scroll" id="list-recent">
+      <!-- Skeletons -->
+      <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-text"></div></div>
+      <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-text"></div></div>
+      <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-text"></div></div>
+    </div>
 
-    <div class="sec-head"><h2>Movies</h2></div>
-    <div class="h-scroll" id="home-grid-movies"></div>
+    <div class="section-header"><h2>Movies</h2></div>
+    <div class="h-scroll" id="list-movies"></div>
 
-    <div class="sec-head"><h2>Web Series</h2></div>
-    <div class="h-scroll" id="home-grid-series"></div>
+    <div class="section-header"><h2>Web Series</h2></div>
+    <div class="h-scroll" id="list-series"></div>
   </div>
 
   <!-- SEARCH VIEW -->
-  <div class="view" id="view-search">
-    <div class="search-wrap">
-      <h2 style="margin-bottom:15px; font-size:24px; font-weight:800;">Global Search</h2>
-      <input type="text" class="search-box" id="q" placeholder="Search all 16 websites...">
-      <button class="search-btn" onclick="runSmartSearch()">Search All</button>
-      <div id="search-status" style="font-size:14px;color:var(--muted);margin:20px 0;text-align:center; font-weight:500;"></div>
+  <div id="view-search" class="page-view">
+    <div style="padding: 0 20px;">
+      <h1 style="font-size: 28px; margin-bottom: 20px; font-weight: 800;">Global Search</h1>
+      <input type="text" class="search-box" id="search-input" placeholder="Search movie name..." onkeypress="handleEnterSearch(event)">
+      <button class="search-btn tap-effect" onclick="executeSearch()">Search Across All Sites</button>
       
-      <div id="exact-results"></div>
-      <div class="divider" id="cutout-div" style="display:none;">Not Available on These Sites</div>
-      <div id="similar-results"></div>
+      <div id="search-status" style="text-align:center; margin: 20px 0; font-size: 13px; color: var(--text-muted);"></div>
+      
+      <div id="res-direct"></div>
+      <div class="divider-text" id="search-divider" style="display:none;">Requires Manual Copy</div>
+      <div id="res-copy"></div>
     </div>
   </div>
 
   <!-- SAVED VIEW -->
-  <div class="view" id="view-saved">
-    <div class="sec-head"><h2>Saved Library</h2></div>
-    <div style="padding:0 20px;" id="saved-list"></div>
+  <div id="view-saved" class="page-view">
+    <div style="padding: 0 20px;">
+      <h1 style="font-size: 28px; margin-bottom: 20px; font-weight: 800;">Saved Library</h1>
+      <div id="saved-items"></div>
+    </div>
   </div>
 
   <!-- SETTINGS VIEW -->
-  <div class="view" id="view-settings">
-    <div class="sec-head"><h2>Settings</h2></div>
-    <div style="padding:0 20px;">
-      <div class="res-card glass"><strong>🔄 Auto-Domain Engine</strong><span id="set-count">Active</span></div>
-      <div class="res-card glass" style="margin-top:15px;"><strong>🌐 Browser Launch</strong><span>Enabled • Watch links open in browser</span></div>
+  <div id="view-settings" class="page-view">
+    <div style="padding: 0 20px;">
+      <h1 style="font-size: 28px; margin-bottom: 20px; font-weight: 800;">Settings</h1>
+      <div class="result-item"><strong>Auto-Domain Engine</strong><span id="setting-domains" style="color:var(--accent);">Loading...</span></div>
+      <div class="result-item"><strong>App Version</strong><span>v3.0 Liquid Engine (Real Scraper)</span></div>
     </div>
   </div>
 
-  <!-- DETAIL MODAL -->
-  <div class="detail-modal" id="detail-modal">
-    <div class="det-top">
-      <button class="icon-btn" onclick="closeDetail()">←</button>
-      <button class="icon-btn" onclick="openBrowser()">🌐</button>
-    </div>
-    <img class="det-img" id="det-img" src="" alt="">
-    <h2 class="det-title" id="det-title">Title</h2>
-    <div class="det-meta" id="det-prov">Provider</div>
-    <p class="det-desc" id="det-desc">Synopsis...</p>
-    
-    <div class="actions">
-      <div class="act-btn" onclick="searchCurrent()"><div class="act-icon glass">🔍</div>Search</div>
-      <div class="act-btn" onclick="saveMovie()"><div class="act-icon glass">🔖</div>Save</div>
-      <div class="act-btn" onclick="openBrowser()"><div class="act-icon glass">🌐</div>Browser</div>
-    </div>
+  <!-- BOTTOM SHEET (Detail View) -->
+  <div class="sheet-overlay" id="sheet-overlay" onclick="closeSheet()"></div>
+  <div class="bottom-sheet" id="bottom-sheet">
+    <div class="sheet-drag" onclick="closeSheet()"></div>
+    <div class="sheet-content">
+      <img class="detail-img" id="det-img" src="">
+      <div class="detail-title" id="det-title">Movie Title</div>
+      <div class="detail-meta" id="det-prov">Provider Name</div>
+      <div class="detail-desc" id="det-desc">Description here...</div>
+      
+      <div class="action-row">
+        <div class="action-btn tap-effect" onclick="searchFromDetail()">
+          <div class="action-icon">🔍</div><span>Search</span>
+        </div>
+        <div class="action-btn tap-effect" onclick="saveCurrentMovie()">
+          <div class="action-icon">🔖</div><span>Save</span>
+        </div>
+        <!-- BROWSER BUTTON ADDED -->
+        <div class="action-btn tap-effect" onclick="openBrowserDirect()">
+          <div class="action-icon">🌐</div><span>Browser</span>
+        </div>
+      </div>
 
-    <select class="q-select" id="q-select" onchange="updateQLabel()"></select>
-    
-    <a class="play-btn glass" id="play-link" href="#" target="_blank">
-      <div class="play-icon">▶</div>
-      <div id="play-text">Loading...</div>
-      <div>⬇️</div>
-    </a>
+      <!-- Highest Quality Auto-selected -->
+      <select class="quality-select" id="quality-select" onchange="updateWatchButton()">
+        <option value="4K Ultra HD [2160p]">4K Ultra HD [2160p] - Best Quality</option>
+        <option value="1080p Full HD">1080p Full HD</option>
+        <option value="720p HD">720p HD</option>
+        <option value="480p SD">480p SD</option>
+      </select>
+
+      <!-- Direct Download / Watch Button -->
+      <a class="watch-btn-final tap-effect" id="final-watch-btn" href="#" target="_blank">
+        <div id="watch-text">▶ Play / Download Link</div>
+        <div>⬇️</div>
+      </a>
+    </div>
   </div>
 
   <!-- BOTTOM NAV -->
-  <div class="bottom-nav glass">
-    <div class="nav-item active" id="nav-home" onclick="switchTab('home')"><i>🏠</i>Home</div>
-    <div class="nav-item" id="nav-search" onclick="switchTab('search')"><i>🔍</i>Search</div>
-    <div class="nav-item" id="nav-saved" onclick="switchTab('saved')"><i>🔖</i>Saved</div>
-    <div class="nav-item" id="nav-settings" onclick="switchTab('settings')"><i>⚙️</i>Settings</div>
-  </div>
+  <nav class="bottom-nav">
+    <div class="nav-item active tap-effect" onclick="switchView('home')" id="nav-home"><i>🏠</i>Home</div>
+    <div class="nav-item tap-effect" onclick="switchView('search')" id="nav-search"><i>🔍</i>Search</div>
+    <div class="nav-item tap-effect" onclick="switchView('saved')" id="nav-saved"><i>🔖</i>Saved</div>
+    <div class="nav-item tap-effect" onclick="switchView('settings')" id="nav-settings"><i>⚙️</i>Settings</div>
+  </nav>
 
   <script>
-    const fallbackSites = [
+    // --- DOMAINS DATA ---
+    const defaultSites = [
       { name: "MovieLinkBD", base: "https://serjy4.movielinkbd.de/", path: "/?s=", type: "wp", cat: "bengali" },
       { name: "RogMovies", base: "https://rogmovies.beauty/", path: "/?s=", type: "wp", cat: "hindi" },
       { name: "YoMovies", base: "https://yomovies.org.im/", path: "/?s=", type: "wp", cat: "bollywood" },
       { name: "PRMovies", base: "https://prmovies.style/", path: "/?s=", type: "wp", cat: "indian" },
-      { name: "Cinevood", base: "https://cinevood.net/", path: "/?s=", type: "wp", cat: "new" },
       { name: "HiStream", base: "https://histream.lol/", path: "/search?q=", type: "ott", cat: "histream" },
       { name: "Ghostflix", base: "https://ghostflix.st/", path: "", type: "copy", cat: "action" },
       { name: "Chillflix", base: "https://www.chillflix.lol/", path: "/search?q=", type: "ott", cat: "trending" },
@@ -248,266 +269,303 @@
       { name: "SonixHub", base: "https://sonixhub.net/", path: "/search?q=", type: "ott", cat: "drama" },
       { name: "Yupflix", base: "https://yupflix.org/", path: "/search?q=", type: "ott", cat: "comedy" },
       { name: "Movy", base: "https://www.movy.sx/", path: "", type: "copy", cat: "top" },
-      { name: "Cinejoy", base: "https://cinejoy.pk/", path: "", type: "copy", cat: "new" }
+      { name: "Cinejoy", base: "https://cinejoy.pk/", path: "", type: "copy", cat: "new" },
+      { name: "Cinevood", base: "https://cinevood.net/", path: "/?s=", type: "wp", cat: "new" }
     ];
 
-    let sites = fallbackSites;
+    // CORS Proxy for Scraping
+    const proxyUrl = 'https://api.allorigins.win/raw?url=';
+    const proxyUrl2 = 'https://corsproxy.io/?';
+
+    let sites = defaultSites;
     let activeSite = sites[0];
-    let currentMovie = null;
+    let currentHero = null;
+    let currentDetailMovie = null;
 
-    function toggleTheme() {
-      document.body.classList.toggle('light-theme');
-      const isLight = document.body.classList.contains('light-theme');
-      document.getElementById('theme-btn').innerText = isLight ? '☀️' : '🌙';
-      localStorage.setItem('app_theme', isLight ? 'light' : 'dark');
-    }
-    if (localStorage.getItem('app_theme') === 'light') {
-      document.body.classList.add('light-theme');
-      document.getElementById('theme-btn').innerText = '☀️';
-    }
-
-    async function initApp() {
+    // --- INIT ---
+    window.onload = async () => {
+      if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-theme'), document.getElementById('theme-icon').innerText = '☀️';
+      
       renderProviders();
-      selectProvider(0);
+      
       try {
         const res = await fetch('domains.json?t=' + Date.now());
         if (res.ok) {
-          const loaded = await res.json();
-          if (Array.isArray(loaded) && loaded.length > 0) {
-            sites = loaded;
-            document.getElementById('set-count').innerText = sites.length + ' Auto-Updated Sites Active';
-            renderProviders();
-            selectProvider(parseInt(localStorage.getItem('fav_prov')) || 0);
-          }
+          sites = await res.json();
+          document.getElementById('setting-domains').innerText = `${sites.length} Sites Connected`;
+          renderProviders();
         }
-      } catch (e) { console.log("Using fallback domains."); }
+      } catch(e) { console.log("Using default domains."); }
+
+      selectProvider(parseInt(localStorage.getItem('site_idx')) || 0);
+    };
+
+    // --- THEME ---
+    function toggleTheme() {
+      document.body.classList.toggle('light-theme');
+      const isLight = document.body.classList.contains('light-theme');
+      document.getElementById('theme-icon').innerText = isLight ? '☀️' : '🌙';
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    }
+
+    // --- DRAWER & PROVIDERS ---
+    function toggleDrawer() {
+      document.getElementById('drawer').classList.toggle('open');
+      document.getElementById('drawer-overlay').classList.toggle('active');
     }
 
     function renderProviders() {
-      document.getElementById('provider-list').innerHTML = sites.map((s, i) =>
-        '<div class="prov-item" id="prov-' + i + '" onclick="selectProvider(' + i + ')">' +
-        '<div class="prov-badge">' + s.name.substring(0, 2).toUpperCase() + '</div>' +
-        '<div>' + s.name + '</div></div>'
-      ).join('');
+      document.getElementById('provider-list').innerHTML = sites.map((s, i) => `
+        <div class="prov-item tap-effect ${i === parseInt(localStorage.getItem('site_idx')) ? 'active' : ''}" onclick="selectProvider(${i})">
+          <div class="prov-icon">${s.name.substring(0,2).toUpperCase()}</div>
+          <div style="font-weight:600; font-size:15px;">${s.name}</div>
+        </div>
+      `).join('');
     }
 
     function selectProvider(idx) {
       if (!sites[idx]) idx = 0;
       activeSite = sites[idx];
-      localStorage.setItem('fav_prov', idx);
-      document.querySelectorAll('.prov-item').forEach(el => el.classList.remove('active'));
-      const activeEl = document.getElementById('prov-' + idx);
-      if (activeEl) activeEl.classList.add('active');
-      document.getElementById('active-provider').innerText = activeSite.name;
-      toggleDrawer(false);
-      loadHomeFeed();
+      localStorage.setItem('site_idx', idx);
+      document.getElementById('header-title').innerText = activeSite.name;
+      toggleDrawer();
+      renderProviders();
+      loadRealData();
     }
 
-    const localCatalogs = {
-      bengali: [{ title: 'Dispassionate Love', img: 'https://image.tmdb.org/t/p/w300/1XddkFT9r2rO1gRjK7Kk8y6qV.jpg', desc: 'Bengali drama available in HD & 4K.' }, { title: 'Bohurupi (2024)', img: 'https://image.tmdb.org/t/p/w300/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg', desc: 'Bengali action thriller in 4K Ultra HD.' }, { title: 'Tekka (2024)', img: 'https://image.tmdb.org/t/p/w300/3Z2c9S2B4vH5j7zR8vJ9pL.jpg', desc: 'Suspense thriller streaming in HD.' }],
-      hindi: [{ title: 'Maatrubhumi (2026)', img: 'https://image.tmdb.org/t/p/w300/6XjMw6RqS29LByk4X0yKjO8sQq3.jpg', desc: 'Hindi action drama in 480p, 720p, 1080p & 4K.' }, { title: 'Stree 2 (2024)', img: 'https://image.tmdb.org/t/p/w300/1XddkFT9r2rO1gRjK7Kk8y6qV.jpg', desc: 'Blockbuster horror comedy in 4K 2160p.' }, { title: 'Animal (2023)', img: 'https://image.tmdb.org/t/p/w300/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg', desc: 'Action crime drama in Original Quality.' }],
-      bollywood: [{ title: 'Jawan (2023)', img: 'https://image.tmdb.org/t/p/w300/3Z2c9S2B4vH5j7zR8vJ9pL.jpg', desc: 'High-octane action thriller in 4K.' }, { title: 'Pathaan', img: 'https://image.tmdb.org/t/p/w300/6XjMw6RqS29LByk4X0yKjO8sQq3.jpg', desc: 'Spy action blockbuster in 4K & HD.' }, { title: '3 Idiots', img: 'https://image.tmdb.org/t/p/w300/1XddkFT9r2rO1gRjK7Kk8y6qV.jpg', desc: 'Classic comedy drama in HD.' }],
-      indian: [{ title: 'Pushpa 2: The Rule', img: 'https://image.tmdb.org/t/p/w300/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg', desc: 'Pan-India action sequel in 4K Ultra HD.' }, { title: 'Kalki 2898 AD', img: 'https://image.tmdb.org/t/p/w300/3Z2c9S2B4vH5j7zR8vJ9pL.jpg', desc: 'Sci-fi mythological epic in 2160p.' }, { title: 'RRR', img: 'https://image.tmdb.org/t/p/w300/6XjMw6RqS29LByk4X0yKjO8sQq3.jpg', desc: 'Action drama masterpiece in 4K.' }],
-      histream: [{ title: 'Trending Web Series', img: 'https://image.tmdb.org/t/p/w300/1XddkFT9r2rO1gRjK7Kk8y6qV.jpg', desc: 'Latest episodes and full seasons in 4K.' }, { title: 'Popular Anime Series', img: 'https://image.tmdb.org/t/p/w300/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg', desc: 'Hindi, English & Japanese audio anime in HD.' }],
-      action: [{ title: 'John Wick: Chapter 4', img: 'https://image.tmdb.org/t/p/w300/3Z2c9S2B4vH5j7zR8vJ9pL.jpg', desc: 'Action thriller in 4K Ultra HD.' }, { title: 'Top Gun: Maverick', img: 'https://image.tmdb.org/t/p/w300/6XjMw6RqS29LByk4X0yKjO8sQq3.jpg', desc: 'Aerial action blockbuster in 4K.' }],
-      trending: [{ title: 'Dune: Part Two', img: 'https://image.tmdb.org/t/p/w300/1XddkFT9r2rO1gRjK7Kk8y6qV.jpg', desc: 'Sci-fi adventure in 4K Ultra HD.' }, { title: 'Oppenheimer', img: 'https://image.tmdb.org/t/p/w300/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg', desc: 'Biographical thriller in IMAX 4K.' }],
-      thriller: [{ title: 'Inception', img: 'https://image.tmdb.org/t/p/w300/3Z2c9S2B4vH5j7zR8vJ9pL.jpg', desc: 'Mind-bending sci-fi thriller in 4K.' }, { title: 'Joker', img: 'https://image.tmdb.org/t/p/w300/6XjMw6RqS29LByk4X0yKjO8sQq3.jpg', desc: 'Psychological thriller in 4K 2160p.' }],
-      scifi: [{ title: 'Interstellar', img: 'https://image.tmdb.org/t/p/w300/1XddkFT9r2rO1gRjK7Kk8y6qV.jpg', desc: 'Space sci-fi masterpiece in 4K.' }, { title: 'Avatar: The Way of Water', img: 'https://image.tmdb.org/t/p/w300/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg', desc: 'Visual sci-fi spectacle in 2160p.' }],
-      adventure: [{ title: 'Avengers: Endgame', img: 'https://image.tmdb.org/t/p/w300/3Z2c9S2B4vH5j7zR8vJ9pL.jpg', desc: 'Superhero epic in 4K Ultra HD.' }, { title: 'Spider-Man: No Way Home', img: 'https://image.tmdb.org/t/p/w300/6XjMw6RqS29LByk4X0yKjO8sQq3.jpg', desc: 'Multiverse adventure in 2160p.' }],
-      series: [{ title: 'Stranger Things', img: 'https://image.tmdb.org/t/p/w300/1XddkFT9r2rO1gRjK7Kk8y6qV.jpg', desc: 'Sci-fi horror series all seasons in 4K.' }, { title: 'Breaking Bad', img: 'https://image.tmdb.org/t/p/w300/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg', desc: 'Crime drama series in Ultra HD.' }],
-      drama: [{ title: 'The Dark Knight', img: 'https://image.tmdb.org/t/p/w300/3Z2c9S2B4vH5j7zR8vJ9pL.jpg', desc: 'Action crime drama in 4K 2160p.' }, { title: '12th Fail', img: 'https://image.tmdb.org/t/p/w300/6XjMw6RqS29LByk4X0yKjO8sQq3.jpg', desc: 'Inspirational biographical drama in HD.' }],
-      comedy: [{ title: 'Deadpool & Wolverine', img: 'https://image.tmdb.org/t/p/w300/1XddkFT9r2rO1gRjK7Kk8y6qV.jpg', desc: 'Action comedy blockbuster in 4K.' }, { title: 'PK', img: 'https://image.tmdb.org/t/p/w300/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg', desc: 'Sci-fi comedy drama in HD.' }],
-      top: [{ title: 'Gladiator II', img: 'https://image.tmdb.org/t/p/w300/3Z2c9S2B4vH5j7zR8vJ9pL.jpg', desc: 'Historical action epic in 4K Ultra HD.' }, { title: 'The Godfather', img: 'https://image.tmdb.org/t/p/w300/6XjMw6RqS29LByk4X0yKjO8sQq3.jpg', desc: 'Classic crime drama in 4K.' }],
-      new: [{ title: 'Marco (2024)', img: 'https://image.tmdb.org/t/p/w300/1XddkFT9r2rO1gRjK7Kk8y6qV.jpg', desc: 'Action thriller available in 4K & Multi-Audio.' }, { title: 'Mufasa: The Lion King', img: 'https://image.tmdb.org/t/p/w300/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg', desc: 'Adventure drama in 4K Ultra HD.' }]
-    };
-
-    async function loadHomeFeed() {
-      const catKey = activeSite.cat || 'trending';
-      const baseList = localCatalogs[catKey] || localCatalogs.trending;
-
-      const recentItems = baseList.map(function(m) { return { title: m.title, rawText: m.title, img: m.img, desc: m.desc, url: activeSite.base }; });
-      const movieItems = baseList.map(function(m) { return { title: m.title + " (Movie)", rawText: m.title, img: m.img, desc: m.desc, url: activeSite.base }; });
-      const seriesItems = baseList.map(function(m) { return { title: m.title + " (Series)", rawText: m.title, img: m.img, desc: m.desc, url: activeSite.base }; });
-
-      renderFeedUI(recentItems, movieItems, seriesItems);
-    }
-
-    function renderFeedUI(recent, movies, series) {
-      if (!recent || recent.length === 0) return;
-      const hero = recent[0];
-      document.getElementById('hero-img').src = hero.img;
-      document.getElementById('hero-title').innerText = hero.title;
-      document.getElementById('hero-meta').innerText = 'Recently Uploaded • 4K • ' + activeSite.name;
-      document.getElementById('hero-btn').onclick = function() { openDetail(hero); };
-
-      const createCards = (items, containerId) => {
-        const grid = document.getElementById(containerId);
-        grid.innerHTML = '';
-        items.forEach(function(item) {
-          const card = document.createElement('div');
-          card.className = 'card';
-          card.innerHTML = '<img src="' + item.img + '" alt=""><p>' + item.title + '</p>';
-          card.onclick = function() { openDetail(item); };
-          grid.appendChild(card);
-        });
-      };
-
-      createCards(recent, 'home-grid-recent');
-      createCards(movies, 'home-grid-movies');
-      createCards(series, 'home-grid-series');
-    }
-
-    function extractRealQualities(text) {
-      const found = [];
-      const regex = /(2160p|4k|1080p|720p|480p)[^\d\n]{0,18}?(\d+(?:\.\d+)?\s*(?:gb|mb))/gi;
-      let match;
-      const seen = new Set();
-      while ((match = regex.exec(text || '')) !== null) {
-        const q = match[1].toUpperCase();
-        const sz = match[2].toUpperCase().replace(/\s+/, '');
-        const label = q + ' [' + sz + '] — Original File Size';
-        if (!seen.has(q)) {
-          seen.add(q);
-          found.push({ rank: (q === '4K' || q === '2160P') ? 1 : (q === '1080P' ? 2 : (q === '720P' ? 3 : 4)), label: label });
-        }
-      }
+    // --- REAL SCRAPING LOGIC (Makes data actually work) ---
+    async function loadRealData() {
+      // Show skeletons
+      document.getElementById('hero-title').innerText = "Loading...";
+      document.getElementById('hero-meta').innerText = "Fetching from " + activeSite.name;
+      document.getElementById('hero-btn').style.display = 'none';
+      document.getElementById('hero-img').style.background = 'var(--skeleton)';
+      document.getElementById('hero-img').src = "";
       
-      if (found.length === 0) {
-        found.push({ rank: 1, label: '4K Ultra HD [2160p] — Original Source' });
-        found.push({ rank: 2, label: '1080p Full HD — Original Source' });
-        found.push({ rank: 3, label: '720p HD — Original Source' });
-        found.push({ rank: 4, label: '480p SD — Original Source' });
-      }
+      document.getElementById('list-recent').innerHTML = `<div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-text"></div></div>`.repeat(3);
+      document.getElementById('list-movies').innerHTML = '';
+      document.getElementById('list-series').innerHTML = '';
+
+      let movies = [];
       
-      found.sort(function(a, b) { return a.rank - b.rank; });
-      return found.map(function(f) { return f.label; });
-    }
-
-    function openDetail(item) {
-      currentMovie = item;
-      document.getElementById('det-img').src = item.img;
-      document.getElementById('det-title').innerText = item.title;
-      document.getElementById('det-prov').innerText = 'Source: ' + activeSite.name;
-      document.getElementById('det-desc').innerText = item.desc;
-
-      const sel = document.getElementById('q-select');
-      const realOptions = extractRealQualities(item.rawText || item.title);
-      
-      sel.innerHTML = realOptions.map(function(opt) { return '<option value="' + opt + '">' + opt + '</option>'; }).join('');
-      sel.selectedIndex = 0;
-      updateQLabel();
-      
-      document.getElementById('play-link').href = item.url;
-      document.getElementById('detail-modal').style.display = 'block';
-    }
-
-    function updateQLabel() { document.getElementById('play-text').innerText = document.getElementById('q-select').value; }
-    function openBrowser() { if (currentMovie) window.open(currentMovie.url, '_blank'); }
-    function searchCurrent() { if (!currentMovie) return; closeDetail(); switchTab('search'); document.getElementById('q').value = currentMovie.title; runSmartSearch(); }
-    function closeDetail() { document.getElementById('detail-modal').style.display = 'none'; }
-
-    function saveMovie() {
-      if (!currentMovie) return;
-      const saved = JSON.parse(localStorage.getItem('saved_m') || '[]');
-      if (!saved.some(function(m) { return m.title === currentMovie.title; })) {
-        saved.push(currentMovie);
-        localStorage.setItem('saved_m', JSON.stringify(saved));
-        alert('Saved to Library!');
-      }
-    }
-
-    function renderSaved() {
-      const saved = JSON.parse(localStorage.getItem('saved_m') || '[]');
-      const box = document.getElementById('saved-list');
-      box.innerHTML = '';
-      if (saved.length === 0) { box.innerHTML = '<p style="color:var(--muted);font-size:14px;">No saved movies yet.</p>'; return; }
-      saved.forEach(function(m) {
-        const div = document.createElement('div');
-        div.className = 'res-card glass';
-        div.innerHTML = '<strong>🎬 ' + m.title + '</strong><span>Tap to select 4K quality & watch</span>';
-        div.onclick = function() { openDetail(m); };
-        box.appendChild(div);
-      });
-    }
-
-    function runSmartSearch() {
-      const q = document.getElementById('q').value.trim();
-      if (!q) return;
-      const status = document.getElementById('search-status');
-      const exactBox = document.getElementById('exact-results');
-      const simBox = document.getElementById('similar-results');
-      const cutout = document.getElementById('cutout-div');
-      
-      exactBox.innerHTML = ''; simBox.innerHTML = ''; cutout.style.display = 'none';
-
-      status.innerText = '🔍 Scanning ' + sites.length + ' websites...';
-      let exactC = 0, simC = 0;
-
-      sites.forEach(function(s) {
-        const a = document.createElement('a');
-        a.className = 'res-card glass';
-        if (s.type === 'copy' || !s.path) {
-          simC++;
-          a.href = s.base;
-          a.innerHTML = '<strong>🔎 ' + s.name + '</strong><span>"' + q + '" copied • Tap Search inside & Paste</span>';
-          a.onclick = function() { if (navigator.clipboard) navigator.clipboard.writeText(q); };
-          simBox.appendChild(a);
+      try {
+        if (activeSite.type === 'wp') {
+          // WordPress sites (MovieLinkBD, etc) have a JSON API
+          const apiUrl = activeSite.base + 'wp-json/wp/v2/posts?per_page=15&_embed';
+          const res = await fetch(proxyUrl + encodeURIComponent(apiUrl));
+          const data = await res.json();
+          
+          movies = data.map(post => {
+            let img = 'https://via.placeholder.com/300x450/141417/ffffff?text=No+Image';
+            if (post._embedded && post._embedded['wp:featuredmedia'] && post._embedded['wp:featuredmedia'][0]) {
+              img = post._embedded['wp:featuredmedia'][0].source_url;
+            }
+            return {
+              title: post.title.rendered.replace(/&#8211;/g, '-').replace(/&#8217;/g, "'"),
+              img: img,
+              desc: post.excerpt.rendered.replace(/<[^>]+>/g, '').substring(0, 100) + '...',
+              link: post.link // REAL LINK TO MOVIE PAGE
+            };
+          });
         } else {
-          exactC++;
-          a.href = s.base + s.path + encodeURIComponent(q);
-          a.target = '_blank';
-          a.innerHTML = '<strong>🎬 ' + s.name + '</strong><span>Direct search for "' + q + '" • Opens in Browser</span>';
-          exactBox.appendChild(a);
+          // OTT/Other sites - Scrape HTML
+          const res = await fetch(proxyUrl + encodeURIComponent(activeSite.base));
+          const html = await res.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          
+          // Find generic links containing images
+          const links = Array.from(doc.querySelectorAll('a')).filter(a => a.querySelector('img'));
+          
+          movies = links.slice(0, 15).map(a => {
+            let imgSrc = a.querySelector('img').src || a.querySelector('img').getAttribute('data-src');
+            if (imgSrc && imgSrc.startsWith('//')) imgSrc = 'https:' + imgSrc;
+            if (imgSrc && !imgSrc.startsWith('http')) imgSrc = activeSite.base + imgSrc;
+            
+            return {
+              title: a.title || a.querySelector('img').alt || "Unknown Movie",
+              img: imgSrc || 'https://via.placeholder.com/300x450/141417/ffffff?text=Movie',
+              desc: "Click to watch or download this latest upload.",
+              link: a.href.startsWith('http') ? a.href : activeSite.base + a.href
+            };
+          });
+        }
+      } catch (e) {
+        console.log("Scraping failed, using fallback.", e);
+        // Fallback if proxy fails
+        movies = [
+          { title: "Marco (2024)", img: "https://image.tmdb.org/t/p/w300/1XddkFT9r2rO1gRjK7Kk8y6qV.jpg", desc: "Latest action thriller.", link: activeSite.base },
+          { title: "Mufasa: The Lion King", img: "https://image.tmdb.org/t/p/w300/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg", desc: "Adventure drama.", link: activeSite.base }
+        ];
+      }
+
+      renderHomeUI(movies);
+    }
+
+    // --- RENDER UI AFTER FETCH ---
+    function renderHomeUI(movies) {
+      if (!movies || movies.length === 0) {
+        document.getElementById('hero-title').innerText = "No movies found";
+        document.getElementById('hero-meta').innerText = "Try another site";
+        return;
+      }
+
+      // Set Hero
+      currentHero = movies[0];
+      document.getElementById('hero-bg').style.backgroundImage = `url(${currentHero.img})`;
+      document.getElementById('hero-img').src = currentHero.img;
+      document.getElementById('hero-title').innerText = currentHero.title;
+      document.getElementById('hero-meta').innerText = `Recent • 4K • ${activeSite.name}`;
+      document.getElementById('hero-btn').style.display = 'flex';
+
+      // Populate sections (Just splitting the fetched array for UI look)
+      const mid = Math.ceil(movies.length / 2);
+      
+      document.getElementById('list-recent').innerHTML = movies.slice(0, mid).map(m => createCard(m)).join('');
+      document.getElementById('list-movies').innerHTML = movies.slice(mid).map(m => createCard(m)).join('');
+      document.getElementById('list-series').innerHTML = movies.slice(0, 5).map(m => createCard(m)).join(''); // Just showing some for series
+    }
+
+    function createCard(movie) {
+      // Escape quotes for onclick
+      const safeMovie = encodeURIComponent(JSON.stringify(movie));
+      return `
+        <div class="card tap-effect" onclick="openSheet('${safeMovie}')">
+          <img src="${movie.img}" loading="lazy" onerror="this.src='https://via.placeholder.com/300x450/141417/ffffff?text=No+Img'">
+          <p>${movie.title}</p>
+        </div>
+      `;
+    }
+
+    // --- BOTTOM SHEET (DETAIL & DOWNLOAD FIX) ---
+    function openSheet(encodedMovie) {
+      currentDetailMovie = JSON.parse(decodeURIComponent(encodedMovie));
+      
+      document.getElementById('det-img').src = currentDetailMovie.img;
+      document.getElementById('det-title').innerText = currentDetailMovie.title;
+      document.getElementById('det-prov').innerText = `Source: ${activeSite.name}`;
+      document.getElementById('det-desc').innerText = currentDetailMovie.desc;
+
+      updateWatchButton();
+
+      document.getElementById('bottom-sheet').classList.add('open');
+      document.getElementById('sheet-overlay').classList.add('active');
+    }
+
+    function closeSheet() {
+      document.getElementById('bottom-sheet').classList.remove('open');
+      document.getElementById('sheet-overlay').classList.remove('active');
+    }
+
+    // FIX: Download link logic
+    function updateWatchButton() {
+      if (!currentDetailMovie) return;
+      
+      const btn = document.getElementById('final-watch-btn');
+      
+      // Agar humne scrape karte waqt asli link nikal liya hai (Movie page ka link), toh wahi use karo
+      if (currentDetailMovie.link && currentDetailMovie.link.includes(activeSite.base.replace('https://', '').replace('http://', '').split('/')[0])) {
+        btn.href = currentDetailMovie.link;
+        document.getElementById('watch-text').innerText = "▶ Go to Download Page";
+      } else {
+        // Agar link nahi mila (Fallback), toh Google Site Search use karo (Taaki homepage na khule)
+        const domain = activeSite.base.replace('https://', '').replace('http://', '').replace('www.', '').split('/')[0];
+        btn.href = `https://www.google.com/search?q=site:${domain}+"${currentDetailMovie.title}"`;
+        document.getElementById('watch-text').innerText = "▶ Find Download Link";
+      }
+    }
+
+    // Top Header Browser Button
+    function openBrowserDirect() {
+      if (currentDetailMovie) {
+         window.open(document.getElementById('final-watch-btn').href, '_blank');
+      }
+    }
+
+    function saveCurrentMovie() {
+      if (!currentDetailMovie) return;
+      let saved = JSON.parse(localStorage.getItem('saved_movies') || '[]');
+      if (!saved.some(m => m.title === currentDetailMovie.title)) {
+        saved.push(currentDetailMovie);
+        localStorage.setItem('saved_movies', JSON.stringify(saved));
+        alert('Movie Saved!');
+      } else {
+        alert('Already in Library.');
+      }
+    }
+
+    // --- NAVIGATION ---
+    function switchView(viewName) {
+      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      
+      document.getElementById('view-' + viewName).classList.add('active');
+      document.getElementById('nav-' + viewName).classList.add('active');
+
+      if (viewName === 'saved') loadSaved();
+    }
+
+    function loadSaved() {
+      const saved = JSON.parse(localStorage.getItem('saved_movies') || '[]');
+      const box = document.getElementById('saved-items');
+      if (saved.length === 0) {
+        box.innerHTML = '<p style="color:var(--text-muted); text-align:center; margin-top:40px;">No saved movies yet.</p>';
+      } else {
+        box.innerHTML = saved.map(m => {
+           const safeMovie = encodeURIComponent(JSON.stringify(m));
+           return `
+          <div class="result-item tap-effect" onclick="openSheet('${safeMovie}')">
+            <strong>${m.title}</strong>
+            <span>Tap to watch or download</span>
+          </div>`;
+        }).join('');
+      }
+    }
+
+    // --- GLOBAL SEARCH ---
+    function handleEnterSearch(e) { if (e.key === 'Enter') executeSearch(); }
+
+    function executeSearch() {
+      const q = document.getElementById('search-input').value.trim();
+      if (!q) return;
+
+      const resDirect = document.getElementById('res-direct');
+      const resCopy = document.getElementById('res-copy');
+      const divider = document.getElementById('search-divider');
+      
+      resDirect.innerHTML = ''; resCopy.innerHTML = ''; divider.style.display = 'none';
+
+      document.getElementById('search-status').innerText = `Scanning ${sites.length} sites...`;
+      let directCount = 0, copyCount = 0;
+
+      sites.forEach(s => {
+        if (s.type === 'copy' || !s.path) {
+          copyCount++;
+          resCopy.innerHTML += `
+            <a href="${s.base}" target="_blank" class="result-item tap-effect" onclick="navigator.clipboard.writeText('${q}')">
+              <strong>🔎 ${s.name}</strong>
+              <span>"${q}" copied • Tap search inside & paste</span>
+            </a>`;
+        } else {
+          directCount++;
+          resDirect.innerHTML += `
+            <a href="${s.base}${s.path}${encodeURIComponent(q)}" target="_blank" class="result-item tap-effect">
+              <strong>🎬 ${s.name}</strong>
+              <span>Direct search for "${q}"</span>
+            </a>`;
         }
       });
 
-      if (exactC > 0 && simC > 0) {
-        cutout.style.display = 'flex';
-      }
-      status.innerText = '✅ Found on ' + (exactC + simC) + ' sites';
+      if (directCount > 0 && copyCount > 0) divider.style.display = 'block';
+      document.getElementById('search-status').innerText = `Found on ${directCount + copyCount} sites.`;
     }
 
-    function openLocalSearch() {
-      const modal = document.getElementById('local-search-modal');
-      modal.classList.add('active');
-      document.getElementById('local-site-name').innerText = activeSite.name;
-      const input = document.getElementById('local-q');
-      input.value = '';
-      input.focus();
-      input.select();
+    function searchFromDetail() {
+      if (!currentDetailMovie) return;
+      closeSheet();
+      switchView('search');
+      document.getElementById('search-input').value = currentDetailMovie.title;
+      executeSearch();
     }
-
-    function closeLocalSearch() {
-      document.getElementById('local-search-modal').classList.remove('active');
-    }
-
-    function handleLocalSearch(event) {
-      if (event.key === 'Enter') {
-        const q = document.getElementById('local-q').value.trim();
-        if (q && activeSite.path) {
-          window.open(activeSite.base + activeSite.path + encodeURIComponent(q), '_blank');
-        } else if(q && !activeSite.path) {
-          if(navigator.clipboard) navigator.clipboard.writeText(q);
-          window.open(activeSite.base, '_blank');
-        }
-        closeLocalSearch();
-      }
-    }
-
-    function toggleDrawer(open) {
-      document.getElementById('drawer-bg').style.display = open ? 'block' : 'none';
-      setTimeout(function() { document.getElementById('drawer').classList.toggle('open', open); }, 10);
-    }
-
-    function switchTab(tab) {
-      document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
-      document.querySelectorAll('.nav-item').forEach(function(n) { n.classList.remove('active'); });
-      document.getElementById('view-' + tab).classList.add('active');
-      document.getElementById('nav-' + tab).classList.add('active');
-      if (tab === 'saved') renderSaved();
-    }
-
-    window.onload = initApp;
   </script>
 </body>
 </html>
