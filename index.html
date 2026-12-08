@@ -19,7 +19,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: 'Outfit', sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 110px; overflow-x: hidden; }
     
-    /* Animated Background */
     .liquid-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #030305; }
     .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.4; animation: move 12s infinite alternate; }
     .blob-1 { width: 300px; height: 300px; background: var(--accent-2); top: -10%; left: -10%; }
@@ -173,7 +172,7 @@
   </div>
 
   <!-- SAVED VIEW -->
-  <div id="view-saved" class="page-view">
+  <div class="page-view" id="view-saved">
     <div style="padding: 0 20px;">
       <h1 style="font-family:'Syne'; font-size: 26px; margin-bottom: 20px; font-weight: 800;">Saved</h1>
       <div id="saved-items"></div>
@@ -181,11 +180,11 @@
   </div>
 
   <!-- SETTINGS VIEW -->
-  <div id="view-settings" class="page-view">
+  <div class="page-view" id="view-settings">
     <div style="padding: 0 20px;">
       <h1 style="font-family:'Syne'; font-size: 26px; margin-bottom: 20px; font-weight: 800;">Settings</h1>
       <div class="result-item"><strong>Auto-Domain Engine</strong><span id="setting-domains" style="color:#fff;">Loading...</span></div>
-      <div class="result-item"><strong>App Version</strong><span>v6.1 Dynamic Search Fix</span></div>
+      <div class="result-item"><strong>App Version</strong><span>v7.0 Perfect Search</span></div>
     </div>
   </div>
 
@@ -237,26 +236,25 @@
     const IMG_BASE = 'https://image.tmdb.org/t/p/w500';
     const BG_BASE = 'https://image.tmdb.org/t/p/original';
 
-    // NAYI WEBSITES ADD KAR DI GAYI HAIN
     const defaultSites = [
-      { name: "MovieLinkBD", base: "https://serjy4.movielinkbd.de/", path: "/?s=", type: "wp", cat: "bengali" },
-      { name: "RogMovies", base: "https://rogmovies.beauty/", path: "/?s=", type: "wp", cat: "hindi" },
-      { name: "YoMovies", base: "https://yomovies.org.im/", path: "/?s=", type: "wp", cat: "bollywood" },
-      { name: "PRMovies", base: "https://prmovies.style/", path: "/?s=", type: "wp", cat: "indian" },
-      { name: "Cinevood", base: "https://cinevood.net/", path: "/?s=", type: "wp", cat: "new" },
-      { name: "HiStream", base: "https://histream.lol/", path: "/search?q=", type: "ott", cat: "histream" },
-      { name: "Ghostflix", base: "https://ghostflix.st/", path: "", type: "copy", cat: "action" },
-      { name: "Chillflix", base: "https://www.chillflix.lol/", path: "/search?q=", type: "ott", cat: "trending" },
-      { name: "Nightflix", base: "https://nightflix.st/", path: "/search?q=", type: "ott", cat: "thriller" },
-      { name: "FlyStream", base: "https://flystream.net/", path: "/search?q=", type: "ott", cat: "scifi" },
-      { name: "Zoryva X", base: "https://zoryva.me/", path: "/search?q=", type: "ott", cat: "adventure" },
-      { name: "CinemaOS", base: "https://cinemaos.me/", path: "/search?q=", type: "ott", cat: "series" },
-      { name: "SonixHub", base: "https://sonixhub.net/", path: "/search?q=", type: "ott", cat: "drama" },
-      { name: "Yoflix", base: "https://yupflix.org/", path: "/search?q=", type: "ott", cat: "comedy" },
-      { name: "Movy", base: "https://www.movy.sx/", path: "", type: "copy", cat: "top" },
-      { name: "Cinejoy", base: "https://cinejoy.pk/", path: "", type: "copy", cat: "new" },
-      { name: "Sinot", base: "https://sinot.com/", path: "/?s=", type: "wp", cat: "trending" }, 
-      { name: "Movieslink.pd", base: "https://movielinkbd.pd/", path: "/?s=", type: "wp", cat: "bengali" }
+      { name: "MovieLinkBD", base: "https://serjy4.movielinkbd.de", path: "/?s=", type: "wp", cat: "bengali" },
+      { name: "RogMovies", base: "https://rogmovies.beauty", path: "/?s=", type: "wp", cat: "hindi" },
+      { name: "YoMovies", base: "https://yomovies.org.im", path: "/?s=", type: "wp", cat: "bollywood" },
+      { name: "PRMovies", base: "https://prmovies.style", path: "/?s=", type: "wp", cat: "indian" },
+      { name: "Cinevood", base: "https://cinevood.net", path: "/?s=", type: "wp", cat: "new" },
+      { name: "HiStream", base: "https://histream.lol", path: "/search?q=", type: "ott", cat: "histream" },
+      { name: "Ghostflix", base: "https://ghostflix.st", path: "", type: "copy", cat: "action" },
+      { name: "Chillflix", base: "https://www.chillflix.lol", path: "/search?q=", type: "ott", cat: "trending" },
+      { name: "Nightflix", base: "https://nightflix.st", path: "/search?q=", type: "ott", cat: "thriller" },
+      { name: "FlyStream", base: "https://flystream.net", path: "/search?q=", type: "ott", cat: "scifi" },
+      { name: "Zoryva X", base: "https://zoryva.me", path: "/search?q=", type: "ott", cat: "adventure" },
+      { name: "CinemaOS", base: "https://cinemaos.me", path: "/search?q=", type: "ott", cat: "series" },
+      { name: "SonixHub", base: "https://sonixhub.net", path: "/search?q=", type: "ott", cat: "drama" },
+      { name: "Yoflix", base: "https://yupflix.org", path: "/search?q=", type: "ott", cat: "comedy" },
+      { name: "Movy", base: "https://www.movy.sx", path: "", type: "copy", cat: "top" },
+      { name: "Cinejoy", base: "https://cinejoy.pk", path: "", type: "copy", cat: "new" },
+      { name: "Sinot", base: "https://sinot.com", path: "/?s=", type: "wp", cat: "trending" },
+      { name: "Movieslink.pd", base: "https://movieslink.pd", path: "/?s=", type: "wp", cat: "bengali" }
     ];
 
     let sites = defaultSites;
@@ -443,18 +441,26 @@
       document.getElementById('sheet-overlay').classList.remove('active');
     }
 
-    // --- FIX: DOWNLOAD BUTTON & GOOGLE FALLBACK ---
+    // --- SMART URL BUILDER (Fixes all 404s and Homepage redirects) ---
+    function buildSearchUrl(site, query) {
+      const q = encodeURIComponent(query).replace(/%20/g, '+');
+      
+      if (site.path && site.path.trim() !== "") {
+        let base = site.base;
+        if (base.endsWith('/')) base = base.slice(0, -1);
+        let path = site.path;
+        if (!path.startsWith('/')) path = '/' + path;
+        return base + path + q;
+      } else {
+        const domain = new URL(site.base).hostname;
+        return `https://www.google.com/search?q=site:${domain}+"${encodeURIComponent(query)}"`;
+      }
+    }
+
     function updateWatchButton() {
       if (!currentDetailMovie) return;
       const btn = document.getElementById('final-watch-btn');
-      
-      if (activeSite.path && activeSite.path.trim() !== "") {
-        btn.href = activeSite.base + activeSite.path + encodeURIComponent(currentDetailMovie.title);
-      } else {
-        // AGAR SEARCH PATH NAHI HAI TOH GOOGLE SEARCH KARO
-        const domain = new URL(activeSite.base).hostname;
-        btn.href = `https://www.google.com/search?q=site:${domain}+"${encodeURIComponent(currentDetailMovie.title)}"`;
-      }
+      btn.href = buildSearchUrl(activeSite, currentDetailMovie.title);
     }
 
     function openBrowserDirect() {
@@ -498,7 +504,7 @@
 
     function handleEnterSearch(e) { if (e.key === 'Enter') executeSearch(); }
 
-    // --- FIX: GLOBAL SEARCH (NO MORE HOMEPAGE REDIRECTS) ---
+    // --- SMART GLOBAL SEARCH ---
     function executeSearch() {
       const q = document.getElementById('search-input').value.trim();
       if (!q) return;
@@ -513,21 +519,19 @@
       let directCount = 0, copyCount = 0;
 
       sites.forEach(s => {
+        const searchUrl = buildSearchUrl(s, q);
+        
         if (s.path && s.path.trim() !== "") {
-          // Direct Search Supported
           directCount++;
           resDirect.innerHTML += `
-            <a href="${s.base}${s.path}${encodeURIComponent(q)}" target="_blank" class="result-item tap">
+            <a href="${searchUrl}" target="_blank" class="result-item tap">
               <strong>🎬 ${s.name}</strong>
               <span>Direct search for "${q}"</span>
             </a>`;
         } else {
-          // Google Search Fallback (No Homepage)
           copyCount++;
-          const domain = new URL(s.base).hostname;
-          const googleUrl = `https://www.google.com/search?q=site:${domain}+"${encodeURIComponent(q)}"`;
           resCopy.innerHTML += `
-            <a href="${googleUrl}" target="_blank" class="result-item tap">
+            <a href="${searchUrl}" target="_blank" class="result-item tap">
               <strong>🌐 ${s.name} (Web)</strong>
               <span>Find "${q}" on this site via Google</span>
             </a>`;
