@@ -167,7 +167,7 @@
       <button class="search-btn tap" onclick="executeSearch()">Search All Sites</button>
       <div id="search-status" style="text-align:center; margin: 20px 0; font-size: 14px; color: var(--text-muted);"></div>
       <div id="res-direct"></div>
-      <div class="divider-text" id="search-divider" style="display:none;">REQUIRES MANUAL COPY</div>
+      <div class="divider-text" id="search-divider" style="display:none;">FIND VIA GOOGLE SEARCH</div>
       <div id="res-copy"></div>
     </div>
   </div>
@@ -185,7 +185,7 @@
     <div style="padding: 0 20px;">
       <h1 style="font-family:'Syne'; font-size: 26px; margin-bottom: 20px; font-weight: 800;">Settings</h1>
       <div class="result-item"><strong>Auto-Domain Engine</strong><span id="setting-domains" style="color:#fff;">Loading...</span></div>
-      <div class="result-item"><strong>App Version</strong><span>v6.0 Dynamic TMDB</span></div>
+      <div class="result-item"><strong>App Version</strong><span>v6.1 Dynamic Search Fix</span></div>
     </div>
   </div>
 
@@ -232,11 +232,12 @@
   </nav>
 
   <script>
-    const TMDB_API_KEY = '4e44d9029b1270a757cddc766a1bcb63'; // Public Demo Key
+    const TMDB_API_KEY = '4e44d9029b1270a757cddc766a1bcb63'; 
     const TMDB_BASE = 'https://api.themoviedb.org/3';
     const IMG_BASE = 'https://image.tmdb.org/t/p/w500';
     const BG_BASE = 'https://image.tmdb.org/t/p/original';
 
+    // NAYI WEBSITES ADD KAR DI GAYI HAIN
     const defaultSites = [
       { name: "MovieLinkBD", base: "https://serjy4.movielinkbd.de/", path: "/?s=", type: "wp", cat: "bengali" },
       { name: "RogMovies", base: "https://rogmovies.beauty/", path: "/?s=", type: "wp", cat: "hindi" },
@@ -251,9 +252,11 @@
       { name: "Zoryva X", base: "https://zoryva.me/", path: "/search?q=", type: "ott", cat: "adventure" },
       { name: "CinemaOS", base: "https://cinemaos.me/", path: "/search?q=", type: "ott", cat: "series" },
       { name: "SonixHub", base: "https://sonixhub.net/", path: "/search?q=", type: "ott", cat: "drama" },
-      { name: "Yupflix", base: "https://yupflix.org/", path: "/search?q=", type: "ott", cat: "comedy" },
+      { name: "Yoflix", base: "https://yupflix.org/", path: "/search?q=", type: "ott", cat: "comedy" },
       { name: "Movy", base: "https://www.movy.sx/", path: "", type: "copy", cat: "top" },
-      { name: "Cinejoy", base: "https://cinejoy.pk/", path: "", type: "copy", cat: "new" }
+      { name: "Cinejoy", base: "https://cinejoy.pk/", path: "", type: "copy", cat: "new" },
+      { name: "Sinot", base: "https://sinot.com/", path: "/?s=", type: "wp", cat: "trending" }, 
+      { name: "Movieslink.pd", base: "https://movielinkbd.pd/", path: "/?s=", type: "wp", cat: "bengali" }
     ];
 
     let sites = defaultSites;
@@ -440,18 +443,17 @@
       document.getElementById('sheet-overlay').classList.remove('active');
     }
 
+    // --- FIX: DOWNLOAD BUTTON & GOOGLE FALLBACK ---
     function updateWatchButton() {
       if (!currentDetailMovie) return;
       const btn = document.getElementById('final-watch-btn');
       
-      if (activeSite.path) {
+      if (activeSite.path && activeSite.path.trim() !== "") {
         btn.href = activeSite.base + activeSite.path + encodeURIComponent(currentDetailMovie.title);
       } else {
-        btn.href = activeSite.base;
-        btn.onclick = (e) => {
-          navigator.clipboard.writeText(currentDetailMovie.title);
-          alert('Movie name copied! Search inside the website.');
-        };
+        // AGAR SEARCH PATH NAHI HAI TOH GOOGLE SEARCH KARO
+        const domain = new URL(activeSite.base).hostname;
+        btn.href = `https://www.google.com/search?q=site:${domain}+"${encodeURIComponent(currentDetailMovie.title)}"`;
       }
     }
 
@@ -496,6 +498,7 @@
 
     function handleEnterSearch(e) { if (e.key === 'Enter') executeSearch(); }
 
+    // --- FIX: GLOBAL SEARCH (NO MORE HOMEPAGE REDIRECTS) ---
     function executeSearch() {
       const q = document.getElementById('search-input').value.trim();
       if (!q) return;
@@ -510,19 +513,23 @@
       let directCount = 0, copyCount = 0;
 
       sites.forEach(s => {
-        if (s.type === 'copy' || !s.path) {
-          copyCount++;
-          resCopy.innerHTML += `
-            <a href="${s.base}" target="_blank" class="result-item tap" onclick="navigator.clipboard.writeText('${q}')">
-              <strong>🔎 ${s.name}</strong>
-              <span>"${q}" copied • Tap search inside & paste</span>
-            </a>`;
-        } else {
+        if (s.path && s.path.trim() !== "") {
+          // Direct Search Supported
           directCount++;
           resDirect.innerHTML += `
             <a href="${s.base}${s.path}${encodeURIComponent(q)}" target="_blank" class="result-item tap">
               <strong>🎬 ${s.name}</strong>
               <span>Direct search for "${q}"</span>
+            </a>`;
+        } else {
+          // Google Search Fallback (No Homepage)
+          copyCount++;
+          const domain = new URL(s.base).hostname;
+          const googleUrl = `https://www.google.com/search?q=site:${domain}+"${encodeURIComponent(q)}"`;
+          resCopy.innerHTML += `
+            <a href="${googleUrl}" target="_blank" class="result-item tap">
+              <strong>🌐 ${s.name} (Web)</strong>
+              <span>Find "${q}" on this site via Google</span>
             </a>`;
         }
       });
