@@ -5,7 +5,6 @@
   <title>Liquid Vision</title>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    /* ================= LIQUID VISION UI ================= */
     :root {
       --bg: #030305;
       --text: #ffffff;
@@ -20,7 +19,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: 'Outfit', sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 110px; overflow-x: hidden; }
     
-    /* Animated Liquid Background */
+    /* Animated Background */
     .liquid-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #030305; }
     .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.4; animation: move 12s infinite alternate; }
     .blob-1 { width: 300px; height: 300px; background: var(--accent-2); top: -10%; left: -10%; }
@@ -32,21 +31,21 @@
     .tap { transition: transform 0.15s; }
     .tap:active { transform: scale(0.92); }
 
-    /* --- HEADER --- */
+    /* HEADER */
     .header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(to bottom, var(--bg) 20%, transparent); }
     .icon-btn { width: 45px; height: 45px; border-radius: 16px; display: flex; justify-content: center; align-items: center; font-size: 20px; cursor: pointer; }
-    .app-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: 1px; background: linear-gradient(90deg, #fff, #aaa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .app-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: 1px; background: linear-gradient(90deg, #fff, #aaa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; }
 
-    /* --- HERO --- */
+    /* HERO */
     .hero { position: relative; height: 500px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 20px 30px; }
-    .hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; z-index: -1; mask-image: linear-gradient(to bottom, black 40%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%); opacity: 0.7; }
+    .hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; z-index: -1; mask-image: linear-gradient(to bottom, black 40%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%); opacity: 0.7; transition: background-image 0.5s ease; }
     .hero-poster { width: 160px; height: 240px; border-radius: 20px; object-fit: cover; box-shadow: 0 20px 40px rgba(0,0,0,0.8); margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1); background: #15151a; }
     .hero-title { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 700; text-align: center; line-height: 1.2; margin-bottom: 10px; }
     .hero-tags { display: flex; gap: 10px; margin-bottom: 20px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
-    .hero-tags span { background: rgba(255,255,255,0.1); padding: 5px 12px; border-radius: 20px; }
+    .hero-tags span { background: rgba(255,255,255,0.1); padding: 5px 12px; border-radius: 20px; text-transform: uppercase; }
     .btn-watch { background: #fff; color: #000; padding: 16px 40px; border-radius: 99px; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; border: none; display: flex; align-items: center; gap: 10px; cursor: pointer; box-shadow: 0 10px 25px rgba(255,255,255,0.2); }
 
-    /* --- LISTS --- */
+    /* LISTS */
     .section-header { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 20px 15px; margin-top: 15px; }
     .section-header h2 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; }
     .scroll-row { display: flex; gap: 15px; overflow-x: auto; padding: 0 20px 20px; scroll-snap-type: x mandatory; }
@@ -55,13 +54,13 @@
     .card img { width: 100%; height: 100%; object-fit: cover; }
     .card p { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #ddd; }
 
-    /* --- BOTTOM NAV --- */
+    /* NAV */
     .bottom-nav { position: fixed; bottom: 25px; left: 20px; right: 20px; z-index: 100; border-radius: 35px; display: flex; justify-content: space-around; padding: 10px; background: var(--nav-bg); backdrop-filter: blur(40px); border: 1px solid var(--glass-border); }
     .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); font-size: 11px; font-family: 'Syne', sans-serif; font-weight: 700; padding: 8px 15px; border-radius: 25px; cursor: pointer; }
     .nav-item.active { color: #fff; background: rgba(255,255,255,0.1); }
     .nav-item i { font-style: normal; font-size: 20px; }
 
-    /* --- DRAWER --- */
+    /* DRAWER */
     .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 200; opacity: 0; pointer-events: none; transition: 0.3s; }
     .overlay.active { opacity: 1; pointer-events: all; }
     .drawer { position: fixed; top: 0; left: -100%; width: 85%; max-width: 320px; height: 100%; background: #0a0a0f; z-index: 250; padding: 30px 20px; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); overflow-y: auto; border-right: 1px solid var(--glass-border); }
@@ -71,7 +70,7 @@
     .prov-item.active { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
     .prov-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--glass-bg); display: flex; justify-content: center; align-items: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px; }
     
-    /* --- BOTTOM SHEET --- */
+    /* BOTTOM SHEET */
     .sheet-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 300; opacity: 0; pointer-events: none; transition: 0.3s; }
     .sheet-overlay.active { opacity: 1; pointer-events: all; }
     .bottom-sheet { position: fixed; bottom: 0; left: 0; right: 0; height: 88vh; background: #08080b; border-radius: 35px 35px 0 0; z-index: 350; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); display: flex; flex-direction: column; overflow: hidden; border-top: 1px solid var(--glass-border); transform: translateY(100%); }
@@ -92,7 +91,7 @@
 
     .watch-btn-final { width: 100%; background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); color: #fff; padding: 18px; border-radius: 18px; display: flex; align-items: center; justify-content: space-between; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; text-decoration: none; box-shadow: 0 10px 25px rgba(122, 0, 255, 0.3); border: none; }
 
-    /* --- OTHER VIEWS --- */
+    /* OTHER VIEWS */
     .page-view { display: none; padding-top: 90px; }
     .page-view.active { display: block; animation: fadeIn 0.3s; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -106,11 +105,12 @@
     .divider-text::before, .divider-text::after { content: ''; position: absolute; top: 50%; width: 25%; height: 1px; background: var(--glass-border); }
     .divider-text::before { left: 0; }
     .divider-text::after { right: 0; }
+    
+    .loader { text-align: center; padding: 40px; color: var(--text-muted); font-size: 14px; display: none; }
   </style>
 </head>
 <body>
 
-  <!-- LIQUID BACKGROUND -->
   <div class="liquid-bg">
     <div class="blob blob-1"></div>
     <div class="blob blob-2"></div>
@@ -132,33 +132,31 @@
 
   <!-- HOME VIEW -->
   <div id="view-home" class="page-view active" style="padding-top:0;">
-    <div class="hero">
+    <div class="hero" id="hero-section">
       <div class="hero-bg" id="hero-bg"></div>
       <img class="hero-poster" id="hero-img" src="" alt="">
       <div class="hero-title" id="hero-title">Loading...</div>
       <div class="hero-tags">
-        <span>4K Ultra HD</span>
+        <span id="hero-cat">Latest</span>
         <span id="hero-site">Site</span>
       </div>
       <button class="btn-watch tap" onclick="openSheet(currentHeroData)">
         <span>▶</span> Watch Now
       </button>
     </div>
+    
+    <div class="loader" id="home-loader">Fetching fresh content for this category...</div>
 
-    <div class="section-header">
-      <h2>Recent Uploads</h2>
-    </div>
-    <div class="scroll-row" id="list-recent"></div>
+    <div id="home-sections">
+      <div class="section-header"><h2>Recent Uploads</h2></div>
+      <div class="scroll-row" id="list-recent"></div>
 
-    <div class="section-header">
-      <h2>Movies</h2>
-    </div>
-    <div class="scroll-row" id="list-movies"></div>
+      <div class="section-header"><h2>Movies</h2></div>
+      <div class="scroll-row" id="list-movies"></div>
 
-    <div class="section-header">
-      <h2>Web Series</h2>
+      <div class="section-header"><h2>Web Series</h2></div>
+      <div class="scroll-row" id="list-series"></div>
     </div>
-    <div class="scroll-row" id="list-series"></div>
   </div>
 
   <!-- SEARCH VIEW -->
@@ -187,7 +185,7 @@
     <div style="padding: 0 20px;">
       <h1 style="font-family:'Syne'; font-size: 26px; margin-bottom: 20px; font-weight: 800;">Settings</h1>
       <div class="result-item"><strong>Auto-Domain Engine</strong><span id="setting-domains" style="color:#fff;">Loading...</span></div>
-      <div class="result-item"><strong>App Version</strong><span>v5.0 TMDB Hybrid</span></div>
+      <div class="result-item"><strong>App Version</strong><span>v6.0 Dynamic TMDB</span></div>
     </div>
   </div>
 
@@ -219,7 +217,6 @@
         <option value="480p">480p SD</option>
       </select>
 
-      <!-- Redirects to site's specific search page -->
       <a class="watch-btn-final tap" id="final-watch-btn" href="#" target="_blank">
         <div>▶ Get Download Link</div>
         <div>⬇️</div>
@@ -235,10 +232,10 @@
   </nav>
 
   <script>
-    // TMDB API Setup (For High-Quality Posters & Real Data)
     const TMDB_API_KEY = '4e44d9029b1270a757cddc766a1bcb63'; // Public Demo Key
     const TMDB_BASE = 'https://api.themoviedb.org/3';
     const IMG_BASE = 'https://image.tmdb.org/t/p/w500';
+    const BG_BASE = 'https://image.tmdb.org/t/p/original';
 
     const defaultSites = [
       { name: "MovieLinkBD", base: "https://serjy4.movielinkbd.de/", path: "/?s=", type: "wp", cat: "bengali" },
@@ -264,7 +261,6 @@
     let currentHeroData = null;
     let currentDetailMovie = null;
 
-    // INIT
     window.onload = async () => {
       renderProviders();
       try {
@@ -293,57 +289,128 @@
       `).join('');
     }
 
-    // WHEN SITE IS SELECTED
     function selectProvider(idx) {
       if (!sites[idx]) idx = 0;
       activeSite = sites[idx];
       localStorage.setItem('site_idx', idx);
       document.getElementById('header-title').innerText = activeSite.name.substring(0, 8);
       document.getElementById('hero-site').innerText = activeSite.name;
+      document.getElementById('hero-cat').innerText = activeSite.cat || 'Latest';
       toggleDrawer();
       renderProviders();
       
-      loadTMDBData();
+      loadDynamicData(activeSite.cat || 'trending');
     }
 
-    // --- TMDB DATA FETCHING (Real Posters & Full Lists) ---
-    async function loadTMDBData() {
-      try {
-        // 1. Fetch Trending (Recent)
-        const req1 = await fetch(`${TMDB_BASE}/trending/movie/day?api_key=${TMDB_API_KEY}`);
-        const data1 = await req1.json();
-        const recent = data1.results.slice(0, 10);
+    function getEndpoints(cat) {
+      let recent = `${TMDB_BASE}/trending/movie/day?api_key=${TMDB_API_KEY}`;
+      let movies = `${TMDB_BASE}/movie/popular?api_key=${TMDB_API_KEY}`;
+      let series = `${TMDB_BASE}/tv/popular?api_key=${TMDB_API_KEY}`;
 
-        // 2. Fetch Movies (Action/Popular)
-        const req2 = await fetch(`${TMDB_BASE}/movie/popular?api_key=${TMDB_API_KEY}`);
-        const data2 = await req2.json();
-        const movies = data2.results.slice(0, 10);
-
-        // 3. Fetch Web Series
-        const req3 = await fetch(`${TMDB_BASE}/tv/popular?api_key=${TMDB_API_KEY}`);
-        const data3 = await req3.json();
-        const series = data3.results.slice(0, 10);
-
-        renderHomeUI(recent, movies, series);
-      } catch (e) {
-        console.error("TMDB Fetch Error", e);
+      switch(cat) {
+        case 'bengali':
+          recent = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_original_language=bn&sort_by=popularity.desc`;
+          movies = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_original_language=bn&sort_by=vote_count.desc`;
+          series = `${TMDB_BASE}/discover/tv?api_key=${TMDB_API_KEY}&with_original_language=bn&sort_by=popularity.desc`;
+          break;
+        case 'hindi':
+        case 'bollywood':
+        case 'indian':
+          recent = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_original_language=hi&sort_by=popularity.desc`;
+          movies = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_original_language=hi&sort_by=vote_count.desc`;
+          series = `${TMDB_BASE}/discover/tv?api_key=${TMDB_API_KEY}&with_original_language=hi&sort_by=popularity.desc`;
+          break;
+        case 'action':
+          recent = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=28&sort_by=popularity.desc`;
+          movies = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=28&sort_by=vote_count.desc`;
+          break;
+        case 'thriller':
+          recent = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=53&sort_by=popularity.desc`;
+          movies = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=53&sort_by=vote_count.desc`;
+          break;
+        case 'scifi':
+          recent = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=878&sort_by=popularity.desc`;
+          movies = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=878&sort_by=vote_count.desc`;
+          break;
+        case 'adventure':
+          recent = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=12&sort_by=popularity.desc`;
+          movies = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=12&sort_by=vote_count.desc`;
+          break;
+        case 'drama':
+          recent = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=18&sort_by=popularity.desc`;
+          movies = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=18&sort_by=vote_count.desc`;
+          break;
+        case 'comedy':
+          recent = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=35&sort_by=popularity.desc`;
+          movies = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=35&sort_by=vote_count.desc`;
+          break;
+        case 'series':
+        case 'histream':
+          recent = `${TMDB_BASE}/tv/popular?api_key=${TMDB_API_KEY}`;
+          movies = `${TMDB_BASE}/tv/top_rated?api_key=${TMDB_API_KEY}`;
+          series = `${TMDB_BASE}/tv/airing_today?api_key=${TMDB_API_KEY}`;
+          break;
+        case 'new':
+          recent = `${TMDB_BASE}/movie/now_playing?api_key=${TMDB_API_KEY}`;
+          movies = `${TMDB_BASE}/movie/upcoming?api_key=${TMDB_API_KEY}`;
+          break;
+        case 'top':
+          recent = `${TMDB_BASE}/movie/top_rated?api_key=${TMDB_API_KEY}`;
+          movies = `${TMDB_BASE}/movie/top_rated?api_key=${TMDB_API_KEY}`;
+          break;
       }
+      return { recent, movies, series };
+    }
+
+    async function loadDynamicData(cat) {
+      document.getElementById('home-sections').style.display = 'none';
+      document.getElementById('home-loader').style.display = 'block';
+      
+      const urls = getEndpoints(cat);
+      
+      try {
+        const [res1, res2, res3] = await Promise.all([
+          fetch(urls.recent), fetch(urls.movies), fetch(urls.series)
+        ]);
+        
+        const d1 = await res1.json();
+        const d2 = await res2.json();
+        const d3 = await res3.json();
+        
+        const recentList = (d1.results && d1.results.length > 0) ? d1.results.slice(0, 10) : d2.results.slice(0, 10);
+        const moviesList = (d2.results && d2.results.length > 0) ? d2.results.slice(0, 10) : d1.results.slice(0, 10);
+        const seriesList = (d3.results && d3.results.length > 0) ? d3.results.slice(0, 10) : d1.results.slice(0, 10);
+
+        renderHomeUI(recentList, moviesList, seriesList);
+        
+      } catch (e) {
+        console.error(e);
+        const fb1 = await (await fetch(`${TMDB_BASE}/trending/movie/day?api_key=${TMDB_API_KEY}`)).json();
+        renderHomeUI(fb1.results, fb1.results, fb1.results);
+      }
+      
+      document.getElementById('home-loader').style.display = 'none';
+      document.getElementById('home-sections').style.display = 'block';
     }
 
     function renderHomeUI(recent, movies, series) {
-      // Setup Hero
+      if(!recent || recent.length === 0) return;
+      
+      const hero = recent[0];
+      const bgImg = hero.backdrop_path ? BG_BASE + hero.backdrop_path : IMG_BASE + hero.poster_path;
+      
       currentHeroData = {
-        title: recent[0].title || recent[0].name,
-        img: IMG_BASE + recent[0].poster_path,
+        title: hero.title || hero.name,
+        img: IMG_BASE + hero.poster_path
       };
       
-      document.getElementById('hero-bg').style.backgroundImage = `url(${IMG_BASE + recent[0].backdrop_path})`;
-      document.getElementById('hero-img').src = IMG_BASE + recent[0].poster_path;
+      document.getElementById('hero-bg').style.backgroundImage = `url(${bgImg})`;
+      document.getElementById('hero-img').src = currentHeroData.img;
       document.getElementById('hero-title').innerText = currentHeroData.title;
 
       const createCard = (item) => {
         const title = item.title || item.name;
-        const img = IMG_BASE + item.poster_path;
+        const img = item.poster_path ? IMG_BASE + item.poster_path : 'https://via.placeholder.com/300x450/15151a/fff?text=No+Image';
         return `
         <div class="card tap" onclick="openSheet('${encodeURIComponent(JSON.stringify({title: title, img: img}))}')">
           <div class="card-img-wrap"><img src="${img}" loading="lazy"></div>
@@ -356,7 +423,6 @@
       document.getElementById('list-series').innerHTML = series.map(m => createCard(m)).join('');
     }
 
-    // --- BOTTOM SHEET & DOWNLOAD REDIRECT (Fixing the issue) ---
     function openSheet(encodedMovie) {
       currentDetailMovie = JSON.parse(decodeURIComponent(encodedMovie));
       
@@ -374,16 +440,13 @@
       document.getElementById('sheet-overlay').classList.remove('active');
     }
 
-    // THIS IS THE MAGIC: It directly redirects to the site's search page for the movie
     function updateWatchButton() {
       if (!currentDetailMovie) return;
       const btn = document.getElementById('final-watch-btn');
       
       if (activeSite.path) {
-        // If site supports search (e.g. /?s= or /search?q=)
         btn.href = activeSite.base + activeSite.path + encodeURIComponent(currentDetailMovie.title);
       } else {
-        // If site doesn't have a search path, copy title and open base site
         btn.href = activeSite.base;
         btn.onclick = (e) => {
           navigator.clipboard.writeText(currentDetailMovie.title);
@@ -408,7 +471,6 @@
       }
     }
 
-    // --- NAVIGATION ---
     function switchView(viewName) {
       document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -432,7 +494,6 @@
       }
     }
 
-    // --- SEARCH LOGIC ---
     function handleEnterSearch(e) { if (e.key === 'Enter') executeSearch(); }
 
     function executeSearch() {
