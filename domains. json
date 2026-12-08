@@ -14,7 +14,5 @@
   { "name": "SonixHub", "base": "https://sonixhub.net", "path": "/search?q=", "type": "ott", "cat": "drama" },
   { "name": "Yoflix", "base": "https://yupflix.org", "path": "/search?q=", "type": "ott", "cat": "comedy" },
   { "name": "Movy", "base": "https://www.movy.sx", "path": "", "type": "copy", "cat": "top" },
-  { "name": "Cinejoy", "base": "https://cinejoy.pk", "path": "", "type": "copy", "cat": "new" },
-  { "name": "Sinot", "base": "https://sinot.com", "path": "/?s=", "type": "wp", "cat": "trending" },
-  { "name": "Movieslink.pd", "base": "https://movieslink.pd", "path": "/?s=", "type": "wp", "cat": "bengali" }
+  { "name": "Cinejoy", "base": "https://cinejoy.pk", "path": "", "type": "copy", "cat": "new" }
 ]
