@@ -3,7 +3,6 @@
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>NK Flix</title>
-  <!-- YE LINE MANIFEST KE LIYE ZAROORI HAI -->
   <link rel="manifest" href="manifest.json">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
@@ -174,14 +173,11 @@
       
       <div id="res-direct"></div>
       
-      <!-- ========================================== -->
-      <!-- NAYA SECTION ADD KIYA GAYA HAI (NOT AVAILABLE) -->
-      <!-- ========================================== -->
+      <!-- NAYA SECTION (NOT AVAILABLE) -->
       <div id="unavailable-section" style="display: none;">
         <div class="divider-text" style="color: var(--accent-1);">NOT AVAILABLE ON THIS WEBSITE</div>
         <div id="res-unavailable"></div>
       </div>
-      <!-- ========================================== -->
       
       <div class="divider-text" id="search-divider" style="display:none;">MANUAL SEARCH SITES</div>
       <div id="res-copy"></div>
@@ -280,7 +276,6 @@
     let currentHeroData = null;
     let currentDetailMovie = null;
 
-    // SERVICE WORKER REGISTRATION (PWA)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js').catch(err => console.log('SW failed', err));
@@ -554,7 +549,46 @@
       return s.length < 2 || /(.)\1{3,}/.test(s) || (!/[aeiouy0-9]/.test(s) && s.length > 3) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(s);
     }
 
-    function executeSearch() {
+    // ==========================================
+    // YAHAN SE ASLI AVAILABILITY CHECK SHURU HOTA HAI
+    // ==========================================
+    
+    // Ek function jo proxy ke zariye check karega ki website par movie hai ya nahi
+    async function checkAvailability(site, query) {
+      const url = buildSearchUrl(site, query);
+      
+      // Agar site Manual hai (jaise Movy), toh usko direct pass kar do
+      if (!site.path || site.path.trim() === "") {
+        return { site: site, url: url, available: true, isManual: true };
+      }
+
+      try {
+        // Free CORS Proxy ka use karke website ka data fetch kar rahe hain
+        const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
+        const response = await fetch(proxyUrl);
+        const data = await response.json();
+        
+        const html = (data.contents || "").toLowerCase();
+        const searchTitle = query.toLowerCase().replace(/[^a-z0-9]/g, ''); // Special characters hatao
+        
+        // Check karne ka logic: 
+        // Agar HTML mein movie ka naam hai aur "not found" jaisa koi message nahi hai
+        const isNotFound = html.includes("nothing found") || html.includes("no results found") || html.includes("not found");
+        const hasMovie = html.includes(query.toLowerCase()) || html.includes(searchTitle);
+        
+        if (hasMovie && !isNotFound) {
+          return { site: site, url: url, available: true, isManual: false };
+        } else {
+          return { site: site, url: url, available: false, isManual: false };
+        }
+        
+      } catch (error) {
+        // Agar proxy fail ho jaye ya time out ho jaye, toh usko unavailable maan lo
+        return { site: site, url: url, available: false, isManual: false };
+      }
+    }
+
+    async function executeSearch() {
       const q = document.getElementById('search-input').value.trim();
       if (!q) return;
 
@@ -579,49 +613,44 @@
       divider.style.display = 'none';
       unavailableSection.style.display = 'none';
       
-      document.getElementById('search-status').innerText = `Scanning ${sites.length} sites...`;
-      
+      document.getElementById('search-status').innerText = `Scanning ${sites.length} sites for "${q}"... Please wait.`;
+
+      // Saari websites ko ek sath check karna shuru karo
+      const checkPromises = sites.map(s => checkAvailability(s, q));
+      const results = await Promise.all(checkPromises);
+
       let directCount = 0, copyCount = 0, unavailableCount = 0;
 
-      sites.forEach(s => {
-        const searchUrl = buildSearchUrl(s, q);
-        
-        // =========================================================
-        // YAHAN AAP CONDITION LAGA SAKTE HAIN
-        // Agar aap chahte hain ki koi site "Not Available" mein dikhe,
-        // toh us site ka naam yahan daal dein.
-        // Example: if (s.name === "RockMovies") { isUnavailable = true; }
-        // =========================================================
-        let isUnavailable = false; 
-        
-        if (isUnavailable) {
+      // Result ke hisaab se sections mein divide karo
+      results.forEach(res => {
+        if (res.isManual) {
+            copyCount++;
+            resCopy.innerHTML += `
+              <a href="${res.url}" target="_blank" rel="noopener noreferrer" class="result-item tap" onclick="navigator.clipboard.writeText('${q}')">
+                <strong>📋 ${res.site.name} (Manual)</strong>
+                <span>"${q}" copied • Tap to open site & paste</span>
+              </a>`;
+        } else if (res.available) {
+            directCount++;
+            resDirect.innerHTML += `
+              <a href="${res.url}" target="_blank" rel="noopener noreferrer" class="result-item tap">
+                <strong>🎬 ${res.site.name}</strong>
+                <span>Direct search for "${q}"</span>
+              </a>`;
+        } else {
             unavailableCount++;
             resUnavailable.innerHTML += `
               <div class="result-item tap" style="border-color: rgba(255,42,85,0.5);">
-                <strong style="color: var(--accent-1);">🚫 ${s.name}</strong>
+                <strong style="color: var(--accent-1);">🚫 ${res.site.name}</strong>
                 <span>Not available on this site</span>
               </div>`;
-        } else if (s.path && s.path.trim() !== "") {
-          directCount++;
-          resDirect.innerHTML += `
-            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap">
-              <strong>🎬 ${s.name}</strong>
-              <span>Direct search for "${q}"</span>
-            </a>`;
-        } else {
-          copyCount++;
-          resCopy.innerHTML += `
-            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap" onclick="navigator.clipboard.writeText('${q}')">
-              <strong>📋 ${s.name} (Manual)</strong>
-              <span>"${q}" copied • Tap to open site & paste</span>
-            </a>`;
         }
       });
 
       if (unavailableCount > 0) unavailableSection.style.display = 'block';
       if ((directCount > 0 || unavailableCount > 0) && copyCount > 0) divider.style.display = 'block';
       
-      document.getElementById('search-status').innerText = `Found on ${directCount} sites.`;
+      document.getElementById('search-status').innerText = `Found on ${directCount} out of ${sites.length} sites.`;
     }
 
     function searchFromDetail() {
