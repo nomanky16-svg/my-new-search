@@ -1,8 +1,8 @@
 [
   {
     "name": "MovieLinkBD",
-    "base": "https://serjy4.movielinkbd.de",
-    "path": "/?s=",
+    "base": "https://vm5b8y.movielinkbd.de",
+    "path": "/search?q=",
     "type": "wp",
     "cat": "bengali"
   },
@@ -30,7 +30,7 @@
   {
     "name": "Cinevood",
     "base": "https://cinevood.net",
-    "path": "/?s=",
+    "path": "/search.html?q=",
     "type": "wp",
     "cat": "new"
   },
@@ -44,8 +44,8 @@
   {
     "name": "Ghostflix",
     "base": "https://ghostflix.st",
-    "path": "",
-    "type": "copy",
+    "path": "/browse?q=",
+    "type": "ott",
     "cat": "action"
   },
   {
@@ -107,8 +107,8 @@
   {
     "name": "Cinejoy",
     "base": "https://cinejoy.pk",
-    "path": "",
-    "type": "copy",
+    "path": "/search?q=",
+    "type": "ott",
     "cat": "new"
   }
 ]
