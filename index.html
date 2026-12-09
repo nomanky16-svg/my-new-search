@@ -173,6 +173,16 @@
       <div id="search-status" style="text-align:center; margin: 20px 0; font-size: 14px; color: var(--text-muted);"></div>
       
       <div id="res-direct"></div>
+      
+      <!-- ========================================== -->
+      <!-- NAYA SECTION ADD KIYA GAYA HAI (NOT AVAILABLE) -->
+      <!-- ========================================== -->
+      <div id="unavailable-section" style="display: none;">
+        <div class="divider-text" style="color: var(--accent-1);">NOT AVAILABLE ON THIS WEBSITE</div>
+        <div id="res-unavailable"></div>
+      </div>
+      <!-- ========================================== -->
+      
       <div class="divider-text" id="search-divider" style="display:none;">MANUAL SEARCH SITES</div>
       <div id="res-copy"></div>
     </div>
@@ -552,23 +562,46 @@
         document.getElementById('search-status').innerText = `❌ "${q}" is not a valid movie name.`;
         document.getElementById('res-direct').innerHTML = '';
         document.getElementById('res-copy').innerHTML = '';
+        document.getElementById('unavailable-section').style.display = 'none';
         document.getElementById('search-divider').style.display = 'none';
         return;
       }
 
       const resDirect = document.getElementById('res-direct');
+      const resUnavailable = document.getElementById('res-unavailable');
+      const unavailableSection = document.getElementById('unavailable-section');
       const resCopy = document.getElementById('res-copy');
       const divider = document.getElementById('search-divider');
       
-      resDirect.innerHTML = ''; resCopy.innerHTML = ''; divider.style.display = 'none';
+      resDirect.innerHTML = ''; 
+      resUnavailable.innerHTML = '';
+      resCopy.innerHTML = ''; 
+      divider.style.display = 'none';
+      unavailableSection.style.display = 'none';
+      
       document.getElementById('search-status').innerText = `Scanning ${sites.length} sites...`;
       
-      let directCount = 0, copyCount = 0;
+      let directCount = 0, copyCount = 0, unavailableCount = 0;
 
       sites.forEach(s => {
         const searchUrl = buildSearchUrl(s, q);
         
-        if (s.path && s.path.trim() !== "") {
+        // =========================================================
+        // YAHAN AAP CONDITION LAGA SAKTE HAIN
+        // Agar aap chahte hain ki koi site "Not Available" mein dikhe,
+        // toh us site ka naam yahan daal dein.
+        // Example: if (s.name === "RockMovies") { isUnavailable = true; }
+        // =========================================================
+        let isUnavailable = false; 
+        
+        if (isUnavailable) {
+            unavailableCount++;
+            resUnavailable.innerHTML += `
+              <div class="result-item tap" style="border-color: rgba(255,42,85,0.5);">
+                <strong style="color: var(--accent-1);">🚫 ${s.name}</strong>
+                <span>Not available on this site</span>
+              </div>`;
+        } else if (s.path && s.path.trim() !== "") {
           directCount++;
           resDirect.innerHTML += `
             <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap">
@@ -585,8 +618,10 @@
         }
       });
 
-      if (directCount > 0 && copyCount > 0) divider.style.display = 'block';
-      document.getElementById('search-status').innerText = `Found on ${directCount + copyCount} sites.`;
+      if (unavailableCount > 0) unavailableSection.style.display = 'block';
+      if ((directCount > 0 || unavailableCount > 0) && copyCount > 0) divider.style.display = 'block';
+      
+      document.getElementById('search-status').innerText = `Found on ${directCount} sites.`;
     }
 
     function searchFromDetail() {
