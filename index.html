@@ -3,6 +3,7 @@
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>NK Flix</title>
+  <!-- YE LINE MANIFEST KE LIYE ZAROORI HAI -->
   <link rel="manifest" href="manifest.json">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
@@ -172,13 +173,6 @@
       <div id="search-status" style="text-align:center; margin: 20px 0; font-size: 14px; color: var(--text-muted);"></div>
       
       <div id="res-direct"></div>
-      
-      <!-- NAYA SECTION (NOT AVAILABLE) -->
-      <div id="unavailable-section" style="display: none;">
-        <div class="divider-text" style="color: var(--accent-1);">NOT AVAILABLE ON THIS WEBSITE</div>
-        <div id="res-unavailable"></div>
-      </div>
-      
       <div class="divider-text" id="search-divider" style="display:none;">MANUAL SEARCH SITES</div>
       <div id="res-copy"></div>
     </div>
@@ -252,9 +246,6 @@
     const IMG_BASE = 'https://image.tmdb.org/t/p/w500';
     const BG_BASE = 'https://image.tmdb.org/t/p/original';
 
-    // AAPKA CLOUDFLARE WORKER URL YAHAN SET HAI
-    const MY_WORKER_URL = 'https://weathered-term-0a4b.nomanky16.workers.dev'; 
-
     const defaultSites = [
       { name: "MovieLinkBD", base: "https://vm5b8y.movielinkbd.de", path: "/search?q=", type: "wp", cat: "bengali" },
       { name: "RogMovies", base: "https://rogmovies.beauty", path: "/?s=", type: "wp", cat: "hindi" },
@@ -279,6 +270,7 @@
     let currentHeroData = null;
     let currentDetailMovie = null;
 
+    // SERVICE WORKER REGISTRATION (PWA)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js').catch(err => console.log('SW failed', err));
@@ -552,49 +544,7 @@
       return s.length < 2 || /(.)\1{3,}/.test(s) || (!/[aeiouy0-9]/.test(s) && s.length > 3) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(s);
     }
 
-    // YAHAN UPDATE KIYA GAYA HAI - Timeout aur Cloudflare block check
-    async function checkAvailability(site, query) {
-      const url = buildSearchUrl(site, query);
-      
-      if (site.type === "copy") {
-        return { site: site, url: url, available: true, isManual: true };
-      }
-
-      try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 8000); // 8 second timeout
-
-        const proxyUrl = `${MY_WORKER_URL}?url=${encodeURIComponent(url)}`;
-        const response = await fetch(proxyUrl, { signal: controller.signal });
-        clearTimeout(timeoutId);
-
-        const html = await response.text();
-        const lowerHtml = html.toLowerCase();
-        
-        // Agar site ne Cloudflare ya Access Denied dikhaya hai, toh hum maan lenge ki site ne block kiya hai
-        // Aisi site ko hum "Direct" list mein bhejenge taaki user khud check kar sake
-        const isBlocked = lowerHtml.includes("cloudflare") || lowerHtml.includes("just a moment") || lowerHtml.includes("attention required") || lowerHtml.includes("access denied") || lowerHtml.includes("403 forbidden");
-
-        if (isBlocked) {
-           return { site: site, url: url, available: true, isManual: false };
-        }
-
-        const searchTitle = query.toLowerCase().replace(/[^a-z0-9]/g, ''); 
-        const isNotFound = lowerHtml.includes("nothing found") || lowerHtml.includes("no results found") || lowerHtml.includes("not found") || lowerHtml.includes("sorry, but nothing matched");
-        const hasMovie = lowerHtml.includes(query.toLowerCase()) || lowerHtml.includes(searchTitle);
-        
-        if (hasMovie && !isNotFound) {
-          return { site: site, url: url, available: true, isManual: false };
-        } else {
-          return { site: site, url: url, available: false, isManual: false };
-        }
-      } catch (error) {
-        // Agar timeout ho gaya, toh usko direct list mein daal do
-        return { site: site, url: url, available: true, isManual: false };
-      }
-    }
-
-    async function executeSearch() {
+    function executeSearch() {
       const q = document.getElementById('search-input').value.trim();
       if (!q) return;
 
@@ -602,59 +552,41 @@
         document.getElementById('search-status').innerText = `❌ "${q}" is not a valid movie name.`;
         document.getElementById('res-direct').innerHTML = '';
         document.getElementById('res-copy').innerHTML = '';
-        document.getElementById('unavailable-section').style.display = 'none';
         document.getElementById('search-divider').style.display = 'none';
         return;
       }
 
       const resDirect = document.getElementById('res-direct');
-      const resUnavailable = document.getElementById('res-unavailable');
-      const unavailableSection = document.getElementById('unavailable-section');
       const resCopy = document.getElementById('res-copy');
       const divider = document.getElementById('search-divider');
       
-      resDirect.innerHTML = ''; 
-      resUnavailable.innerHTML = '';
-      resCopy.innerHTML = ''; 
-      divider.style.display = 'none';
-      unavailableSection.style.display = 'none';
+      resDirect.innerHTML = ''; resCopy.innerHTML = ''; divider.style.display = 'none';
+      document.getElementById('search-status').innerText = `Scanning ${sites.length} sites...`;
       
-      document.getElementById('search-status').innerText = `Scanning ${sites.length} sites for "${q}"... Please wait.`;
+      let directCount = 0, copyCount = 0;
 
-      const checkPromises = sites.map(s => checkAvailability(s, q));
-      const results = await Promise.all(checkPromises);
-
-      let directCount = 0, copyCount = 0, unavailableCount = 0;
-
-      results.forEach(res => {
-        if (res.isManual) {
-            copyCount++;
-            resCopy.innerHTML += `
-              <a href="${res.url}" target="_blank" rel="noopener noreferrer" class="result-item tap" onclick="navigator.clipboard.writeText('${q}')">
-                <strong>📋 ${res.site.name} (Manual)</strong>
-                <span>"${q}" copied • Tap to open site & paste</span>
-              </a>`;
-        } else if (res.available) {
-            directCount++;
-            resDirect.innerHTML += `
-              <a href="${res.url}" target="_blank" rel="noopener noreferrer" class="result-item tap">
-                <strong>🎬 ${res.site.name}</strong>
-                <span>Direct search for "${q}"</span>
-              </a>`;
+      sites.forEach(s => {
+        const searchUrl = buildSearchUrl(s, q);
+        
+        if (s.path && s.path.trim() !== "") {
+          directCount++;
+          resDirect.innerHTML += `
+            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap">
+              <strong>🎬 ${s.name}</strong>
+              <span>Direct search for "${q}"</span>
+            </a>`;
         } else {
-            unavailableCount++;
-            resUnavailable.innerHTML += `
-              <div class="result-item tap" style="border-color: rgba(255,42,85,0.5);">
-                <strong style="color: var(--accent-1);">🚫 ${res.site.name}</strong>
-                <span>Not available on this site</span>
-              </div>`;
+          copyCount++;
+          resCopy.innerHTML += `
+            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap" onclick="navigator.clipboard.writeText('${q}')">
+              <strong>📋 ${s.name} (Manual)</strong>
+              <span>"${q}" copied • Tap to open site & paste</span>
+            </a>`;
         }
       });
 
-      if (unavailableCount > 0) unavailableSection.style.display = 'block';
-      if ((directCount > 0 || unavailableCount > 0) && copyCount > 0) divider.style.display = 'block';
-      
-      document.getElementById('search-status').innerText = `Found on ${directCount} out of ${sites.length} sites.`;
+      if (directCount > 0 && copyCount > 0) divider.style.display = 'block';
+      document.getElementById('search-status').innerText = `Found on ${directCount + copyCount} sites.`;
     }
 
     function searchFromDetail() {
