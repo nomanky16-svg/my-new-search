@@ -74,6 +74,10 @@
     .sheet-overlay.active { opacity: 1; pointer-events: all; }
     .bottom-sheet { position: fixed; bottom: 0; left: 0; right: 0; height: 88vh; background: #08080b; border-radius: 35px 35px 0 0; z-index: 350; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); display: flex; flex-direction: column; overflow: hidden; border-top: 1px solid var(--glass-border); transform: translateY(100%); }
     .bottom-sheet.open { transform: translateY(0); }
+    
+    /* NAYA BACK BUTTON CSS */
+    .sheet-back-btn { position: absolute; top: 20px; left: 20px; z-index: 10; width: 40px; height: 40px; font-size: 22px; }
+    
     .sheet-drag { width: 60px; height: 5px; background: rgba(255,255,255,0.2); border-radius: 10px; margin: 15px auto 15px; }
     .sheet-scroll { flex: 1; overflow-y: auto; padding: 0 20px 100px; }
     
@@ -186,13 +190,17 @@
     <div style="padding: 0 20px;">
       <h1 style="font-family:'Syne'; font-size: 26px; margin-bottom: 20px; font-weight: 800;">Settings</h1>
       <div class="result-item"><strong>Auto-Domain Engine</strong><span id="setting-domains" style="color:#fff;">Loading...</span></div>
-      <div class="result-item"><strong>App Version</strong><span>v8.1 (Ultimate Auto-Search)</span></div>
+      <div class="result-item"><strong>App Version</strong><span>v8.4 (Back Button Added)</span></div>
     </div>
   </div>
 
   <!-- BOTTOM SHEET -->
   <div class="sheet-overlay" id="sheet-overlay" onclick="closeSheet()"></div>
   <div class="bottom-sheet" id="bottom-sheet">
+    
+    <!-- NAYA BACK BUTTON -->
+    <button class="icon-btn glass tap sheet-back-btn" onclick="closeSheet()">←</button>
+    
     <div class="sheet-drag" onclick="closeSheet()"></div>
     <div class="sheet-scroll">
       <img class="detail-img" id="det-img" src="">
