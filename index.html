@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Liquid Vision</title>
+  <title>NK Flix</title>
+  <!-- YE LINE MANIFEST KE LIYE ZAROORI HAI -->
+  <link rel="manifest" href="manifest.json">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -75,7 +77,6 @@
     .bottom-sheet { position: fixed; bottom: 0; left: 0; right: 0; height: 88vh; background: #08080b; border-radius: 35px 35px 0 0; z-index: 350; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); display: flex; flex-direction: column; overflow: hidden; border-top: 1px solid var(--glass-border); transform: translateY(100%); }
     .bottom-sheet.open { transform: translateY(0); }
     
-    /* NAYA BACK BUTTON CSS */
     .sheet-back-btn { position: absolute; top: 20px; left: 20px; z-index: 10; width: 40px; height: 40px; font-size: 22px; }
     
     .sheet-drag { width: 60px; height: 5px; background: rgba(255,255,255,0.2); border-radius: 10px; margin: 15px auto 15px; }
@@ -121,7 +122,7 @@
 
   <header class="header">
     <div class="icon-btn glass tap" onclick="openDrawer()">☰</div>
-    <div class="app-title" id="header-title">LIQUID</div>
+    <div class="app-title" id="header-title">NK FLIX</div>
     <div style="display:flex; gap:10px;">
       <div class="icon-btn glass tap" onclick="switchView('search')">🔍</div>
     </div>
@@ -190,7 +191,7 @@
     <div style="padding: 0 20px;">
       <h1 style="font-family:'Syne'; font-size: 26px; margin-bottom: 20px; font-weight: 800;">Settings</h1>
       <div class="result-item"><strong>Auto-Domain Engine</strong><span id="setting-domains" style="color:#fff;">Loading...</span></div>
-      <div class="result-item"><strong>App Version</strong><span>v8.4 (Back Button Added)</span></div>
+      <div class="result-item"><strong>App Version</strong><span>v1.0 (NK Flix)</span></div>
     </div>
   </div>
 
@@ -198,7 +199,6 @@
   <div class="sheet-overlay" id="sheet-overlay" onclick="closeSheet()"></div>
   <div class="bottom-sheet" id="bottom-sheet">
     
-    <!-- NAYA BACK BUTTON -->
     <button class="icon-btn glass tap sheet-back-btn" onclick="closeSheet()">←</button>
     
     <div class="sheet-drag" onclick="closeSheet()"></div>
@@ -226,7 +226,7 @@
         <option value="480p">480p SD</option>
       </select>
 
-      <a class="watch-btn-final tap" id="final-watch-btn" href="#" target="_blank">
+      <a class="watch-btn-final tap" id="final-watch-btn" href="#" target="_blank" rel="noopener noreferrer">
         <div>▶ Get Download Link</div>
         <div>⬇️</div>
       </a>
@@ -269,6 +269,13 @@
     let activeSite = sites[0];
     let currentHeroData = null;
     let currentDetailMovie = null;
+
+    // SERVICE WORKER REGISTRATION (PWA)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(err => console.log('SW failed', err));
+      });
+    }
 
     window.onload = async () => {
       renderProviders();
@@ -489,7 +496,10 @@
     }
 
     function openBrowserDirect() {
-      if (currentDetailMovie) window.open(document.getElementById('final-watch-btn').href, '_blank');
+      if (currentDetailMovie) {
+          const url = document.getElementById('final-watch-btn').href;
+          window.open(url, '_blank', 'noopener,noreferrer');
+      }
     }
 
     function saveCurrentMovie() {
@@ -561,14 +571,14 @@
         if (s.path && s.path.trim() !== "") {
           directCount++;
           resDirect.innerHTML += `
-            <a href="${searchUrl}" target="_blank" class="result-item tap">
+            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap">
               <strong>🎬 ${s.name}</strong>
               <span>Direct search for "${q}"</span>
             </a>`;
         } else {
           copyCount++;
           resCopy.innerHTML += `
-            <a href="${searchUrl}" target="_blank" class="result-item tap" onclick="navigator.clipboard.writeText('${q}')">
+            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap" onclick="navigator.clipboard.writeText('${q}')">
               <strong>📋 ${s.name} (Manual)</strong>
               <span>"${q}" copied • Tap to open site & paste</span>
             </a>`;
