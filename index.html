@@ -238,7 +238,6 @@
     const IMG_BASE = 'https://image.tmdb.org/t/p/w500';
     const BG_BASE = 'https://image.tmdb.org/t/p/original';
 
-    // Ghostflix, Movy, Cinejoy paths removed (they use manual copy)
     const defaultSites = [
       { name: "MovieLinkBD", base: "https://serjy4.movielinkbd.de", path: "/?s=", type: "wp", cat: "bengali" },
       { name: "RogMovies", base: "https://rogmovies.beauty", path: "/?s=", type: "wp", cat: "hindi" },
@@ -275,7 +274,6 @@
         }
       } catch(e) {}
       
-      // Load without opening drawer
       selectProvider(parseInt(localStorage.getItem('site_idx')) || 0);
     };
 
@@ -306,7 +304,7 @@
       document.getElementById('hero-site').innerText = activeSite.name;
       document.getElementById('hero-cat').innerText = activeSite.cat || 'Latest';
       
-      closeDrawer(); // Always close drawer when a site is selected
+      closeDrawer(); 
       
       renderProviders();
       loadDynamicData(activeSite.cat || 'trending');
@@ -450,7 +448,6 @@
       document.getElementById('sheet-overlay').classList.remove('active');
     }
 
-    // Strict URL builder to prevent double slashes
     function buildSearchUrl(site, query) {
       const q = encodeURIComponent(query).replace(/%20/g, '+');
       
@@ -524,7 +521,6 @@
 
     function handleEnterSearch(e) { if (e.key === 'Enter') executeSearch(); }
 
-    // Gibberish Filter Logic
     function isGibberish(str) {
       const s = str.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
       return s.length < 2 || /(.)\1{3,}/.test(s) || (!/[aeiouy0-9]/.test(s) && s.length > 3) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(s);
@@ -534,7 +530,6 @@
       const q = document.getElementById('search-input').value.trim();
       if (!q) return;
 
-      // Gibberish Check
       if (isGibberish(q)) {
         document.getElementById('search-status').innerText = `❌ "${q}" is not a valid movie name.`;
         document.getElementById('res-direct').innerHTML = '';
