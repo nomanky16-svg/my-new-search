@@ -3,7 +3,6 @@
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>NK Flix</title>
-  <!-- YE LINE MANIFEST KE LIYE ZAROORI HAI -->
   <link rel="manifest" href="manifest.json">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
@@ -102,7 +101,8 @@
 
     .search-box { width: 100%; padding: 18px 20px; border-radius: 20px; background: var(--glass-bg); color: #fff; font-size: 16px; border: 1px solid var(--glass-border); outline: none; margin-bottom: 15px; backdrop-filter: blur(10px); }
     .search-btn { width: 100%; padding: 16px; border-radius: 20px; background: #fff; color: #000; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; border: none; cursor: pointer; }
-    .result-item { background: var(--glass-bg); backdrop-filter: blur(10px); padding: 16px; border-radius: 18px; margin-bottom: 12px; text-decoration: none; color: #fff; display: block; border: 1px solid var(--glass-border); cursor: pointer; }
+    .result-item { background: var(--glass-bg); backdrop-filter: blur(10px); padding: 16px; border-radius: 18px; margin-bottom: 12px; text-decoration: none; color: #fff; display: block; border: 1px solid var(--glass-border); cursor: pointer; transition: 0.2s; }
+    .result-item:active { transform: scale(0.98); }
     .result-item strong { display: block; font-family: 'Syne', sans-serif; font-size: 15px; margin-bottom: 4px; }
     .result-item span { font-size: 12px; color: var(--text-muted); }
     .divider-text { text-align: center; font-size: 12px; color: var(--text-muted); margin: 20px 0; position: relative; font-weight: 600; }
@@ -191,7 +191,7 @@
     <div style="padding: 0 20px;">
       <h1 style="font-family:'Syne'; font-size: 26px; margin-bottom: 20px; font-weight: 800;">Settings</h1>
       <div class="result-item"><strong>Auto-Domain Engine</strong><span id="setting-domains" style="color:#fff;">Loading...</span></div>
-      <div class="result-item"><strong>App Version</strong><span>v1.0 (NK Flix)</span></div>
+      <div class="result-item"><strong>App Version</strong><span>v2.0 (NK Flix)</span></div>
     </div>
   </div>
 
@@ -424,178 +424,4 @@
       
       currentHeroData = {
         title: hero.title || hero.name,
-        img: IMG_BASE + hero.poster_path
-      };
-      
-      document.getElementById('hero-bg').style.backgroundImage = `url(${bgImg})`;
-      document.getElementById('hero-img').src = currentHeroData.img;
-      document.getElementById('hero-title').innerText = currentHeroData.title;
-
-      const createCard = (item) => {
-        const title = item.title || item.name;
-        const img = item.poster_path ? IMG_BASE + item.poster_path : 'https://via.placeholder.com/300x450/15151a/fff?text=No+Image';
-        return `
-        <div class="card tap" onclick="openSheet('${encodeURIComponent(JSON.stringify({title: title, img: img}))}')">
-          <div class="card-img-wrap"><img src="${img}" loading="lazy"></div>
-          <p>${title}</p>
-        </div>`;
-      };
-
-      document.getElementById('list-recent').innerHTML = recent.map(m => createCard(m)).join('');
-      document.getElementById('list-movies').innerHTML = movies.map(m => createCard(m)).join('');
-      document.getElementById('list-series').innerHTML = series.map(m => createCard(m)).join('');
-    }
-
-    function openSheet(encodedMovie) {
-      currentDetailMovie = JSON.parse(decodeURIComponent(encodedMovie));
-      
-      document.getElementById('det-img').src = currentDetailMovie.img;
-      document.getElementById('det-title').innerText = currentDetailMovie.title;
-      document.getElementById('det-meta').innerText = `Search on ${activeSite.name}`;
-
-      updateWatchButton();
-      document.getElementById('bottom-sheet').classList.add('open');
-      document.getElementById('sheet-overlay').classList.add('active');
-    }
-
-    function closeSheet() {
-      document.getElementById('bottom-sheet').classList.remove('open');
-      document.getElementById('sheet-overlay').classList.remove('active');
-    }
-
-    function buildSearchUrl(site, query) {
-      const q = encodeURIComponent(query).replace(/%20/g, '+');
-      
-      if (site.path && site.path.trim() !== "") {
-        let base = site.base;
-        if (base.endsWith('/')) base = base.slice(0, -1);
-        let path = site.path;
-        if (!path.startsWith('/')) path = '/' + path;
-        return base + path + q;
-      } else {
-        return site.base; 
-      }
-    }
-
-    function updateWatchButton() {
-      if (!currentDetailMovie) return;
-      const btn = document.getElementById('final-watch-btn');
-      
-      if (activeSite.path && activeSite.path.trim() !== "") {
-        btn.href = buildSearchUrl(activeSite, currentDetailMovie.title);
-        btn.innerHTML = '<div>▶ Get Download Link</div><div>⬇️</div>';
-        btn.onclick = null;
-      } else {
-        btn.href = activeSite.base;
-        btn.innerHTML = '<div>📋 Copy Name & Open</div><div>🌐</div>';
-        btn.onclick = () => {
-          navigator.clipboard.writeText(currentDetailMovie.title);
-          alert('Movie name copied! Paste it in the website search box.');
-        };
-      }
-    }
-
-    function openBrowserDirect() {
-      if (currentDetailMovie) {
-          const url = document.getElementById('final-watch-btn').href;
-          window.open(url, '_blank', 'noopener,noreferrer');
-      }
-    }
-
-    function saveCurrentMovie() {
-      if (!currentDetailMovie) return;
-      let saved = JSON.parse(localStorage.getItem('saved_movies') || '[]');
-      if (!saved.some(m => m.title === currentDetailMovie.title)) {
-        saved.push(currentDetailMovie);
-        localStorage.setItem('saved_movies', JSON.stringify(saved));
-        alert('Movie Saved!');
-      } else {
-        alert('Already in Library.');
-      }
-    }
-
-    function switchView(viewName) {
-      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-      document.getElementById('view-' + viewName).classList.add('active');
-      document.getElementById('nav-' + viewName).classList.add('active');
-      if (viewName === 'saved') loadSaved();
-    }
-
-    function loadSaved() {
-      const saved = JSON.parse(localStorage.getItem('saved_movies') || '[]');
-      const box = document.getElementById('saved-items');
-      if (saved.length === 0) {
-        box.innerHTML = '<p style="color:var(--text-muted); text-align:center; margin-top:40px;">No saved movies yet.</p>';
-      } else {
-        box.innerHTML = saved.map(m => `
-          <div class="result-item tap" onclick="openSheet('${encodeURIComponent(JSON.stringify(m))}')">
-            <strong>${m.title}</strong>
-            <span>Tap to watch or download</span>
-          </div>
-        `).join('');
-      }
-    }
-
-    function handleEnterSearch(e) { if (e.key === 'Enter') executeSearch(); }
-
-    function isGibberish(str) {
-      const s = str.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
-      return s.length < 2 || /(.)\1{3,}/.test(s) || (!/[aeiouy0-9]/.test(s) && s.length > 3) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(s);
-    }
-
-    function executeSearch() {
-      const q = document.getElementById('search-input').value.trim();
-      if (!q) return;
-
-      if (isGibberish(q)) {
-        document.getElementById('search-status').innerText = `❌ "${q}" is not a valid movie name.`;
-        document.getElementById('res-direct').innerHTML = '';
-        document.getElementById('res-copy').innerHTML = '';
-        document.getElementById('search-divider').style.display = 'none';
-        return;
-      }
-
-      const resDirect = document.getElementById('res-direct');
-      const resCopy = document.getElementById('res-copy');
-      const divider = document.getElementById('search-divider');
-      
-      resDirect.innerHTML = ''; resCopy.innerHTML = ''; divider.style.display = 'none';
-      document.getElementById('search-status').innerText = `Scanning ${sites.length} sites...`;
-      
-      let directCount = 0, copyCount = 0;
-
-      sites.forEach(s => {
-        const searchUrl = buildSearchUrl(s, q);
-        
-        if (s.path && s.path.trim() !== "") {
-          directCount++;
-          resDirect.innerHTML += `
-            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap">
-              <strong>🎬 ${s.name}</strong>
-              <span>Direct search for "${q}"</span>
-            </a>`;
-        } else {
-          copyCount++;
-          resCopy.innerHTML += `
-            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap" onclick="navigator.clipboard.writeText('${q}')">
-              <strong>📋 ${s.name} (Manual)</strong>
-              <span>"${q}" copied • Tap to open site & paste</span>
-            </a>`;
-        }
-      });
-
-      if (directCount > 0 && copyCount > 0) divider.style.display = 'block';
-      document.getElementById('search-status').innerText = `Found on ${directCount + copyCount} sites.`;
-    }
-
-    function searchFromDetail() {
-      if (!currentDetailMovie) return;
-      closeSheet();
-      switchView('search');
-      document.getElementById('search-input').value = currentDetailMovie.title;
-      executeSearch();
-    }
-  </script>
-</body>
-</html>
+        img: IMG
