@@ -3,6 +3,7 @@
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>NK Flix</title>
+  <!-- YE LINE MANIFEST KE LIYE ZAROORI HAI -->
   <link rel="manifest" href="manifest.json">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
@@ -101,8 +102,7 @@
 
     .search-box { width: 100%; padding: 18px 20px; border-radius: 20px; background: var(--glass-bg); color: #fff; font-size: 16px; border: 1px solid var(--glass-border); outline: none; margin-bottom: 15px; backdrop-filter: blur(10px); }
     .search-btn { width: 100%; padding: 16px; border-radius: 20px; background: #fff; color: #000; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; border: none; cursor: pointer; }
-    .result-item { background: var(--glass-bg); backdrop-filter: blur(10px); padding: 16px; border-radius: 18px; margin-bottom: 12px; text-decoration: none; color: #fff; display: block; border: 1px solid var(--glass-border); cursor: pointer; transition: 0.2s; }
-    .result-item:active { transform: scale(0.98); }
+    .result-item { background: var(--glass-bg); backdrop-filter: blur(10px); padding: 16px; border-radius: 18px; margin-bottom: 12px; text-decoration: none; color: #fff; display: block; border: 1px solid var(--glass-border); cursor: pointer; }
     .result-item strong { display: block; font-family: 'Syne', sans-serif; font-size: 15px; margin-bottom: 4px; }
     .result-item span { font-size: 12px; color: var(--text-muted); }
     .divider-text { text-align: center; font-size: 12px; color: var(--text-muted); margin: 20px 0; position: relative; font-weight: 600; }
@@ -191,7 +191,7 @@
     <div style="padding: 0 20px;">
       <h1 style="font-family:'Syne'; font-size: 26px; margin-bottom: 20px; font-weight: 800;">Settings</h1>
       <div class="result-item"><strong>Auto-Domain Engine</strong><span id="setting-domains" style="color:#fff;">Loading...</span></div>
-      <div class="result-item"><strong>App Version</strong><span>v4.0 (Real Scanner)</span></div>
+      <div class="result-item"><strong>App Version</strong><span>v1.0 (NK Flix)</span></div>
     </div>
   </div>
 
@@ -246,9 +246,8 @@
     const IMG_BASE = 'https://image.tmdb.org/t/p/w500';
     const BG_BASE = 'https://image.tmdb.org/t/p/original';
 
-    // MovieLinkBD fixed path (WordPress standard search)
     const defaultSites = [
-      { name: "MovieLinkBD", base: "https://vm5b8y.movielinkbd.de", path: "/?s=", type: "wp", cat: "bengali" },
+      { name: "MovieLinkBD", base: "https://vm5b8y.movielinkbd.de", path: "/search?q=", type: "wp", cat: "bengali" },
       { name: "RogMovies", base: "https://rogmovies.beauty", path: "/?s=", type: "wp", cat: "hindi" },
       { name: "YoMovies", base: "https://yomovies.org.im", path: "/?s=", type: "wp", cat: "bollywood" },
       { name: "PRMovies", base: "https://prmovies.style", path: "/?s=", type: "wp", cat: "indian" },
@@ -271,6 +270,7 @@
     let currentHeroData = null;
     let currentDetailMovie = null;
 
+    // SERVICE WORKER REGISTRATION (PWA)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js').catch(err => console.log('SW failed', err));
@@ -544,8 +544,7 @@
       return s.length < 2 || /(.)\1{3,}/.test(s) || (!/[aeiouy0-9]/.test(s) && s.length > 3) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(s);
     }
 
-    // 🔥 ULTIMATE REAL SCANNER LOGIC (WITH TIMEOUT & PARALLEL FETCH) 🔥
-    async function executeSearch() {
+    function executeSearch() {
       const q = document.getElementById('search-input').value.trim();
       if (!q) return;
 
@@ -562,88 +561,32 @@
       const divider = document.getElementById('search-divider');
       
       resDirect.innerHTML = ''; resCopy.innerHTML = ''; divider.style.display = 'none';
-      document.getElementById('search-status').innerText = `🔍 Scanning all sites for "${q}"...`;
-
+      document.getElementById('search-status').innerText = `Scanning ${sites.length} sites...`;
+      
       let directCount = 0, copyCount = 0;
 
-      // 1. Render all site cards immediately with a "Checking..." state
-      sites.forEach((s, i) => {
+      sites.forEach(s => {
         const searchUrl = buildSearchUrl(s, q);
         
         if (s.path && s.path.trim() !== "") {
           directCount++;
           resDirect.innerHTML += `
-            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap" id="res-site-${i}" style="opacity: 0.5;">
-              <strong><span class="status-icon">⏳</span> ${s.name}</strong>
-              <span class="desc-text">Checking availability...</span>
+            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap">
+              <strong>🎬 ${s.name}</strong>
+              <span>Direct search for "${q}"</span>
             </a>`;
         } else {
           copyCount++;
           resCopy.innerHTML += `
-            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap" onclick="navigator.clipboard.writeText('${q}')" id="res-site-${i}" style="opacity: 0.5;">
-              <strong><span class="status-icon">⏳</span> ${s.name} (Manual)</strong>
-              <span class="desc-text">Checking availability...</span>
+            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap" onclick="navigator.clipboard.writeText('${q}')">
+              <strong>📋 ${s.name} (Manual)</strong>
+              <span>"${q}" copied • Tap to open site & paste</span>
             </a>`;
         }
       });
 
       if (directCount > 0 && copyCount > 0) divider.style.display = 'block';
-
-      // 2. Create an array of asynchronous scan promises
-      const scanPromises = sites.map(async (s, i) => {
-        const searchUrl = buildSearchUrl(s, q);
-        let isAvailable = true; 
-
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 6000); // 6 seconds timeout
-
-        try {
-            // Using a reliable CORS proxy
-            const proxyUrl = 'https://api.allorigins.win/raw?url=';
-            const res = await fetch(proxyUrl + encodeURIComponent(searchUrl), { signal: controller.signal });
-            clearTimeout(timeoutId);
-
-            if (res.ok) {
-                const html = await res.text();
-                const lowerHtml = html.toLowerCase();
-                
-                // Strict Negative Keywords for WordPress & OTT sites
-                const noResultKeywords = [
-                    'nothing found', 'no results', 'not found', 'sorry, but nothing matched', 
-                    'no movies found', '0 results', 'no posts found', 'nothing matched',
-                    'page not found', '404', 'no results found', 'it seems we can\'t find what you\'re looking for'
-                ];
-                
-                let hasNoResult = false;
-                for (let kw of noResultKeywords) {
-                    if (lowerHtml.includes(kw)) { hasNoResult = true; break; }
-                }
-                
-                if (hasNoResult) {
-                    isAvailable = false; 
-                }
-            }
-        } catch (e) {
-            // If proxy blocks, times out, or fails, default to TRUE so we don't give false negatives.
-            // The user can still click the link and check manually.
-            console.log("Proxy failed for", s.name);
-        }
-
-        // 3. Update the specific UI card based on the result
-        const el = document.getElementById(`res-site-${i}`);
-        if (el) {
-            const tick = isAvailable ? '✅' : '❌';
-            const opacity = isAvailable ? '1' : '0.6';
-            el.style.opacity = opacity;
-            el.querySelector('.status-icon').innerText = tick;
-            el.querySelector('.desc-text').innerText = `Search "${q}" on this site`;
-        }
-      });
-
-      // 4. Wait for all scans to complete in parallel
-      await Promise.all(scanPromises);
-
-      document.getElementById('search-status').innerText = `✅ Scan Complete.`;
+      document.getElementById('search-status').innerText = `Found on ${directCount + copyCount} sites.`;
     }
 
     function searchFromDetail() {
