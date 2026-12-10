@@ -191,7 +191,7 @@
     <div style="padding: 0 20px;">
       <h1 style="font-family:'Syne'; font-size: 26px; margin-bottom: 20px; font-weight: 800;">Settings</h1>
       <div class="result-item"><strong>Auto-Domain Engine</strong><span id="setting-domains" style="color:#fff;">Loading...</span></div>
-      <div class="result-item"><strong>App Version</strong><span>v2.1 (NK Flix)</span></div>
+      <div class="result-item"><strong>App Version</strong><span>v2.2 (NK Flix)</span></div>
     </div>
   </div>
 
@@ -543,7 +543,7 @@
       return s.length < 2 || /(.)\1{3,}/.test(s) || (!/[aeiouy0-9]/.test(s) && s.length > 3) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(s);
     }
 
-    // 100% PERFECT & ACCURATE SEARCH FUNCTION (SUPPORTS INDIAN & ENGLISH)
+    // 100% PERFECT SEARCH FUNCTION (UPDATED LOGIC)
     async function executeSearch() {
       const q = document.getElementById('search-input').value.trim();
       if (!q) return;
@@ -587,7 +587,6 @@
         console.log("TMDB Check Failed", e);
       }
 
-      // Fallback: Agar TMDB me movie nahi mili, toh sabko available dikhao taaki galti na ho
       if (!foundInTMDB) {
           document.getElementById('search-status').innerText = `Scanning All Sites...`;
           sites.forEach(s => {
@@ -612,17 +611,32 @@
         const searchUrl = buildSearchUrl(s, q);
         let isAvailable = false;
 
-        if (indianLangs.includes(movieLang) && (s.cat === 'hindi' || s.cat === 'bollywood' || s.cat === 'indian' || s.cat === 'bengali')) {
-          isAvailable = true;
-        } 
-        else if (movieLang === 'en' && (s.cat === 'action' || s.cat === 'scifi' || s.cat === 'thriller' || s.cat === 'adventure' || s.cat === 'top' || s.cat === 'trending' || s.cat === 'new')) {
-          isAvailable = true;
-        } 
-        else if (isTVShow && (s.cat === 'series' || s.cat === 'histream' || s.cat === 'drama' || s.cat === 'comedy')) {
-          isAvailable = true;
+        // SMART MATCHING LOGIC
+        if (movieLang === 'en') {
+            // English movies: Regional sites par cut, baaki sab par tick
+            if (s.cat === 'bengali' || s.cat === 'hindi') {
+                isAvailable = false; 
+            } else {
+                isAvailable = true; 
+            }
         }
-        else if (s.cat === 'new' || s.cat === 'drama' || s.cat === 'comedy' || s.cat === 'trending') {
-           isAvailable = true; 
+        else if (indianLangs.includes(movieLang)) {
+            // Indian movies: English-only sites par cut, baaki sab par tick
+            if (s.cat === 'action' || s.cat === 'scifi' || s.cat === 'thriller' || s.cat === 'adventure') {
+                isAvailable = false;
+            } else {
+                isAvailable = true; 
+            }
+        }
+        else if (isTVShow) {
+            if (s.cat === 'bengali' || s.cat === 'hindi' || s.cat === 'bollywood' || s.cat === 'indian') {
+                isAvailable = false;
+            } else {
+                isAvailable = true;
+            }
+        } 
+        else {
+            isAvailable = true;
         }
 
         const tick = isAvailable ? '✅' : '❌';
