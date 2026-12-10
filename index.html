@@ -191,7 +191,7 @@
     <div style="padding: 0 20px;">
       <h1 style="font-family:'Syne'; font-size: 26px; margin-bottom: 20px; font-weight: 800;">Settings</h1>
       <div class="result-item"><strong>Auto-Domain Engine</strong><span id="setting-domains" style="color:#fff;">Loading...</span></div>
-      <div class="result-item"><strong>App Version</strong><span>v2.2 (NK Flix)</span></div>
+      <div class="result-item"><strong>App Version</strong><span>v3.0 (Real Scanner)</span></div>
     </div>
   </div>
 
@@ -543,7 +543,7 @@
       return s.length < 2 || /(.)\1{3,}/.test(s) || (!/[aeiouy0-9]/.test(s) && s.length > 3) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(s);
     }
 
-    // 100% PERFECT SEARCH FUNCTION (UPDATED LOGIC)
+    // REAL SCANNER LOGIC
     async function executeSearch() {
       const q = document.getElementById('search-input').value.trim();
       if (!q) return;
@@ -561,106 +561,87 @@
       const divider = document.getElementById('search-divider');
       
       resDirect.innerHTML = ''; resCopy.innerHTML = ''; divider.style.display = 'none';
-      document.getElementById('search-status').innerText = `🔍 Finding best sources for "${q}"...`;
+      document.getElementById('search-status').innerText = `🔍 Scanning all sites for "${q}"... (May take a few seconds)`;
 
-      let movieLang = 'hi'; 
-      let isTVShow = false;
-      let foundInTMDB = false;
-      
-      try {
-        const movieRes = await fetch(`${TMDB_BASE}/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(q)}`);
-        const movieData = await movieRes.json();
-        
-        if (movieData.results && movieData.results.length > 0) {
-          movieLang = movieData.results[0].original_language;
-          foundInTMDB = true;
-        } else {
-          const tvRes = await fetch(`${TMDB_BASE}/search/tv?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(q)}`);
-          const tvData = await tvRes.json();
-          if (tvData.results && tvData.results.length > 0) {
-            movieLang = tvData.results[0].original_language;
-            isTVShow = true;
-            foundInTMDB = true;
-          }
-        }
-      } catch (e) {
-        console.log("TMDB Check Failed", e);
-      }
-
-      if (!foundInTMDB) {
-          document.getElementById('search-status').innerText = `Scanning All Sites...`;
-          sites.forEach(s => {
-            const searchUrl = buildSearchUrl(s, q);
-            let html = `
-            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap">
-              <strong>✅ ${s.name}</strong>
-              <span>Search "${q}" on this site</span>
-            </a>`;
-            if(s.path && s.path.trim() !== "") resDirect.innerHTML += html;
-            else resCopy.innerHTML += html.replace('✅', '✅ (Manual)');
-          });
-          return; 
-      }
-
-      document.getElementById('search-status').innerText = `Scanning ${sites.length} sites...`;
-      
       let directCount = 0, copyCount = 0;
-      const indianLangs = ['hi', 'ml', 'ta', 'te', 'kn', 'bn'];
+      const proxyUrl = 'https://api.allorigins.win/raw?url=';
 
-      sites.forEach(s => {
+      // 1. Render all sites with a loading state
+      sites.forEach((s, i) => {
         const searchUrl = buildSearchUrl(s, q);
-        let isAvailable = false;
-
-        // SMART MATCHING LOGIC
-        if (movieLang === 'en') {
-            // English movies: Regional sites par cut, baaki sab par tick
-            if (s.cat === 'bengali' || s.cat === 'hindi') {
-                isAvailable = false; 
-            } else {
-                isAvailable = true; 
-            }
-        }
-        else if (indianLangs.includes(movieLang)) {
-            // Indian movies: English-only sites par cut, baaki sab par tick
-            if (s.cat === 'action' || s.cat === 'scifi' || s.cat === 'thriller' || s.cat === 'adventure') {
-                isAvailable = false;
-            } else {
-                isAvailable = true; 
-            }
-        }
-        else if (isTVShow) {
-            if (s.cat === 'bengali' || s.cat === 'hindi' || s.cat === 'bollywood' || s.cat === 'indian') {
-                isAvailable = false;
-            } else {
-                isAvailable = true;
-            }
-        } 
-        else {
-            isAvailable = true;
-        }
-
-        const tick = isAvailable ? '✅' : '❌';
-        const opacity = isAvailable ? '1' : '0.6'; 
-
+        let html = '';
+        
         if (s.path && s.path.trim() !== "") {
           directCount++;
-          resDirect.innerHTML += `
-            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap" style="opacity: ${opacity};">
-              <strong>${tick} ${s.name}</strong>
-              <span>Search "${q}" on this site</span>
+          html = `
+            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap" id="res-site-${i}" style="opacity: 0.5;">
+              <strong><span class="status-icon">⏳</span> ${s.name}</strong>
+              <span>Checking availability...</span>
             </a>`;
+          resDirect.innerHTML += html;
         } else {
           copyCount++;
-          resCopy.innerHTML += `
-            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap" onclick="navigator.clipboard.writeText('${q}')" style="opacity: ${opacity};">
-              <strong>${tick} ${s.name} (Manual)</strong>
-              <span>"${q}" copied • Tap to open site</span>
+          html = `
+            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap" onclick="navigator.clipboard.writeText('${q}')" id="res-site-${i}" style="opacity: 0.5;">
+              <strong><span class="status-icon">⏳</span> ${s.name} (Manual)</strong>
+              <span>Checking availability...</span>
             </a>`;
+          resCopy.innerHTML += html;
         }
       });
 
       if (directCount > 0 && copyCount > 0) divider.style.display = 'block';
-      document.getElementById('search-status').innerText = `✅ Scan Complete.`;
+
+      // 2. Check each site asynchronously (Parallel)
+      sites.forEach(async (s, i) => {
+        const searchUrl = buildSearchUrl(s, q);
+        let isAvailable = false;
+        let checked = false;
+
+        try {
+            const res = await fetch(proxyUrl + encodeURIComponent(searchUrl));
+            if (res.ok) {
+                const html = await res.text();
+                const lowerHtml = html.toLowerCase();
+                const lowerQuery = q.toLowerCase();
+                
+                const noResultKeywords = ['no results found', 'not found', 'nothing found', 'no results', 'could not be found', 'no matches', '0 results'];
+                let hasNoResult = false;
+                for (let kw of noResultKeywords) {
+                    if (lowerHtml.includes(kw)) { hasNoResult = true; break; }
+                }
+                
+                if (hasNoResult) {
+                    isAvailable = false;
+                } else if (lowerHtml.includes(lowerQuery)) {
+                    isAvailable = true;
+                } else {
+                    // If query is not in HTML (dynamic site), default to true to avoid false negatives
+                    isAvailable = true; 
+                }
+                checked = true;
+            }
+        } catch (e) {
+            console.log("Proxy failed for", s.name);
+        }
+
+        // Fallback heuristic if proxy failed
+        if (!checked) {
+            isAvailable = true; 
+        }
+
+        // Update UI
+        const el = document.getElementById(`res-site-${i}`);
+        if (el) {
+            const tick = isAvailable ? '✅' : '❌';
+            const opacity = isAvailable ? '1' : '0.6';
+            el.style.opacity = opacity;
+            el.querySelector('.status-icon').innerText = tick;
+            el.querySelector('span').innerText = `Search "${q}" on this site`;
+        }
+      });
+
+      document.getElementById('search-status').innerText = `✅ Scan running...`;
     }
 
     function searchFromDetail() {
