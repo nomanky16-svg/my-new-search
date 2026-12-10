@@ -3,8 +3,13 @@
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>NK Flix</title>
-  <!-- YE LINE MANIFEST KE LIYE ZAROORI HAI -->
   <link rel="manifest" href="manifest.json">
+  
+  <!-- PWA Theme -->
+  <meta name="theme-color" content="#030305">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -144,7 +149,8 @@
         <span id="hero-cat">Latest</span>
         <span id="hero-site">Site</span>
       </div>
-      <button class="btn-watch tap" onclick="openSheet(currentHeroData)">
+      <!-- Hero Button Bug Fixed Here -->
+      <button class="btn-watch tap" onclick="openHeroSheet()">
         <span>▶</span> Watch Now
       </button>
     </div>
@@ -191,7 +197,7 @@
     <div style="padding: 0 20px;">
       <h1 style="font-family:'Syne'; font-size: 26px; margin-bottom: 20px; font-weight: 800;">Settings</h1>
       <div class="result-item"><strong>Auto-Domain Engine</strong><span id="setting-domains" style="color:#fff;">Loading...</span></div>
-      <div class="result-item"><strong>App Version</strong><span>v1.0 (NK Flix)</span></div>
+      <div class="result-item"><strong>App Version</strong><span>v1.2 (NK Flix)</span></div>
     </div>
   </div>
 
@@ -246,8 +252,9 @@
     const IMG_BASE = 'https://image.tmdb.org/t/p/w500';
     const BG_BASE = 'https://image.tmdb.org/t/p/original';
 
+    // 🚀 DEFAULT SITES (Naya URL yahan bhi update kar diya hai safety ke liye)
     const defaultSites = [
-      { name: "MovieLinkBD", base: "https://vm5b8y.movielinkbd.de", path: "/search?q=", type: "wp", cat: "bengali" },
+      { name: "MovieLinkBD", base: "https://jqke4b.movielinkbd.cx", path: "/search?q=", type: "wp", cat: "bengali" },
       { name: "RogMovies", base: "https://rogmovies.beauty", path: "/?s=", type: "wp", cat: "hindi" },
       { name: "YoMovies", base: "https://yomovies.org.im", path: "/?s=", type: "wp", cat: "bollywood" },
       { name: "PRMovies", base: "https://prmovies.style", path: "/?s=", type: "wp", cat: "indian" },
@@ -270,26 +277,67 @@
     let currentHeroData = null;
     let currentDetailMovie = null;
 
-    // SERVICE WORKER REGISTRATION (PWA)
+    // SERVICE WORKER REGISTRATION
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js').catch(err => console.log('SW failed', err));
       });
     }
 
+    // 🚀 AUTO DOMAIN SYSTEM LOGIC 🚀
+    function mergeSites(base, remote) {
+      if (!Array.isArray(remote) || remote.length === 0) return base;
+      const byName = new Map(remote.map(s => [s.name.toLowerCase(), s]));
+      const merged = base.map(s => {
+        const r = byName.get(s.name.toLowerCase());
+        return r ? { ...s, ...r } : s;
+      });
+      remote.forEach(r => {
+        if (!base.some(b => b.name.toLowerCase() === r.name.toLowerCase())) {
+          merged.push(r);
+        }
+      });
+      return merged;
+    }
+
+    function applySites(list) {
+      sites = list;
+      document.getElementById('setting-domains').innerText = `${sites.length} Sites Connected (Auto)`;
+      renderProviders();
+
+      const savedName = localStorage.getItem('site_name');
+      let idx = sites.findIndex(s => s.name === savedName);
+      if (idx < 0) idx = parseInt(localStorage.getItem('site_idx')) || 0;
+      if (!sites[idx]) idx = 0;
+      selectProvider(idx);
+    }
+
     window.onload = async () => {
       renderProviders();
+      const BAN = ['sinot', 'movieslink.pd'];
+      let remote = null;
+
+      // 1. Live fetch try karo
       try {
-        const res = await fetch('domains.json?t=' + Date.now());
+        const res = await fetch('domains.json?t=' + Date.now(), { cache: 'no-store' });
         if (res.ok) {
-          let loadedSites = await res.json();
-          sites = loadedSites.filter(s => s.name !== 'Sinot' && s.name !== 'Movieslink.pd');
-          document.getElementById('setting-domains').innerText = `${sites.length} Sites Connected`;
-          renderProviders();
+          const raw = await res.json();
+          remote = raw.filter(s => !BAN.includes(s.name.toLowerCase()));
+          localStorage.setItem('sites_cache', JSON.stringify(remote));
+          localStorage.setItem('sites_cache_ts', Date.now());
         }
-      } catch(e) {}
-      
-      selectProvider(parseInt(localStorage.getItem('site_idx')) || 0);
+      } catch (e) {}
+
+      // 2. Agar live fail ho, toh Cache se uthao
+      if (!remote) {
+        try {
+          const cached = JSON.parse(localStorage.getItem('sites_cache') || 'null');
+          if (Array.isArray(cached) && cached.length) remote = cached;
+        } catch (e) {}
+      }
+
+      // 3. Sab merge karke apply karo
+      applySites(mergeSites(defaultSites, remote || []));
     };
 
     function openDrawer() {
@@ -304,7 +352,7 @@
 
     function renderProviders() {
       document.getElementById('provider-list').innerHTML = sites.map((s, i) => `
-        <div class="prov-item tap ${i === parseInt(localStorage.getItem('site_idx')) ? 'active' : ''}" onclick="selectProvider(${i})">
+        <div class="prov-item tap ${s.name === activeSite.name ? 'active' : ''}" onclick="selectProvider(${i})">
           <div class="prov-icon">${s.name.substring(0,2).toUpperCase()}</div>
           <div style="font-weight:600; font-size:15px;">${s.name}</div>
         </div>
@@ -315,12 +363,17 @@
       if (!sites[idx]) idx = 0;
       activeSite = sites[idx];
       localStorage.setItem('site_idx', idx);
-      document.getElementById('header-title').innerText = activeSite.name.substring(0, 8);
+      localStorage.setItem('site_name', activeSite.name);
+
+      const displayName = activeSite.name.length > 10 
+        ? activeSite.name.slice(0, 10) + '…' 
+        : activeSite.name;
+
+      document.getElementById('header-title').innerText = displayName;
       document.getElementById('hero-site').innerText = activeSite.name;
       document.getElementById('hero-cat').innerText = activeSite.cat || 'Latest';
       
       closeDrawer(); 
-      
       renderProviders();
       loadDynamicData(activeSite.cat || 'trending');
     }
@@ -446,10 +499,26 @@
       document.getElementById('list-series').innerHTML = series.map(m => createCard(m)).join('');
     }
 
-    function openSheet(encodedMovie) {
-      currentDetailMovie = JSON.parse(decodeURIComponent(encodedMovie));
-      
-      document.getElementById('det-img').src = currentDetailMovie.img;
+    // 🚀 HERO BUTTON BUG FIX
+    function openHeroSheet() {
+      if (!currentHeroData) return;
+      openSheet(encodeURIComponent(JSON.stringify(currentHeroData)));
+    }
+
+    function openSheet(movie) {
+      if (typeof movie === 'string') {
+        try {
+          currentDetailMovie = JSON.parse(decodeURIComponent(movie));
+        } catch (e) {
+          return;
+        }
+      } else {
+        currentDetailMovie = movie;
+      }
+
+      if (!currentDetailMovie || !currentDetailMovie.title) return;
+
+      document.getElementById('det-img').src = currentDetailMovie.img || '';
       document.getElementById('det-title').innerText = currentDetailMovie.title;
       document.getElementById('det-meta').innerText = `Search on ${activeSite.name}`;
 
@@ -465,16 +534,12 @@
 
     function buildSearchUrl(site, query) {
       const q = encodeURIComponent(query).replace(/%20/g, '+');
-      
+      let base = site.base.replace(/\/+$/, ''); 
       if (site.path && site.path.trim() !== "") {
-        let base = site.base;
-        if (base.endsWith('/')) base = base.slice(0, -1);
-        let path = site.path;
-        if (!path.startsWith('/')) path = '/' + path;
+        let path = site.path.startsWith('/') ? site.path : '/' + site.path;
         return base + path + q;
-      } else {
-        return site.base; 
       }
+      return base + '/';
     }
 
     function updateWatchButton() {
