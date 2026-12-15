@@ -73,7 +73,7 @@
     .sk-line { width: 80%; height: 13px; border-radius: 6px; background: linear-gradient(90deg, #14141a 25%, #22222c 50%, #14141a 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-    /* ================= LIQUID GLASS BOTTOM NAV (TAP -> SQUISH & RISE) ================= */
+    /* ================= LIQUID GLASS BOTTOM NAV (INSIDE BAR + SLIDER + COLORFUL INITIAL) ================= */
     .bottom-nav {
       position: fixed;
       bottom: 22px;
@@ -91,7 +91,8 @@
       -webkit-backdrop-filter: blur(32px) saturate(200%);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 16px 40px rgba(0,0,0,0.78), inset 0 1px 0 rgba(255,255,255,0.18);
-      overflow: visible;
+      overflow: hidden;
+      touch-action: pan-y;
     }
     .nav-item {
       position: relative;
@@ -114,11 +115,10 @@
     .nav-item.active { color: #ffffff; text-shadow: 0 1px 8px rgba(255,255,255,0.45); }
     .nav-item i { font-style: normal; font-size: 20px; line-height: 1; }
 
-    /* Position wrapper: only handles smooth horizontal travel */
     .nav-blob-pos {
       position: absolute;
-      top: 8px;
-      bottom: 8px;
+      top: 7px;
+      bottom: 7px;
       left: 8px;
       width: calc((100% - 16px) / 4);
       z-index: 2;
@@ -127,41 +127,46 @@
       transition: transform 0.42s cubic-bezier(0.22, 1.28, 0.36, 1);
     }
 
-    /* The actual liquid capsule */
     .nav-blob-lens {
       position: absolute;
       inset: 0;
       border-radius: 27px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.10) 55%, rgba(255,255,255,0.18) 100%);
-      backdrop-filter: blur(18px) saturate(190%) brightness(1.06);
-      -webkit-backdrop-filter: blur(18px) saturate(190%) brightness(1.06);
-      border: 1px solid rgba(255,255,255,0.36);
-      box-shadow: inset 0 1px 2px rgba(255,255,255,0.5), inset 0 -2px 5px rgba(255,255,255,0.14), 0 4px 12px rgba(0,0,0,0.3);
-      transform-origin: 50% 65%;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(255, 42, 85, 0.55) 0%, transparent 55%),
+        radial-gradient(circle at 80% 25%, rgba(0, 210, 255, 0.55) 0%, transparent 58%),
+        radial-gradient(circle at 50% 92%, rgba(122, 0, 255, 0.62) 0%, transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.12) 55%, rgba(255,255,255,0.22) 100%);
+      backdrop-filter: blur(18px) saturate(200%) brightness(1.08);
+      -webkit-backdrop-filter: blur(18px) saturate(200%) brightness(1.08);
+      border: 1px solid rgba(255,255,255,0.42);
+      box-shadow:
+        inset 0 1px 2px rgba(255,255,255,0.55),
+        inset 0 -2px 5px rgba(255,255,255,0.18),
+        0 4px 14px rgba(0,0,0,0.35),
+        0 0 16px rgba(122, 0, 255, 0.32);
+      transform-origin: 50% 50%;
       transition: transform 0.36s cubic-bezier(0.22, 1.25, 0.36, 1), border-radius 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
     }
 
-    /* Iridescent chromatic rim (only visible when lifted) */
     .nav-blob-lens::before {
       content: '';
       position: absolute;
-      inset: -2px;
+      inset: -1px;
       border-radius: inherit;
       background: conic-gradient(
         from 120deg,
-        rgba(0, 210, 255, 0.7),
-        rgba(122, 0, 255, 0.6),
-        rgba(255, 42, 85, 0.7),
-        rgba(255, 200, 110, 0.6),
-        rgba(0, 210, 255, 0.7)
+        rgba(0, 210, 255, 0.85),
+        rgba(122, 0, 255, 0.8),
+        rgba(255, 42, 85, 0.85),
+        rgba(255, 200, 110, 0.75),
+        rgba(0, 210, 255, 0.85)
       );
       filter: blur(3px);
-      opacity: 0;
+      opacity: 0.85;
       transition: opacity 0.35s ease;
       z-index: -1;
     }
 
-    /* Glass dome highlight */
     .nav-blob-lens::after {
       content: '';
       position: absolute;
@@ -170,39 +175,51 @@
       right: 12px;
       height: 42%;
       border-radius: 99px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0));
-      opacity: 0.5;
+      background: linear-gradient(180deg, rgba(255,255,255,0.48), rgba(255,255,255,0));
+      opacity: 0.75;
       transition: opacity 0.35s ease;
       pointer-events: none;
     }
 
-    /* After TAP: lifted raised capsule state */
     .nav-blob-pos.lifted .nav-blob-lens {
-      transform: translateY(-7px) scaleY(1.20) scaleX(1.03);
-      border-radius: 33px;
-      border-color: rgba(255,255,255,0.56);
-      background: linear-gradient(180deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.18) 42%, rgba(180,180,200,0.14) 72%, rgba(255,255,255,0.26) 100%);
+      transform: scaleX(1.03) scaleY(0.98);
+      border-radius: 29px;
+      border-color: rgba(255,255,255,0.62);
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 42, 85, 0.68) 0%, transparent 56%),
+        radial-gradient(circle at 82% 25%, rgba(0, 210, 255, 0.68) 0%, transparent 58%),
+        radial-gradient(circle at 50% 92%, rgba(122, 0, 255, 0.72) 0%, transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.18) 45%, rgba(255,255,255,0.26) 100%);
       box-shadow:
-        0 10px 24px rgba(0,0,0,0.7),
-        0 2px 10px rgba(0,0,0,0.5),
-        inset 0 2px 3px rgba(255,255,255,0.78),
-        inset 0 -3px 6px rgba(255,255,255,0.22),
-        inset 0 0 16px rgba(255,255,255,0.14);
+        0 4px 12px rgba(0,0,0,0.45),
+        inset 0 2px 3px rgba(255,255,255,0.82),
+        inset 0 -3px 6px rgba(255,255,255,0.24),
+        inset 0 0 14px rgba(255,255,255,0.16),
+        0 0 18px rgba(0, 210, 255, 0.35);
     }
-    .nav-blob-pos.lifted .nav-blob-lens::before { opacity: 0.78; }
+    .nav-blob-pos.lifted .nav-blob-lens::before { opacity: 1; }
     .nav-blob-pos.lifted .nav-blob-lens::after { opacity: 1; }
 
-    /* Squish & stretch "khicha-khicha" animation on tap */
+    .nav-blob-pos.dragging .nav-blob-lens {
+      transition: none;
+      transform: scaleX(1.12) scaleY(0.88);
+      border-radius: 32px;
+      border-color: rgba(255,255,255,0.68);
+      box-shadow:
+        inset 0 2px 4px rgba(255,255,255,0.8),
+        0 0 22px rgba(122, 0, 255, 0.45);
+    }
+
     @keyframes navLiquidSquish {
       0%   { transform: translateY(0) scaleX(1) scaleY(1); }
-      20%  { transform: translateY(-8px) scaleX(0.86) scaleY(1.24); }
-      46%  { transform: translateY(-4px) scaleX(1.10) scaleY(0.93); }
-      70%  { transform: translateY(-7px) scaleX(0.96) scaleY(1.12); }
-      100% { transform: translateY(-7px) scaleX(1.03) scaleY(1.20); }
+      20%  { transform: translateY(0) scaleX(0.86) scaleY(1.12); }
+      46%  { transform: translateY(0) scaleX(1.09) scaleY(0.93); }
+      70%  { transform: translateY(0) scaleX(0.95) scaleY(1.07); }
+      100% { transform: translateY(0) scaleX(1.03) scaleY(0.98); }
     }
     .nav-blob-lens.squish {
       transition: none;
-      animation: navLiquidSquish 0.62s cubic-bezier(0.25, 0.9, 0.3, 1.05) both;
+      animation: navLiquidSquish 0.58s cubic-bezier(0.25, 0.9, 0.3, 1.05) both;
     }
 
     /* DRAWER */
@@ -246,10 +263,93 @@
     .search-box { width: 100%; padding: 18px 20px; border-radius: 20px; background: rgba(255,255,255,0.06); color: #fff; font-size: 16px; border: 1px solid var(--glass-border); outline: none; margin-bottom: 15px; backdrop-filter: blur(14px); }
     .search-box:focus { border-color: rgba(122,0,255,0.65); box-shadow: 0 0 0 3px rgba(122,0,255,0.16); }
     .search-btn { width: 100%; padding: 16px; border-radius: 20px; background: linear-gradient(90deg, #fff, #e5d9ce); color: #000; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; border: none; cursor: pointer; box-shadow: 0 8px 22px rgba(255,255,255,0.16); }
-    .result-item { background: rgba(255,255,255,0.055); backdrop-filter: blur(14px); padding: 16px; border-radius: 18px; margin-bottom: 12px; text-decoration: none; color: #fff; display: block; border: 1px solid var(--glass-border); cursor: pointer; transition: 0.2s; }
+
+    /* COLORFUL LIQUID GLASS SEARCH RESULT CARDS */
+    .result-item {
+      position: relative;
+      background: rgba(255,255,255,0.055);
+      backdrop-filter: blur(18px) saturate(190%);
+      -webkit-backdrop-filter: blur(18px) saturate(190%);
+      padding: 16px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      text-decoration: none;
+      color: #fff;
+      display: block;
+      border: 1px solid var(--glass-border);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.25s, border-color 0.25s;
+      overflow: hidden;
+    }
     .result-item:active { transform: scale(0.98); }
-    .result-item strong { display: block; font-family: 'Syne', sans-serif; font-size: 15px; margin-bottom: 4px; }
-    .result-item span { font-size: 12px; color: var(--text-muted); }
+
+    .result-item.themed {
+      background:
+        radial-gradient(circle at 14% 22%, var(--c1-glow) 0%, transparent 56%),
+        radial-gradient(circle at 88% 82%, var(--c2-glow) 0%, transparent 58%),
+        linear-gradient(135deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.03) 100%);
+      border: 1px solid var(--c-border);
+      box-shadow:
+        0 10px 26px rgba(0,0,0,0.5),
+        0 0 18px var(--c-shadow),
+        inset 0 1px 0 rgba(255,255,255,0.30),
+        inset 0 -1px 0 rgba(255,255,255,0.10);
+    }
+    .result-item.themed::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(120deg, var(--c1-glow), transparent 42%, var(--c2-glow));
+      opacity: 0.42;
+      pointer-events: none;
+    }
+    .result-item.themed::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 16px;
+      right: 16px;
+      height: 42%;
+      border-radius: 99px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0));
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .result-item.themed > * {
+      position: relative;
+      z-index: 1;
+    }
+    .result-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .result-item .site-badge {
+      width: auto;
+      min-width: 32px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 10.5px;
+      line-height: 1;
+      letter-spacing: 0.2px;
+      color: #ffffff !important;
+      white-space: nowrap;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.42);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 0 12px var(--c-shadow);
+      flex-shrink: 0;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.35);
+    }
+    .result-item strong { display: block; font-family: 'Syne', sans-serif; font-size: 15px; margin-bottom: 0; }
+    .result-item span:not(.site-badge) { font-size: 12px; color: var(--c-text, var(--text-muted)); }
     .divider-text { text-align: center; font-size: 12px; color: var(--text-muted); margin: 20px 0; position: relative; font-weight: 600; }
     .divider-text::before, .divider-text::after { content: ''; position: absolute; top: 50%; width: 25%; height: 1px; background: var(--glass-border); }
     .divider-text::before { left: 0; }
@@ -384,14 +484,14 @@
   </div>
 
   <!-- LIQUID GLASS BOTTOM NAV -->
-  <nav class="bottom-nav">
+  <nav class="bottom-nav" id="bottom-nav">
     <div class="nav-blob-pos" id="nav-blob-pos">
       <div class="nav-blob-lens" id="nav-blob-lens"></div>
     </div>
-    <div class="nav-item active tap" onclick="switchView('home', true)" id="nav-home"><i>🏠</i>Home</div>
-    <div class="nav-item tap" onclick="switchView('search', true)" id="nav-search"><i>🔍</i>Search</div>
-    <div class="nav-item tap" onclick="switchView('saved', true)" id="nav-saved"><i>🔖</i>Saved</div>
-    <div class="nav-item tap" onclick="switchView('settings', true)" id="nav-settings"><i>⚙️</i>Settings</div>
+    <div class="nav-item active tap" onclick="navClick('home')" id="nav-home"><i>🏠</i>Home</div>
+    <div class="nav-item tap" onclick="navClick('search')" id="nav-search"><i>🔍</i>Search</div>
+    <div class="nav-item tap" onclick="navClick('saved')" id="nav-saved"><i>🔖</i>Saved</div>
+    <div class="nav-item tap" onclick="navClick('settings')" id="nav-settings"><i>⚙️</i>Settings</div>
   </nav>
 
   <script>
@@ -417,6 +517,25 @@
       { name: "Yoflix", base: "https://yupflix.org", path: "/search?q=", type: "ott", cat: "comedy" },
       { name: "Movy", base: "https://www.movy.sx", path: "", type: "copy", cat: "top" },
       { name: "Cinejoy", base: "https://cinejoy.pk", path: "/search?q=", type: "ott", cat: "new" }
+    ];
+
+    const siteThemes = [
+      { c1: '#ff2a55', c2: '#ff8a5b', glow: 'rgba(255,42,85,0.45)', border: 'rgba(255,120,140,0.45)', shadow: 'rgba(255,42,85,0.35)', text: '#ffc2cd' },
+      { c1: '#7a00ff', c2: '#c471ed', glow: 'rgba(122,0,255,0.45)', border: 'rgba(196,113,237,0.45)', shadow: 'rgba(122,0,255,0.38)', text: '#e0c8ff' },
+      { c1: '#ff9a00', c2: '#ffd200', glow: 'rgba(255,154,0,0.42)', border: 'rgba(255,215,100,0.45)', shadow: 'rgba(255,154,0,0.35)', text: '#ffe6a3' },
+      { c1: '#00d2ff', c2: '#3a7bd5', glow: 'rgba(0,210,255,0.42)', border: 'rgba(120,225,255,0.45)', shadow: 'rgba(0,210,255,0.36)', text: '#b8f2ff' },
+      { c1: '#00f5a0', c2: '#00d9f5', glow: 'rgba(0,245,160,0.40)', border: 'rgba(110,255,210,0.45)', shadow: 'rgba(0,245,160,0.34)', text: '#b6ffe6' },
+      { c1: '#ff0080', c2: '#7928ca', glow: 'rgba(255,0,128,0.45)', border: 'rgba(255,120,200,0.45)', shadow: 'rgba(255,0,128,0.36)', text: '#ffc0e6' },
+      { c1: '#4facfe', c2: '#6a11cb', glow: 'rgba(79,172,254,0.42)', border: 'rgba(140,200,255,0.45)', shadow: 'rgba(79,172,254,0.36)', text: '#c2e1ff' },
+      { c1: '#ff512f', c2: '#dd2476', glow: 'rgba(255,81,47,0.45)', border: 'rgba(255,140,120,0.45)', shadow: 'rgba(255,81,47,0.36)', text: '#ffc7ba' },
+      { c1: '#43e97b', c2: '#38f9d7', glow: 'rgba(67,233,123,0.40)', border: 'rgba(130,255,180,0.45)', shadow: 'rgba(67,233,123,0.34)', text: '#c0ffda' },
+      { c1: '#f857a6', c2: '#ff5858', glow: 'rgba(248,87,166,0.42)', border: 'rgba(255,150,190,0.45)', shadow: 'rgba(248,87,166,0.35)', text: '#ffc9e0' },
+      { c1: '#8e2de2', c2: '#4a00e0', glow: 'rgba(142,45,226,0.45)', border: 'rgba(185,135,255,0.45)', shadow: 'rgba(142,45,226,0.38)', text: '#dac6ff' },
+      { c1: '#00c6ff', c2: '#0072ff', glow: 'rgba(0,198,255,0.42)', border: 'rgba(110,215,255,0.45)', shadow: 'rgba(0,198,255,0.36)', text: '#b8ecff' },
+      { c1: '#f7971e', c2: '#ffd200', glow: 'rgba(247,151,30,0.42)', border: 'rgba(255,205,110,0.45)', shadow: 'rgba(247,151,30,0.35)', text: '#ffe8b0' },
+      { c1: '#11998e', c2: '#38ef7d', glow: 'rgba(17,153,142,0.42)', border: 'rgba(100,235,180,0.45)', shadow: 'rgba(17,153,142,0.35)', text: '#b8f7e6' },
+      { c1: '#c94b4b', c2: '#4b134f', glow: 'rgba(201,75,75,0.45)', border: 'rgba(230,135,135,0.45)', shadow: 'rgba(201,75,75,0.36)', text: '#f2c2c2' },
+      { c1: '#ee9ca7', c2: '#ffdde1', glow: 'rgba(238,156,167,0.42)', border: 'rgba(255,200,210,0.45)', shadow: 'rgba(238,156,167,0.35)', text: '#ffe0e5' }
     ];
 
     let sites = defaultSites;
@@ -463,8 +582,8 @@
     }
 
     window.onload = async () => {
-      // Initial nav blob: REST state (inside bar, NO lift, NO squish)
       updateNavBlob('home', false);
+      initNavSlider();
       renderProviders();
       const BAN = ['sinot', 'movieslink.pd'];
       let remote = null;
@@ -799,7 +918,6 @@
 
     const navOrder = ['home', 'search', 'saved', 'settings'];
 
-    // UPDATED: blob only lifts + squishes when user TAPS
     function updateNavBlob(viewName, animate = true) {
       const idx = navOrder.indexOf(viewName);
       const pos = document.getElementById('nav-blob-pos');
@@ -809,20 +927,120 @@
       pos.style.transform = `translateX(${idx * 100}%)`;
 
       if (!animate) {
-        pos.classList.remove('lifted');
+        pos.classList.remove('lifted', 'dragging');
         lens.classList.remove('squish');
         return;
       }
 
-      // Trigger squish & lift
       pos.classList.add('lifted');
       lens.classList.remove('squish');
-      void lens.offsetWidth; // restart animation
+      void lens.offsetWidth;
       lens.classList.add('squish');
       clearTimeout(squishTimer);
       squishTimer = setTimeout(() => {
         lens.classList.remove('squish');
-      }, 650);
+      }, 620);
+    }
+
+    function navClick(viewName) {
+      const nav = document.getElementById('bottom-nav');
+      if (nav && nav.dataset.justDragged) return;
+      switchView(viewName, true);
+    }
+
+    function initNavSlider() {
+      const nav = document.getElementById('bottom-nav');
+      const pos = document.getElementById('nav-blob-pos');
+      const lens = document.getElementById('nav-blob-lens');
+      if (!nav || !pos) return;
+
+      let dragging = false;
+      let moved = false;
+      let startX = 0;
+      let basePercent = 0;
+      let currentPercent = 0;
+      let itemWidth = 0;
+      let startIndex = 0;
+
+      function getActiveIndex() {
+        const active = document.querySelector('.nav-item.active');
+        if (!active) return 0;
+        return Math.max(0, navOrder.indexOf(active.id.replace('nav-', '')));
+      }
+
+      function onStart(clientX) {
+        delete nav.dataset.justDragged;
+        clearTimeout(nav._dragClickTimer);
+
+        dragging = true;
+        moved = false;
+        startX = clientX;
+        startIndex = getActiveIndex();
+        basePercent = startIndex * 100;
+        currentPercent = basePercent;
+        const innerWidth = pos.parentElement.clientWidth - 16;
+        itemWidth = innerWidth / navOrder.length;
+        pos.style.transition = 'none';
+        pos.classList.remove('lifted');
+        if (lens) lens.classList.remove('squish');
+        pos.classList.add('dragging');
+      }
+
+      function onMove(clientX) {
+        if (!dragging) return;
+        const dx = clientX - startX;
+        if (Math.abs(dx) > 8) moved = true;
+        const deltaPercent = (dx / itemWidth) * 100;
+        currentPercent = Math.max(0, Math.min((navOrder.length - 1) * 100, basePercent + deltaPercent));
+        pos.style.transform = `translateX(${currentPercent}%)`;
+      }
+
+      function onEnd(clientX) {
+        if (!dragging) return;
+        dragging = false;
+        pos.style.transition = '';
+        pos.classList.remove('dragging');
+
+        if (moved) {
+          const targetIndex = Math.max(0, Math.min(navOrder.length - 1, Math.round(currentPercent / 100)));
+          switchView(navOrder[targetIndex], true);
+          nav.dataset.justDragged = '1';
+          clearTimeout(nav._dragClickTimer);
+          nav._dragClickTimer = setTimeout(() => { delete nav.dataset.justDragged; }, 300);
+        } else {
+          updateNavBlob(navOrder[startIndex], false);
+        }
+      }
+
+      nav.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1) return;
+        onStart(e.touches[0].clientX);
+      }, { passive: true });
+
+      nav.addEventListener('touchmove', e => {
+        if (!dragging || e.touches.length !== 1) return;
+        onMove(e.touches[0].clientX);
+      }, { passive: true });
+
+      nav.addEventListener('touchend', e => {
+        const x = e.changedTouches[0] ? e.changedTouches[0].clientX : startX;
+        onEnd(x);
+      }, { passive: true });
+
+      nav.addEventListener('touchcancel', () => onEnd(startX), { passive: true });
+
+      nav.addEventListener('mousedown', e => {
+        if (e.button !== 0) return;
+        onStart(e.clientX);
+        const mm = ev => onMove(ev.clientX);
+        const mu = ev => {
+          window.removeEventListener('mousemove', mm);
+          window.removeEventListener('mouseup', mu);
+          onEnd(ev.clientX);
+        };
+        window.addEventListener('mousemove', mm);
+        window.addEventListener('mouseup', mu);
+      });
     }
 
     function switchView(viewName, animateNav = true) {
@@ -867,6 +1085,26 @@
       return s.length < 2 || /(.)\1{3,}/.test(s) || (!/[aeiouy0-9]/.test(s) && s.length > 3) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(s);
     }
 
+    function buildThemedResultHTML(site, siteIdx, searchUrl, query, isManual) {
+      const t = siteThemes[siteIdx % siteThemes.length];
+      const badge = site.name.substring(0, 2).toUpperCase();
+      const styleVars = `--c1:${t.c1}; --c2:${t.c2}; --c1-glow:${t.glow}; --c2-glow:${t.glow}; --c-border:${t.border}; --c-shadow:${t.shadow}; --c-text:${t.text};`;
+      const icon = isManual ? '📋' : '🎬';
+      const subText = isManual
+        ? `"${query}" copied • Tap to open site & paste`
+        : `Direct search for "${query}"`;
+      const clickAttr = isManual ? `onclick="navigator.clipboard.writeText('${query.replace(/'/g, "\\'")}')"` : '';
+
+      return `
+        <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item themed tap" style="${styleVars}" ${clickAttr}>
+          <div class="result-head">
+            <span class="site-badge" style="background: linear-gradient(135deg, ${t.c1}, ${t.c2});">${badge}</span>
+            <strong>${icon} ${site.name}</strong>
+          </div>
+          <span>${subText}</span>
+        </a>`;
+    }
+
     function executeSearch() {
       const q = document.getElementById('search-input').value.trim();
       if (!q) return;
@@ -888,23 +1126,15 @@
       
       let directCount = 0, copyCount = 0;
 
-      sites.forEach(s => {
+      sites.forEach((s, idx) => {
         const searchUrl = buildSearchUrl(s, q);
         
         if (s.path && s.path.trim() !== "") {
           directCount++;
-          resDirect.innerHTML += `
-            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap">
-              <strong>🎬 ${s.name}</strong>
-              <span>Direct search for "${q}"</span>
-            </a>`;
+          resDirect.innerHTML += buildThemedResultHTML(s, idx, searchUrl, q, false);
         } else {
           copyCount++;
-          resCopy.innerHTML += `
-            <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item tap" onclick="navigator.clipboard.writeText('${q}')">
-              <strong>📋 ${s.name} (Manual)</strong>
-              <span>"${q}" copied • Tap to open site & paste</span>
-            </a>`;
+          resCopy.innerHTML += buildThemedResultHTML(s, idx, searchUrl, q, true);
         }
       });
 
