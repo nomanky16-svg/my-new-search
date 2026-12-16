@@ -112,7 +112,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1.25, 0.36, 1);
-      max-width: 86%;
+      max-width: 88%;
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
@@ -336,179 +336,10 @@
     .action-icon { width: 52px; height: 52px; border-radius: 18px; background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; font-size: 21px; border: 1px solid rgba(255,255,255,0.12); transition: 0.2s; }
     .action-btn.active-alert .action-icon { background: rgba(0, 245, 160, 0.16); border-color: rgba(0, 245, 160, 0.55); box-shadow: 0 0 14px rgba(0, 245, 160, 0.35); }
 
-    .quality-select { width: 100%; padding: 16px; border-radius: 18px; background: rgba(255,255,255,0.06); color: #fff; font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 600; border: 1px solid var(--glass-border); outline: none; margin-bottom: 15px; appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 15px center; background-size: 16px; }
+    .quality-select { width: 100%; padding: 16px; border-radius: 18px; background: rgba(255,255,255,0.06); color: #fff; font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 600; border: 1px solid var(--glass-border); outline: none; margin-bottom: 15px; appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3cpolyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 15px center; background-size: 16px; }
     .quality-select option { background: #000; }
 
     .watch-btn-final { width: 100%; background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); color: #fff; padding: 18px; border-radius: 18px; display: flex; align-items: center; justify-content: space-between; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; text-decoration: none; box-shadow: 0 10px 28px rgba(122, 0, 255, 0.36); border: none; }
-
-    /* NOTIFY MODAL (ALL 16 SITES SEARCH BAR POPUP) */
-    .notify-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.82);
-      backdrop-filter: blur(8px);
-      z-index: 420;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.28s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .notify-overlay.active {
-      opacity: 1;
-      pointer-events: all;
-    }
-    .notify-modal {
-      width: 100%;
-      max-width: 410px;
-      max-height: 80vh;
-      background: linear-gradient(180deg, #141320 0%, #09090e 100%);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 28px;
-      padding: 22px 18px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.85), 0 0 28px rgba(122,0,255,0.25);
-      transform: translateY(18px) scale(0.96);
-      transition: transform 0.32s cubic-bezier(0.22, 1.25, 0.36, 1);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .notify-overlay.active .notify-modal {
-      transform: translateY(0) scale(1);
-    }
-    .notify-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .notify-head h3 {
-      font-family: 'Syne', sans-serif;
-      font-size: 18px;
-      font-weight: 800;
-      color: #fff;
-    }
-    .notify-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.12);
-      color: #fff;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .notify-sub {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-      line-height: 1.4;
-    }
-    .notify-input-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .notify-input {
-      flex: 1;
-      padding: 14px 15px;
-      border-radius: 15px;
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.15);
-      color: #fff;
-      font-size: 14.5px;
-      outline: none;
-    }
-    .notify-input:focus {
-      border-color: rgba(0, 245, 160, 0.65);
-      box-shadow: 0 0 0 3px rgba(0, 245, 160, 0.14);
-    }
-    .notify-add-btn {
-      padding: 0 16px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #00f5a0, #00d9f5);
-      color: #041014;
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 13px;
-      border: none;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(0, 245, 160, 0.3);
-    }
-    .notify-add-btn:active { transform: scale(0.95); }
-    .notify-list-wrap {
-      flex: 1;
-      overflow-y: auto;
-      margin-top: 4px;
-      padding-right: 2px;
-    }
-    .notify-list-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-    .alert-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 12px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.045);
-      border: 1px solid rgba(255,255,255,0.08);
-      margin-bottom: 8px;
-    }
-    .alert-info {
-      min-width: 0;
-      flex: 1;
-    }
-    .alert-name {
-      font-family: 'Syne', sans-serif;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .alert-status {
-      font-size: 11px;
-      font-weight: 600;
-      margin-top: 2px;
-      color: #ffd166;
-    }
-    .alert-status.ready {
-      color: #00f5a0;
-    }
-    .alert-del {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      background: rgba(255, 42, 85, 0.14);
-      border: 1px solid rgba(255, 42, 85, 0.35);
-      color: #ff6b8b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .notify-empty {
-      text-align: center;
-      padding: 16px 8px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
 
     /* OTHER VIEWS */
     .page-view { display: none; padding-top: 90px; }
@@ -728,7 +559,7 @@
 
     /* SETTINGS BUTTONS */
     .setting-btn {
-      margin-top: 10px;
+      margin-top: 8px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -744,6 +575,179 @@
       transition: transform 0.15s, background 0.2s;
     }
     .setting-btn:active { transform: scale(0.94); }
+
+    /* ================= ALL 16 SITES NOTIFICATION MODAL (FIXED SET BUTTON BELOW INPUT) ================= */
+    .alert-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 450;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .alert-modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .alert-modal {
+      width: 100%;
+      max-width: 360px;
+      background: linear-gradient(180deg, #14141d 0%, #0a0a10 100%);
+      border-radius: 28px;
+      padding: 22px 18px 20px;
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.12);
+      transform: scale(0.92) translateY(14px);
+      transition: transform 0.3s cubic-bezier(0.22, 1.25, 0.36, 1);
+      position: relative;
+    }
+    .alert-modal-overlay.open .alert-modal {
+      transform: scale(1) translateY(0);
+    }
+    .alert-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .alert-modal-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #fff;
+    }
+    .alert-modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .alert-modal-desc {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #9e9eb0;
+      margin-bottom: 16px;
+    }
+    .alert-input-wrap {
+      width: 100%;
+      margin-bottom: 12px;
+    }
+    .alert-input {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.045);
+      border: 1.5px solid rgba(0, 220, 160, 0.35);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .alert-input:focus {
+      border-color: #00e6a8;
+      box-shadow: 0 0 0 3px rgba(0, 230, 168, 0.15);
+    }
+    .alert-set-btn {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, #00f5a0, #00d9f5);
+      color: #031510;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 15.5px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 245, 160, 0.28);
+      margin-bottom: 18px;
+      transition: transform 0.15s;
+    }
+    .alert-set-btn:active { transform: scale(0.96); }
+    .alert-active-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #8b8b99;
+      margin-bottom: 10px;
+    }
+    .alert-list {
+      max-height: 190px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .alert-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 13px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.09);
+    }
+    .alert-card-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .alert-card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .alert-card-status {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #f5c451;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .alert-card-status.found {
+      color: #00f5a0;
+    }
+    .alert-del-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: rgba(255, 42, 85, 0.14);
+      border: 1px solid rgba(255, 42, 85, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .alert-empty {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding: 12px 6px;
+    }
   </style>
 </head>
 <body>
@@ -870,15 +874,15 @@
         </div>
       </div>
       <div class="result-item">
-        <strong>All-Sites Movie Alerts</strong>
+        <strong>All 16 Sites Alerts</strong>
         <span id="setting-alerts" style="color:#00f5a0;">0 Active Alerts</span>
         <div style="margin-top:10px;">
-          <button class="setting-btn tap" onclick="openNotifyModal(false)">🔔 Search Movie & Notify All 16 Sites</button>
+          <button class="setting-btn tap" onclick="openAlertModal()">🔔 Manage All-Sites Alerts</button>
         </div>
       </div>
       <div class="result-item">
         <strong>App Version</strong>
-        <span>v6.4 (Smart All-Sites Alert Search)</span>
+        <span>v6.4 (Quetta Notification + All-Sites Alert)</span>
         <div style="margin-top:10px;">
           <button class="setting-btn tap" onclick="manualCheckUpdate()">✨ Check App Update</button>
         </div>
@@ -903,7 +907,7 @@
         <div class="action-btn tap" onclick="saveCurrentMovie()">
           <div class="action-icon">🔖</div><span>Save</span>
         </div>
-        <div class="action-btn tap" id="notify-action-btn" onclick="openNotifyModal(true)">
+        <div class="action-btn tap" id="notify-action-btn" onclick="openAlertModalWithCurrent()">
           <div class="action-icon">🔔</div><span>Notify</span>
         </div>
         <div class="action-btn tap" onclick="openBrowserDirect()">
@@ -925,22 +929,22 @@
     </div>
   </div>
 
-  <!-- NOTIFY ALL-SITES SEARCH BAR MODAL -->
-  <div class="notify-overlay" id="notify-overlay" onclick="handleNotifyOverlayClick(event)">
-    <div class="notify-modal" onclick="event.stopPropagation()">
-      <div class="notify-head">
-        <h3>🔔 All 16 Sites Notification</h3>
-        <div class="notify-close tap" onclick="closeNotifyModal()">✕</div>
+  <!-- ALL 16 SITES NOTIFICATION MODAL -->
+  <div class="alert-modal-overlay" id="alert-modal-overlay" onclick="closeAlertModal(event)">
+    <div class="alert-modal" onclick="event.stopPropagation()">
+      <div class="alert-modal-header">
+        <div class="alert-modal-title">🔔 All 16 sites<br>Notification</div>
+        <div class="alert-modal-close tap" onclick="closeAlertModal()">✕</div>
       </div>
-      <div class="notify-sub">
-        Movie name type karo aur alert set karo. Jaise hi movie upload/release hogi, aapko turant notification milegi.
+      <div class="alert-modal-desc">
+        Movie name type karo aur alert set karo. Jaise hi movie upload/release hogi, aapko turant notification milegi (site name ke saath).
       </div>
-      <div class="notify-input-row">
-        <input type="text" class="notify-input" id="notify-movie-input" placeholder="Type movie name..." autocomplete="off" onkeypress="handleNotifyEnter(event)">
-        <button class="notify-add-btn tap" onclick="submitNotifyMovie()">Set Alert</button>
+      <div class="alert-input-wrap">
+        <input type="text" class="alert-input" id="alert-movie-input" placeholder="Type movie name..." autocomplete="off">
       </div>
-      <div class="notify-list-title">Active Alerts</div>
-      <div class="notify-list-wrap" id="notify-alert-list"></div>
+      <button class="alert-set-btn tap" onclick="setMovieAlert()">Set</button>
+      <div class="alert-active-label">ACTIVE ALERTS</div>
+      <div class="alert-list" id="alert-list"></div>
     </div>
   </div>
 
@@ -1013,7 +1017,7 @@
     let historyOpen = false;
     let toastTimer = null;
     let suppressSavedClick = false;
-    let alertCheckTimer = null;
+    let alertCheckBusy = false;
 
     function encodePayload(obj) {
       return encodeURIComponent(JSON.stringify(obj)).replace(/'/g, '%27');
@@ -1027,7 +1031,7 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         el.classList.remove('show');
-      }, 2400);
+      }, 2600);
     }
 
     if ('serviceWorker' in navigator) {
@@ -1094,6 +1098,8 @@
       sites = list;
       document.getElementById('setting-domains').innerText = `${sites.length} Sites Connected (Auto)`;
       renderProviders();
+      renderAlertList();
+      startAlertPolling();
 
       const savedName = localStorage.getItem('site_name');
       let idx = sites.findIndex(s => s.name === savedName);
@@ -1109,7 +1115,10 @@
       renderProviders();
       checkVersionBanner();
       updateAlertsSettingsCount();
+      renderAlertList();
       renderSearchHistory();
+      startAlertPolling();
+
       const BAN = ['sinot', 'movieslink.pd'];
       let remote = null;
 
@@ -1131,22 +1140,16 @@
       }
 
       applySites(mergeSites(defaultSites, remote || []));
-      checkTrackedAlerts();
-
-      clearInterval(alertCheckTimer);
-      alertCheckTimer = setInterval(() => {
-        checkTrackedAlerts();
-      }, 3 * 60 * 1000);
     };
 
-    /* AUTO REFRESH ON FOREGROUND */
+    /* AUTO REFRESH + ALERT CHECK ON FOREGROUND */
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         const now = Date.now();
         if (now - lastDataFetch > 5 * 60 * 1000) {
           loadDynamicData(activeSite.cat || 'trending', true);
         }
-        checkTrackedAlerts();
+        checkAllMovieAlerts();
       }
     });
 
@@ -1203,7 +1206,6 @@
       showToast('Refreshing content...');
       loadDynamicData(activeSite.cat || 'trending', true).then(() => {
         showToast('Content Updated');
-        checkTrackedAlerts();
       });
     }
 
@@ -1216,8 +1218,7 @@
     function closeDrawer() {
       document.getElementById('drawer').classList.remove('open');
       document.getElementById('drawer-overlay').classList.remove('active');
-      if (!document.getElementById('bottom-sheet').classList.contains('open') &&
-          !document.getElementById('notify-overlay').classList.contains('active')) {
+      if (!document.getElementById('bottom-sheet').classList.contains('open')) {
         document.body.classList.remove('locked');
       }
     }
@@ -1346,7 +1347,7 @@
         renderHomeUI(recentList, moviesList, seriesList);
         lastDataFetch = Date.now();
         updateLastUpdatedText();
-        checkTrackedAlerts();
+        checkAllMovieAlerts();
         
       } catch (e) {
         console.error(e);
@@ -1488,8 +1489,7 @@
     function closeSheet() {
       document.getElementById('bottom-sheet').classList.remove('open');
       document.getElementById('sheet-overlay').classList.remove('active');
-      if (!document.getElementById('drawer').classList.contains('open') &&
-          !document.getElementById('notify-overlay').classList.contains('active')) {
+      if (!document.getElementById('drawer').classList.contains('open')) {
         document.body.classList.remove('locked');
       }
     }
@@ -1541,7 +1541,7 @@
       }
     }
 
-    /* ================= NEW ALL-SITES NOTIFICATION SEARCH MODAL ================= */
+    /* ================= ALL 16 SITES ALERTS SYSTEM (QUETTA BEST) ================= */
     function getSiteAlerts() {
       try {
         return JSON.parse(localStorage.getItem('site_alerts') || '[]');
@@ -1551,258 +1551,257 @@
     function saveSiteAlerts(arr) {
       localStorage.setItem('site_alerts', JSON.stringify(arr));
       updateAlertsSettingsCount();
-      renderNotifyModalList();
-      updateNotifyButtonState();
+      renderAlertList();
     }
 
     function updateAlertsSettingsCount() {
       const alerts = getSiteAlerts();
       const el = document.getElementById('setting-alerts');
-      if (el) {
-        const notifiedCount = alerts.filter(a => a.notified).length;
-        el.innerText = `${alerts.length} Active Alerts (${notifiedCount} Ready)`;
-      }
+      if (el) el.innerText = `${alerts.length} Active Alerts`;
     }
 
     function updateNotifyButtonState() {
       const btn = document.getElementById('notify-action-btn');
-      if (!btn) return;
+      if (!btn || !currentDetailMovie) return;
       const alerts = getSiteAlerts();
-      // Check if any alert or current movie has alert
-      const hasAny = alerts.length > 0;
-      const hasCurrent = currentDetailMovie && alerts.some(a => a.title.toLowerCase() === currentDetailMovie.title.toLowerCase());
-      btn.classList.toggle('active-alert', hasCurrent || hasAny);
-      btn.querySelector('span').innerText = hasCurrent ? 'Notified' : 'Notify';
+      const exists = alerts.some(a => a.title.toLowerCase() === currentDetailMovie.title.toLowerCase());
+      btn.classList.toggle('active-alert', exists);
+      btn.querySelector('span').innerText = exists ? 'Notified' : 'Notify';
     }
 
-    function openNotifyModal(fromDetail = false) {
-      const overlay = document.getElementById('notify-overlay');
-      const input = document.getElementById('notify-movie-input');
-      overlay.classList.add('active');
-      document.body.classList.add('locked');
-      input.value = '';
-      if (fromDetail && currentDetailMovie && currentDetailMovie.title) {
-        input.placeholder = `e.g. ${currentDetailMovie.title}`;
-      } else {
-        input.placeholder = 'Type movie name...';
+    function openAlertModalWithCurrent() {
+      if (currentDetailMovie && currentDetailMovie.title) {
+        document.getElementById('alert-movie-input').value = currentDetailMovie.title;
       }
-      renderNotifyModalList();
-      setTimeout(() => { input.focus(); }, 180);
+      closeSheet();
+      openAlertModal();
     }
 
-    function closeNotifyModal() {
-      document.getElementById('notify-overlay').classList.remove('active');
-      if (!document.getElementById('bottom-sheet').classList.contains('open') &&
-          !document.getElementById('drawer').classList.contains('open')) {
+    function openAlertModal() {
+      renderAlertList();
+      document.getElementById('alert-modal-overlay').classList.add('open');
+      document.body.classList.add('locked');
+    }
+
+    function closeAlertModal(e) {
+      if (e && e.target !== document.getElementById('alert-modal-overlay')) return;
+      document.getElementById('alert-modal-overlay').classList.remove('open');
+      if (!document.getElementById('bottom-sheet').classList.contains('open') && !document.getElementById('drawer').classList.contains('open')) {
         document.body.classList.remove('locked');
       }
     }
 
-    function handleNotifyOverlayClick(e) {
-      if (e.target.id === 'notify-overlay') closeNotifyModal();
-    }
-
-    function handleNotifyEnter(e) {
-      if (e.key === 'Enter') submitNotifyMovie();
-    }
-
-    function submitNotifyMovie() {
-      const input = document.getElementById('notify-movie-input');
-      const raw = (input.value || '').trim();
-      if (!raw || raw.length < 2) {
+    function setMovieAlert() {
+      const input = document.getElementById('alert-movie-input');
+      const title = (input.value || '').trim();
+      if (!title || title.length < 2) {
         showToast('⚠️ Please enter a valid movie name');
-        return;
-      }
-      if (isGibberish(raw)) {
-        showToast('❌ Not a valid movie name');
         return;
       }
 
       const alerts = getSiteAlerts();
-      if (alerts.some(a => a.title.toLowerCase() === raw.toLowerCase())) {
+      if (alerts.some(a => a.title.toLowerCase() === title.toLowerCase())) {
         showToast('Already tracking this movie');
         input.value = '';
         return;
       }
 
       const addAlertNow = () => {
-        const newAlert = {
-          id: 'al_' + Date.now(),
-          title: raw,
-          img: '',
+        alerts.unshift({
+          title,
           ts: Date.now(),
           notified: false,
-          notifiedAt: 0
-        };
-        alerts.push(newAlert);
+          foundSites: []
+        });
         saveSiteAlerts(alerts);
         input.value = '';
-        showToast(`🔔 Alert set across all ${sites.length} sites for "${raw}"`);
+        updateNotifyButtonState();
+        showToast(`🔔 Alert set for "${title}" across ${sites.length} sites`);
         fireBrowserNotification(
-          `🔔 Alert Set: ${raw}`,
-          `Tracking across all ${sites.length} sites. You will be notified when it's uploaded!`
+          `🔔 Alert Set: ${title}`,
+          `Tracking "${title}" across all ${sites.length} connected sites. You will be notified when uploaded.`
         );
-        // Turant check karo agar movie already released/available hai
-        checkSingleTrackedAlert(newAlert);
+        checkAllMovieAlerts();
       };
 
-      if ('Notification' in window) {
-        if (Notification.permission === 'granted') {
-          addAlertNow();
-        } else if (Notification.permission !== 'denied') {
-          Notification.requestPermission().then(() => addAlertNow());
-        } else {
-          addAlertNow();
-        }
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().then(() => addAlertNow()).catch(() => addAlertNow());
       } else {
         addAlertNow();
       }
     }
 
-    function removeTrackedAlert(id) {
-      const alerts = getSiteAlerts().filter(a => a.id !== id);
+    function deleteMovieAlert(idx) {
+      const alerts = getSiteAlerts();
+      if (!alerts[idx]) return;
+      const removed = alerts[idx];
+      alerts.splice(idx, 1);
       saveSiteAlerts(alerts);
-      showToast('Alert removed');
+      updateNotifyButtonState();
+      showToast(`Deleted alert: ${removed.title}`);
     }
 
-    function renderNotifyModalList() {
-      const listEl = document.getElementById('notify-alert-list');
-      if (!listEl) return;
+    function renderAlertList() {
+      const box = document.getElementById('alert-list');
+      if (!box) return;
       const alerts = getSiteAlerts();
       if (!alerts.length) {
-        listEl.innerHTML = '<div class="notify-empty">No active movie alerts yet. Type above to set.</div>';
+        box.innerHTML = `<div class="alert-empty">No active alerts yet. Type a movie name above and press Set.</div>`;
         return;
       }
-      listEl.innerHTML = alerts.map(a => {
+      box.innerHTML = alerts.map((a, i) => {
         const safeTitle = a.title.replace(/"/g, '&quot;');
-        const statusText = a.notified ? '✅ Ready / Uploaded on sites' : '⏳ Tracking across 16 sites...';
+        const found = a.foundSites && a.foundSites.length > 0;
+        const statusText = found
+          ? `✅ Available on: ${a.foundSites.join(', ')}`
+          : `⏳ Tracking across ${sites.length} sites...`;
         return `
-          <div class="alert-row">
-            <div class="alert-info">
-              <div class="alert-name">🎬 ${safeTitle}</div>
-              <div class="alert-status ${a.notified ? 'ready' : ''}">${statusText}</div>
+          <div class="alert-card">
+            <div class="alert-card-info">
+              <div class="alert-card-title">🎬 ${safeTitle}</div>
+              <div class="alert-card-status ${found ? 'found' : ''}">${statusText}</div>
             </div>
-            <div class="alert-del tap" onclick="removeTrackedAlert('${a.id}')">🗑️</div>
+            <div class="alert-del-btn tap" onclick="deleteMovieAlert(${i})">🗑️</div>
           </div>`;
       }).join('');
     }
 
-    function fireBrowserNotification(title, body, movieTitleToSearch = null) {
+    function fireBrowserNotification(title, body) {
       if ('Notification' in window && Notification.permission === 'granted') {
-        try {
-          const n = new Notification(title, {
-            body,
-            icon: 'https://via.placeholder.com/128x128/7a00ff/ffffff?text=NK',
-            badge: 'https://via.placeholder.com/128x128/7a00ff/ffffff?text=NK'
+        const options = {
+          body,
+          icon: 'https://via.placeholder.com/128x128/7a00ff/ffffff?text=NK',
+          badge: 'https://via.placeholder.com/128x128/7a00ff/ffffff?text=NK',
+          vibrate: [150, 80, 150]
+        };
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready.then(reg => {
+            reg.showNotification(title, options).catch(() => {
+              try { new Notification(title, options); } catch (e) {}
+            });
+          }).catch(() => {
+            try { new Notification(title, options); } catch (e) {}
           });
-          n.onclick = () => {
-            window.focus();
-            if (movieTitleToSearch) {
-              switchView('search', true);
-              document.getElementById('search-input').value = movieTitleToSearch;
-              executeSearch();
-            }
-          };
-        } catch (e) {}
+        } else {
+          try { new Notification(title, options); } catch (e) {}
+        }
+      }
+      if (navigator.vibrate) {
+        try { navigator.vibrate([150, 80, 150]); } catch (e) {}
       }
     }
 
-    async function checkSingleTrackedAlert(alertObj) {
-      if (!alertObj || alertObj.notified) return;
+    /* FAST CORS-FRIENDLY SITE CHECK + TMDB FALLBACK */
+    async function fetchWithTimeout(url, ms = 4500) {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), ms);
       try {
-        const q = encodeURIComponent(alertObj.title);
-        const today = new Date().toISOString().slice(0, 10);
-        const [mRes, tRes] = await Promise.all([
-          fetch(`${TMDB_BASE}/search/movie?api_key=${TMDB_API_KEY}&query=${q}&t=${Date.now()}`),
-          fetch(`${TMDB_BASE}/search/tv?api_key=${TMDB_API_KEY}&query=${q}&t=${Date.now()}`)
-        ]);
-        const mData = await mRes.json();
-        const tData = await tRes.json();
-
-        let isReady = false;
-        let poster = '';
-        const m = mData.results && mData.results[0];
-        const tv = tData.results && tData.results[0];
-
-        if (m && m.release_date && m.release_date <= today && m.vote_count > 5) {
-          isReady = true;
-          if (m.poster_path) poster = IMG_BASE + m.poster_path;
-        } else if (tv && tv.first_air_date && tv.first_air_date <= today) {
-          isReady = true;
-          if (tv.poster_path) poster = IMG_BASE + tv.poster_path;
-        }
-
-        if (isReady) {
-          const alerts = getSiteAlerts();
-          const target = alerts.find(a => a.id === alertObj.id);
-          if (target && !target.notified) {
-            target.notified = true;
-            target.notifiedAt = Date.now();
-            if (poster) target.img = poster;
-            saveSiteAlerts(alerts);
-            showToast(`🎬 "${target.title}" is now available on all 16 sites!`);
-            fireBrowserNotification(
-              `🎬 Uploaded / Available: ${target.title}`,
-              `Now check download links across all ${sites.length} connected sites!`,
-              target.title
-            );
-          }
-        }
-      } catch (e) {}
+        return await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+      } finally {
+        clearTimeout(t);
+      }
     }
 
-    async function checkTrackedAlerts() {
-      const alerts = getSiteAlerts();
-      if (!alerts.length) return;
-      const pending = alerts.filter(a => !a.notified);
-      if (!pending.length) return;
-
+    async function checkSingleSiteForMovie(site, movieTitle) {
+      if (!site.path || !site.path.trim()) return false;
+      const targetUrl = buildSearchUrl(site, movieTitle);
       try {
-        const cb = Date.now();
-        const today = new Date().toISOString().slice(0, 10);
-        const [trendRes, npRes, tvRes] = await Promise.all([
-          fetch(`${TMDB_BASE}/trending/movie/day?api_key=${TMDB_API_KEY}&t=${cb}`),
-          fetch(`${TMDB_BASE}/movie/now_playing?api_key=${TMDB_API_KEY}&region=IN&t=${cb}`),
-          fetch(`${TMDB_BASE}/tv/on_the_air?api_key=${TMDB_API_KEY}&t=${cb}`)
-        ]);
-        const dTrend = await trendRes.json();
-        const dNp = await npRes.json();
-        const dTv = await tvRes.json();
+        // Try direct fetch first (some OTT/WP APIs allow CORS)
+        const res = await fetchWithTimeout(targetUrl, 4000);
+        const text = await res.text();
+        const lower = text.toLowerCase();
+        const titleLower = movieTitle.toLowerCase();
+        if (lower.includes(titleLower)) return true;
+      } catch (e) {
+        // Direct CORS blocked; try lightweight public reader proxy
+        try {
+          const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`;
+          const res2 = await fetchWithTimeout(proxyUrl, 4500);
+          const data = await res2.json();
+          const content = (data && data.contents ? data.contents : '').toLowerCase();
+          if (content.includes(movieTitle.toLowerCase())) return true;
+        } catch (e2) {}
+      }
+      return false;
+    }
 
-        const liveTitles = [
-          ...(dTrend.results || []),
-          ...(dNp.results || []),
-          ...(dTv.results || [])
-        ].map(x => ({
-          title: (x.title || x.name || '').toLowerCase(),
-          poster: x.poster_path ? IMG_BASE + x.poster_path : ''
-        }));
+    async function checkAllMovieAlerts() {
+      if (alertCheckBusy) return;
+      const alerts = getSiteAlerts();
+      const pendingAlerts = alerts.filter(a => !a.notified);
+      if (!pendingAlerts.length) return;
 
-        let changed = false;
-        pending.forEach(a => {
-          const key = a.title.toLowerCase();
-          const found = liveTitles.find(x => x.title.includes(key) || key.includes(x.title));
-          if (found && found.title.length > 1) {
-            a.notified = true;
-            a.notifiedAt = Date.now();
-            if (found.poster) a.img = found.poster;
-            changed = true;
-            showToast(`🎬 "${a.title}" is trending/available now!`);
-            fireBrowserNotification(
-              `🎬 Movie Uploaded: ${a.title}`,
-              `"${a.title}" is now available! Tap to search across all 16 sites.`,
-              a.title
+      alertCheckBusy = true;
+      try {
+        for (const alert of pendingAlerts) {
+          const title = alert.title;
+          const foundSites = [];
+
+          // 1) Check TMDB trending/search in parallel with sites
+          let tmdbFound = false;
+          try {
+            const tmdbRes = await fetchWithTimeout(
+              `${TMDB_BASE}/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(title)}&t=${Date.now()}`,
+              4500
             );
+            const tmdbData = await tmdbRes.json();
+            if (tmdbData.results && tmdbData.results.some(r => {
+              const t = (r.title || r.name || '').toLowerCase();
+              return t.includes(title.toLowerCase());
+            })) {
+              tmdbFound = true;
+            }
+          } catch (e) {}
+
+          // 2) Check across connected sites (priority: direct search sites)
+          const directSites = sites.filter(s => s.path && s.path.trim() !== '');
+          // Check in batches of 4 for speed
+          for (let i = 0; i < directSites.length; i += 4) {
+            const batch = directSites.slice(i, i + 4);
+            const results = await Promise.all(
+              batch.map(s => checkSingleSiteForMovie(s, title).then(ok => ({ site: s, ok })).catch(() => ({ site: s, ok: false })))
+            );
+            results.forEach(r => {
+              if (r.ok && !foundSites.includes(r.site.name)) {
+                foundSites.push(r.site.name);
+              }
+            });
+            if (foundSites.length >= 3) break;
           }
-        });
 
-        if (changed) saveSiteAlerts(alerts);
+          // 3) If TMDB found or at least 1 site found -> fire notification
+          if (foundSites.length > 0 || tmdbFound) {
+            let sitesLabel = '';
+            if (foundSites.length > 0) {
+              sitesLabel = foundSites.slice(0, 3).join(', ');
+            } else {
+              sitesLabel = activeSite ? activeSite.name : 'All Sites';
+            }
 
-        // Search-level fallback check for still pending alerts
-        for (const a of alerts.filter(x => !x.notified)) {
-          await checkSingleTrackedAlert(a);
+            alert.notified = true;
+            alert.foundSites = foundSites.length > 0 ? foundSites : [sitesLabel];
+
+            const notifTitle = `🎬 "${title}" Uploaded on ${sitesLabel}!`;
+            const notifBody = foundSites.length > 0
+              ? `Available now on: ${foundSites.join(', ')}. Tap to search all sites.`
+              : `"${title}" is now released/trending across connected sites. Tap to search.`;
+
+            fireBrowserNotification(notifTitle, notifBody);
+            showToast(notifTitle);
+          }
         }
-      } catch (e) {}
+        saveSiteAlerts(alerts);
+      } finally {
+        alertCheckBusy = false;
+      }
+    }
+
+    function startAlertPolling() {
+      if (window._alertPollTimer) clearInterval(window._alertPollTimer);
+      // Check every 60 seconds (1 minute)
+      window._alertPollTimer = setInterval(() => {
+        checkAllMovieAlerts();
+      }, 60000);
     }
 
     /* SEARCH HISTORY (MANUAL TOGGLE) */
@@ -1838,7 +1837,6 @@
     }
 
     function handleSearchInput() {
-      // Only filter if history panel is manually opened
       if (historyOpen) renderSearchHistory();
     }
 
@@ -1854,7 +1852,7 @@
         return;
       }
 
-      listEl.innerHTML = filtered.map((q, i) => {
+      listEl.innerHTML = filtered.map((q) => {
         const safeQ = q.replace(/"/g, '&quot;');
         const encQ = encodePayload({ q });
         return `
@@ -2028,6 +2026,7 @@
       if (viewName === 'settings') {
         updateAlertsSettingsCount();
         updateLastUpdatedText();
+        renderAlertList();
       }
       if (viewName === 'home') {
         setTimeout(() => window.scrollTo({ top: homeScrollY, behavior: 'instant' }), 10);
@@ -2066,15 +2065,12 @@
       const items = document.querySelectorAll('.saved-item');
       items.forEach(el => {
         let timer = null;
-        let isHolding = false;
         let startX = 0, startY = 0;
 
         const startHold = (x, y) => {
           startX = x; startY = y;
-          isHolding = false;
           el.classList.add('holding');
           timer = setTimeout(() => {
-            isHolding = true;
             suppressSavedClick = true;
             el.classList.remove('holding');
             if (navigator.vibrate) navigator.vibrate(35);
