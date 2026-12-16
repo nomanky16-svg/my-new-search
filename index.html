@@ -336,7 +336,7 @@
     .action-icon { width: 52px; height: 52px; border-radius: 18px; background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; font-size: 21px; border: 1px solid rgba(255,255,255,0.12); transition: 0.2s; }
     .action-btn.active-alert .action-icon { background: rgba(0, 245, 160, 0.16); border-color: rgba(0, 245, 160, 0.55); box-shadow: 0 0 14px rgba(0, 245, 160, 0.35); }
 
-    .quality-select { width: 100%; padding: 16px; border-radius: 18px; background: rgba(255,255,255,0.06); color: #fff; font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 600; border: 1px solid var(--glass-border); outline: none; margin-bottom: 15px; appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3cpolyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 15px center; background-size: 16px; }
+    .quality-select { width: 100%; padding: 16px; border-radius: 18px; background: rgba(255,255,255,0.06); color: #fff; font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 600; border: 1px solid var(--glass-border); outline: none; margin-bottom: 15px; appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 15px center; background-size: 16px; }
     .quality-select option { background: #000; }
 
     .watch-btn-final { width: 100%; background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); color: #fff; padding: 18px; border-radius: 18px; display: flex; align-items: center; justify-content: space-between; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; text-decoration: none; box-shadow: 0 10px 28px rgba(122, 0, 255, 0.36); border: none; }
@@ -576,7 +576,7 @@
     }
     .setting-btn:active { transform: scale(0.94); }
 
-    /* ================= ALL 16 SITES NOTIFICATION MODAL (FIXED SET BUTTON BELOW INPUT) ================= */
+    /* ================= ALL 16 SITES NOTIFICATION MODAL ================= */
     .alert-modal-overlay {
       position: fixed;
       inset: 0;
@@ -1034,6 +1034,11 @@
       }, 2600);
     }
 
+    function getNotifIcon() {
+      return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#7a00ff"/><text x="50" y="64" font-size="42" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">NK</text></svg>');
+    }
+
+    /* SERVICE WORKER REGISTER */
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js').then(reg => {
@@ -1142,7 +1147,6 @@
       applySites(mergeSites(defaultSites, remote || []));
     };
 
-    /* AUTO REFRESH + ALERT CHECK ON FOREGROUND */
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         const now = Date.now();
@@ -1153,7 +1157,6 @@
       }
     });
 
-    /* PULL TO REFRESH ON HOME */
     function initPullToRefresh() {
       const home = document.getElementById('view-home');
       const ptr = document.getElementById('ptr-indicator');
@@ -1541,7 +1544,7 @@
       }
     }
 
-    /* ================= ALL 16 SITES ALERTS SYSTEM (QUETTA BEST) ================= */
+    /* ================= ALL 16 SITES ALERTS SYSTEM (UPDATED NOTIFICATION STEP) ================= */
     function getSiteAlerts() {
       try {
         return JSON.parse(localStorage.getItem('site_alerts') || '[]');
@@ -1666,32 +1669,39 @@
       }).join('');
     }
 
+    /* UPDATED: Mobile/Quetta Safe Notification (Service Worker showNotification) */
     function fireBrowserNotification(title, body) {
-      if ('Notification' in window && Notification.permission === 'granted') {
-        const options = {
-          body,
-          icon: 'https://via.placeholder.com/128x128/7a00ff/ffffff?text=NK',
-          badge: 'https://via.placeholder.com/128x128/7a00ff/ffffff?text=NK',
-          vibrate: [150, 80, 150]
-        };
-        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
-          navigator.serviceWorker.ready.then(reg => {
-            reg.showNotification(title, options).catch(() => {
-              try { new Notification(title, options); } catch (e) {}
-            });
-          }).catch(() => {
+      if (!('Notification' in window) || Notification.permission !== 'granted') {
+        return;
+      }
+      const iconUrl = getNotifIcon();
+      const options = {
+        body: body,
+        icon: iconUrl,
+        badge: iconUrl,
+        vibrate: [200, 100, 200],
+        tag: 'nkflix-alert-' + Date.now(),
+        renotify: true
+      };
+
+      // Mobile/Quetta me new Notification() fail hota hai, isliye SW use karo
+      if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+        navigator.serviceWorker.ready.then(reg => {
+          reg.showNotification(title, options).catch(() => {
             try { new Notification(title, options); } catch (e) {}
           });
-        } else {
+        }).catch(() => {
           try { new Notification(title, options); } catch (e) {}
-        }
+        });
+      } else {
+        try { new Notification(title, options); } catch (e) {}
       }
+
       if (navigator.vibrate) {
-        try { navigator.vibrate([150, 80, 150]); } catch (e) {}
+        try { navigator.vibrate([200, 100, 200]); } catch (e) {}
       }
     }
 
-    /* FAST CORS-FRIENDLY SITE CHECK + TMDB FALLBACK */
     async function fetchWithTimeout(url, ms = 4500) {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), ms);
@@ -1706,14 +1716,10 @@
       if (!site.path || !site.path.trim()) return false;
       const targetUrl = buildSearchUrl(site, movieTitle);
       try {
-        // Try direct fetch first (some OTT/WP APIs allow CORS)
         const res = await fetchWithTimeout(targetUrl, 4000);
         const text = await res.text();
-        const lower = text.toLowerCase();
-        const titleLower = movieTitle.toLowerCase();
-        if (lower.includes(titleLower)) return true;
+        if (text.toLowerCase().includes(movieTitle.toLowerCase())) return true;
       } catch (e) {
-        // Direct CORS blocked; try lightweight public reader proxy
         try {
           const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`;
           const res2 = await fetchWithTimeout(proxyUrl, 4500);
@@ -1737,7 +1743,6 @@
           const title = alert.title;
           const foundSites = [];
 
-          // 1) Check TMDB trending/search in parallel with sites
           let tmdbFound = false;
           try {
             const tmdbRes = await fetchWithTimeout(
@@ -1753,9 +1758,7 @@
             }
           } catch (e) {}
 
-          // 2) Check across connected sites (priority: direct search sites)
           const directSites = sites.filter(s => s.path && s.path.trim() !== '');
-          // Check in batches of 4 for speed
           for (let i = 0; i < directSites.length; i += 4) {
             const batch = directSites.slice(i, i + 4);
             const results = await Promise.all(
@@ -1769,7 +1772,6 @@
             if (foundSites.length >= 3) break;
           }
 
-          // 3) If TMDB found or at least 1 site found -> fire notification
           if (foundSites.length > 0 || tmdbFound) {
             let sitesLabel = '';
             if (foundSites.length > 0) {
@@ -1798,7 +1800,6 @@
 
     function startAlertPolling() {
       if (window._alertPollTimer) clearInterval(window._alertPollTimer);
-      // Check every 60 seconds (1 minute)
       window._alertPollTimer = setInterval(() => {
         checkAllMovieAlerts();
       }, 60000);
