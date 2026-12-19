@@ -176,7 +176,6 @@
       transition: transform 0.15s, background 0.2s;
     }
     .see-all-btn:active { transform: scale(0.92); background: rgba(122,0,255,0.25); }
-    .sec-pill { font-size: 11px; font-weight: 700; color: var(--text-muted); background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 4px 11px; border-radius: 20px; }
     
     .scroll-row { display: flex; gap: var(--card-gap); overflow-x: auto; padding: 0 20px 22px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
     .card { flex: 0 0 var(--card-w); width: var(--card-w); min-width: var(--card-w); max-width: var(--card-w); overflow: hidden; scroll-snap-align: start; cursor: pointer; display: flex; flex-direction: column; animation: cardReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -707,7 +706,7 @@
     }
     .theme-name { font-size: 12px; font-weight: 700; color: #e2e2ea; }
 
-    /* ================= SEE ALL FILTER VIEW ================= */
+    /* ================= SEE ALL FILTER VIEW (VERTICAL SCROLL + COLLAPSIBLE SHUTTER) ================= */
     .seeall-view {
       position: fixed;
       inset: 0;
@@ -750,13 +749,61 @@
       font-size: 22px;
       font-weight: 800;
       color: #fff;
+      flex: 1;
+    }
+
+    /* Collapsible Filter Shutter */
+    .seeall-filter-shutter {
+      margin: 10px 20px 4px;
+      flex-shrink: 0;
+    }
+    .seeall-shutter-bar {
+      height: 44px;
+      border-radius: 15px;
+      background: rgba(16, 10, 26, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 18px rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      cursor: pointer;
+      transition: border-color 0.25s;
+    }
+    .seeall-shutter-bar span {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #e4d8ff;
+    }
+    .seeall-chev {
+      font-size: 19px;
+      color: #8b8b99;
+      transition: transform 0.32s cubic-bezier(0.22, 1.25, 0.36, 1), color 0.25s;
+      display: inline-block;
+    }
+    .seeall-filter-shutter.open .seeall-chev {
+      transform: rotate(180deg);
+      color: #fff;
     }
     .seeall-filters {
-      padding: 12px 20px 8px;
-      flex-shrink: 0;
-      background: rgba(8, 8, 14, 0.92);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.36s cubic-bezier(0.22, 1, 0.36, 1), margin-top 0.25s;
+      margin-top: 0;
+      background: rgba(12, 10, 20, 0.92);
       backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      border: 1px solid transparent;
+    }
+    .seeall-filter-shutter.open .seeall-filters {
+      max-height: 320px;
+      overflow-y: auto;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-color: rgba(255,255,255,0.09);
     }
     .filter-row-label {
       font-size: 10.5px;
@@ -764,20 +811,23 @@
       text-transform: uppercase;
       letter-spacing: 0.7px;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+      margin-top: 6px;
     }
+    .filter-row-label:first-child { margin-top: 0; }
     .filter-chip-row {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 6px;
+      padding-bottom: 4px;
+      margin-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
     }
     .filter-chip {
       flex-shrink: 0;
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 99px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       font-family: 'Syne', sans-serif;
       color: #c4c4d4;
@@ -785,47 +835,96 @@
       border: 1px solid rgba(255,255,255,0.11);
       cursor: pointer;
       transition: 0.2s;
+      white-space: nowrap;
     }
     .filter-chip.active {
       background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
       color: #fff;
       border-color: rgba(255,255,255,0.35);
-      box-shadow: 0 6px 16px rgba(122,0,255,0.32);
+      box-shadow: 0 5px 14px rgba(122,0,255,0.32);
     }
+
+    /* PURE VERTICAL SCROLLING 2-COLUMN GRID (CloudStream / CineTV Style) */
     .seeall-scroll {
       flex: 1;
       overflow-y: auto;
-      padding: 16px 20px 60px;
+      overflow-x: hidden;
+      padding: 14px 20px 60px;
+      -webkit-overflow-scrolling: touch;
     }
     .seeall-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
     }
     .seeall-card {
       display: flex;
       flex-direction: column;
+      min-width: 0;
+      width: 100%;
       cursor: pointer;
       animation: cardReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .seeall-img-wrap {
+      position: relative;
       width: 100%;
       aspect-ratio: 2 / 3;
-      border-radius: 15px;
+      border-radius: 16px;
       overflow: hidden;
       background: #15151a;
       border: 1px solid var(--glass-border);
-      box-shadow: 0 8px 18px rgba(0,0,0,0.45);
-      margin-bottom: 6px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.5);
+      margin-bottom: 7px;
     }
-    .seeall-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .seeall-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .seeall-badge-tl {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(8, 8, 12, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.22);
+      font-family: 'Syne', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+      z-index: 2;
+    }
+    .seeall-badge-tr {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 3px 7px;
+      border-radius: 8px;
+      background: rgba(122, 0, 255, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.28);
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+      z-index: 2;
+    }
     .seeall-card p {
-      font-size: 12px;
-      font-weight: 500;
-      color: #e2e2ea;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e8e8f2;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      line-height: 1.3;
+    }
+    .seeall-card small {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
     .load-more-btn {
       width: 100%;
@@ -847,6 +946,7 @@
       padding: 50px 20px;
       color: var(--text-muted);
       font-size: 14px;
+      grid-column: 1 / -1;
     }
   </style>
 </head>
@@ -997,7 +1097,7 @@
       </div>
       <div class="result-item">
         <strong>App Version</strong>
-        <span>v6.5 (19 Sites + Dynamic See All Filters)</span>
+        <span>v6.6 (19 Sites + Vertical See All + Smart Category Filter)</span>
         <div style="margin-top:10px;">
           <button class="setting-btn tap" onclick="manualCheckUpdate()">✨ Check App Update</button>
         </div>
@@ -1013,15 +1113,29 @@
       </div>
       <div class="seeall-title" id="seeall-title">Movies</div>
     </div>
-    <div class="seeall-filters">
-      <div class="filter-row-label">Category</div>
-      <div class="filter-chip-row" id="seeall-cat-row"></div>
-      <div class="filter-row-label">Year</div>
-      <div class="filter-chip-row" id="seeall-year-row" style="margin-bottom:0;"></div>
+
+    <!-- COLLAPSIBLE CATEGORY / FILTER SHUTTER -->
+    <div class="seeall-filter-shutter" id="seeall-filter-shutter">
+      <div class="seeall-shutter-bar" onclick="toggleSeeAllFilters()">
+        <span>🎯 Category & Filters</span>
+        <span class="seeall-chev" id="seeall-chev">⌄</span>
+      </div>
+      <div class="seeall-filters">
+        <div class="filter-row-label">Type</div>
+        <div class="filter-chip-row" id="filter-type-row"></div>
+        <div class="filter-row-label">Industry / Language</div>
+        <div class="filter-chip-row" id="filter-industry-row"></div>
+        <div class="filter-row-label">Genre</div>
+        <div class="filter-chip-row" id="filter-genre-row"></div>
+        <div class="filter-row-label">Year</div>
+        <div class="filter-chip-row" id="filter-year-row"></div>
+        <div class="filter-row-label">Rating</div>
+        <div class="filter-chip-row" id="filter-rating-row" style="margin-bottom:0;"></div>
+      </div>
     </div>
+
     <div class="seeall-scroll" id="seeall-scroll">
       <div class="seeall-grid" id="seeall-grid"></div>
-      <div class="seeall-empty" id="seeall-empty" style="display:none;">No results found for this filter.</div>
       <button class="load-more-btn tap" id="seeall-load-more" onclick="loadMoreSeeAll()" style="display:none;">Load More</button>
     </div>
   </div>
@@ -1083,7 +1197,7 @@
     const TMDB_BASE = 'https://api.themoviedb.org/3';
     const IMG_BASE = 'https://image.tmdb.org/t/p/w500';
     const BG_BASE = 'https://image.tmdb.org/t/p/original';
-    const APP_VERSION = '6.5';
+    const APP_VERSION = '6.6';
 
     const defaultSites = [
       { name: "MovieLinkBD", base: "https://jqke4b.movielinkbd.cx", path: "/search?q=", type: "wp", cat: "bengali" },
@@ -1136,23 +1250,79 @@
       gold:   { name: 'Sunset Gold',    a1: '#ff8a00', a2: '#e52e71', b1: '#e52e71', b2: '#ff8a00' }
     };
 
-    const FILTER_CATEGORIES = [
-      { key: 'all',       name: 'All',             movie: null,  tv: null  },
-      { key: 'action',    name: 'Action',          movie: 28,    tv: 10759 },
-      { key: 'adventure', name: 'Adventure',       movie: 12,    tv: 10759 },
-      { key: 'comedy',    name: 'Comedy',          movie: 35,    tv: 35    },
-      { key: 'drama',     name: 'Drama',           movie: 18,    tv: 18    },
-      { key: 'thriller',  name: 'Thriller',        movie: 53,    tv: 9648  },
-      { key: 'scifi',     name: 'Sci-Fi',          movie: 878,   tv: 10765 },
-      { key: 'horror',    name: 'Horror',          movie: 27,    tv: 9648  },
-      { key: 'romance',   name: 'Romance',         movie: 10749, tv: 18    },
-      { key: 'crime',     name: 'Crime',           movie: 80,    tv: 80    },
-      { key: 'animation', name: 'Animation',       movie: 16,    tv: 16    },
-      { key: 'bengali',   name: 'Bengali',         movie: null,  tv: null,  lang: 'bn' },
-      { key: 'hindi',     name: 'Hindi/Bollywood', movie: null,  tv: null,  lang: 'hi' }
+    /* ADVANCED FILTER DATA (MOVIEBOX / CINETV STYLE) */
+    const FILTER_TYPES = [
+      { key: 'all',     name: 'All Types' },
+      { key: 'movies',  name: 'Movies' },
+      { key: 'series',  name: 'Web Series' },
+      { key: 'reality', name: 'Reality Shows' },
+      { key: 'anime',   name: 'Anime' }
     ];
 
-    const FILTER_YEARS = ['all', '2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018'];
+    const FILTER_INDUSTRIES = [
+      { key: 'all',  name: 'All Industries', lang: null },
+      { key: 'hi',   name: 'Bollywood',      lang: 'hi' },
+      { key: 'en',   name: 'Hollywood',      lang: 'en' },
+      { key: 'te',   name: 'Tollywood',      lang: 'te' },
+      { key: 'ta',   name: 'Kollywood',      lang: 'ta' },
+      { key: 'ml',   name: 'Mollywood',      lang: 'ml' },
+      { key: 'kn',   name: 'Sandalwood',     lang: 'kn' },
+      { key: 'bn',   name: 'Bengali',        lang: 'bn' },
+      { key: 'mr',   name: 'Marathi',        lang: 'mr' },
+      { key: 'pa',   name: 'Punjabi',        lang: 'pa' },
+      { key: 'ko',   name: 'K-Drama',        lang: 'ko' },
+      { key: 'zh',   name: 'C-Drama',        lang: 'zh' },
+      { key: 'ja',   name: 'J-Drama / Anime',lang: 'ja' },
+      { key: 'tr',   name: 'Turkish',        lang: 'tr' },
+      { key: 'es',   name: 'Spanish',        lang: 'es' },
+      { key: 'ur',   name: 'Pakistani',      lang: 'ur' }
+    ];
+
+    const FILTER_GENRES = [
+      { key: 'all',         name: 'All Genres',  movie: null, tv: null  },
+      { key: 'action',      name: 'Action',      movie: 28,   tv: 10759 },
+      { key: 'adventure',   name: 'Adventure',   movie: 12,   tv: 10759 },
+      { key: 'comedy',      name: 'Comedy',      movie: 35,   tv: 35    },
+      { key: 'drama',       name: 'Drama',       movie: 18,   tv: 18    },
+      { key: 'thriller',    name: 'Thriller',    movie: 53,   tv: 9648  },
+      { key: 'scifi',       name: 'Sci-Fi',      movie: 878,  tv: 10765 },
+      { key: 'horror',      name: 'Horror',      movie: 27,   tv: 9648  },
+      { key: 'romance',     name: 'Romance',     movie: 10749,tv: 18    },
+      { key: 'crime',       name: 'Crime',       movie: 80,   tv: 80    },
+      { key: 'animation',   name: 'Animation',   movie: 16,   tv: 16    },
+      { key: 'mystery',     name: 'Mystery',     movie: 9648, tv: 9648  },
+      { key: 'fantasy',     name: 'Fantasy',     movie: 14,   tv: 10765 },
+      { key: 'documentary', name: 'Documentary', movie: 99,   tv: 99    },
+      { key: 'reality',     name: 'Reality-TV',  movie: null, tv: 10764 },
+      { key: 'talk',        name: 'Talk-Show',   movie: null, tv: 10767 },
+      { key: 'family',      name: 'Family',      movie: 10751,tv: 10751 },
+      { key: 'history',     name: 'History',     movie: 36,   tv: 36    },
+      { key: 'war',         name: 'War',         movie: 10752,tv: 10768 },
+      { key: 'western',     name: 'Western',     movie: 37,   tv: 37    }
+    ];
+
+    const FILTER_YEARS = [
+      { key: 'all',   name: 'All Years' },
+      { key: '2026',  name: '2026' },
+      { key: '2025',  name: '2025' },
+      { key: '2024',  name: '2024' },
+      { key: '2023',  name: '2023' },
+      { key: '2022',  name: '2022' },
+      { key: '2021',  name: '2021' },
+      { key: '2020',  name: '2020' },
+      { key: '2019',  name: '2019' },
+      { key: '2018',  name: '2018' },
+      { key: '2010s', name: '2010s' },
+      { key: '2000s', name: '2000s' }
+    ];
+
+    const FILTER_RATINGS = [
+      { key: 'all', name: 'All Ratings', val: null },
+      { key: '9',   name: '9+',          val: 9 },
+      { key: '8',   name: '8+',          val: 8 },
+      { key: '7',   name: '7+',          val: 7 },
+      { key: '6',   name: '6+',          val: 6 }
+    ];
 
     let sites = defaultSites;
     let activeSite = sites[0];
@@ -1171,11 +1341,18 @@
     let currentSearchFilter = 'all';
     let currentTheme = 'violet';
 
-    let seeAllType = 'movies';
-    let seeAllCat = 'all';
-    let seeAllYear = 'all';
+    /* SEE ALL STATE */
+    let seeAllBaseType = 'movies';
     let seeAllPage = 1;
     let seeAllLoading = false;
+    let seeAllFilterOpen = false;
+    let activeFilters = {
+      type: 'all',
+      industry: 'all',
+      genre: 'all',
+      year: 'all',
+      rating: 'all'
+    };
 
     function encodePayload(obj) {
       return encodeURIComponent(JSON.stringify(obj)).replace(/'/g, '%27');
@@ -1224,12 +1401,6 @@
     function saveQualityPref(val) {
       localStorage.setItem('nk_quality', val);
       showToast('Quality set to ' + val);
-    }
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(() => {});
-      });
     }
 
     function checkVersionBanner() {
@@ -1566,7 +1737,21 @@
       const title = item.title || item.name || 'Untitled';
       const poster = item.poster_path ? IMG_BASE + item.poster_path : (item.img || 'https://via.placeholder.com/300x450/15151a/fff?text=No+Image');
       const backdrop = item.backdrop_path ? BG_BASE + item.backdrop_path : poster;
-      return { title, img: poster, backdrop };
+      const rating = item.vote_average ? Number(item.vote_average).toFixed(1) : null;
+      const date = item.release_date || item.first_air_date || '';
+      const year = date ? date.slice(0, 4) : '';
+      return { title, img: poster, backdrop, rating, year };
+    }
+
+    function getQualityBadge(raw, idx) {
+      const orig = (raw.original_language || '').toLowerCase();
+      const pop = raw.popularity || 0;
+      const year = (raw.release_date || raw.first_air_date || '').slice(0, 4);
+      if (raw.first_air_date || raw.name) return 'Web';
+      if (year >= '2025') return 'CamHD';
+      if (pop > 400 || idx % 3 === 0) return '4K';
+      if (idx % 2 === 0) return 'HD';
+      return '4K';
     }
 
     function renderHomeUI(recent, movies, series) {
@@ -1653,24 +1838,23 @@
       }, { passive: true });
     })();
 
-    /* ================= SEE ALL + DYNAMIC CATEGORY/YEAR FILTER ================= */
+    /* ================= SEE ALL + COLLAPSIBLE ADVANCED FILTER ================= */
     function openSeeAll(type) {
-      seeAllType = type;
-      seeAllCat = 'all';
-      seeAllYear = 'all';
+      seeAllBaseType = type;
       seeAllPage = 1;
+      activeFilters = { type: 'all', industry: 'all', genre: 'all', year: 'all', rating: 'all' };
+      seeAllFilterOpen = false;
 
-      const titles = {
-        recent: 'Recent Uploads',
-        movies: 'Movies',
-        series: 'Web Series'
-      };
+      const titles = { recent: 'Recent Uploads', movies: 'Movies', series: 'Web Series' };
       document.getElementById('seeall-title').innerText = titles[type] || 'Browse';
+      document.getElementById('seeall-filter-shutter').classList.remove('open');
+
       renderSeeAllFilterChips();
 
       const view = document.getElementById('seeall-view');
       view.classList.add('open');
       document.body.classList.add('locked');
+      document.getElementById('seeall-scroll').scrollTop = 0;
 
       fetchSeeAll(true);
     }
@@ -1680,64 +1864,116 @@
       document.body.classList.remove('locked');
     }
 
+    function toggleSeeAllFilters() {
+      seeAllFilterOpen = !seeAllFilterOpen;
+      document.getElementById('seeall-filter-shutter').classList.toggle('open', seeAllFilterOpen);
+    }
+
     function renderSeeAllFilterChips() {
-      const catRow = document.getElementById('seeall-cat-row');
-      catRow.innerHTML = FILTER_CATEGORIES.map(c => `
-        <div class="filter-chip ${seeAllCat === c.key ? 'active' : ''}" onclick="setSeeAllCategory('${c.key}')">${c.name}</div>
+      document.getElementById('filter-type-row').innerHTML = FILTER_TYPES.map(t => `
+        <div class="filter-chip ${activeFilters.type === t.key ? 'active' : ''}" onclick="setSeeAllFilter('type','${t.key}')">${t.name}</div>
       `).join('');
 
-      const yearRow = document.getElementById('seeall-year-row');
-      yearRow.innerHTML = FILTER_YEARS.map(y => `
-        <div class="filter-chip ${seeAllYear === y ? 'active' : ''}" onclick="setSeeAllYear('${y}')">${y === 'all' ? 'All Years' : y}</div>
+      document.getElementById('filter-industry-row').innerHTML = FILTER_INDUSTRIES.map(ind => `
+        <div class="filter-chip ${activeFilters.industry === ind.key ? 'active' : ''}" onclick="setSeeAllFilter('industry','${ind.key}')">${ind.name}</div>
+      `).join('');
+
+      document.getElementById('filter-genre-row').innerHTML = FILTER_GENRES.map(g => `
+        <div class="filter-chip ${activeFilters.genre === g.key ? 'active' : ''}" onclick="setSeeAllFilter('genre','${g.key}')">${g.name}</div>
+      `).join('');
+
+      document.getElementById('filter-year-row').innerHTML = FILTER_YEARS.map(y => `
+        <div class="filter-chip ${activeFilters.year === y.key ? 'active' : ''}" onclick="setSeeAllFilter('year','${y.key}')">${y.name}</div>
+      `).join('');
+
+      document.getElementById('filter-rating-row').innerHTML = FILTER_RATINGS.map(r => `
+        <div class="filter-chip ${activeFilters.rating === r.key ? 'active' : ''}" onclick="setSeeAllFilter('rating','${r.key}')">${r.name}</div>
       `).join('');
     }
 
-    function setSeeAllCategory(key) {
-      if (seeAllCat === key) return;
-      seeAllCat = key;
+    function setSeeAllFilter(group, key) {
+      if (activeFilters[group] === key) return;
+      activeFilters[group] = key;
       seeAllPage = 1;
       renderSeeAllFilterChips();
       fetchSeeAll(true);
     }
 
-    function setSeeAllYear(year) {
-      if (seeAllYear === year) return;
-      seeAllYear = year;
-      seeAllPage = 1;
-      renderSeeAllFilterChips();
-      fetchSeeAll(true);
+    function resolveSeeAllMediaType() {
+      // Explicit Type filter overrides
+      if (activeFilters.type === 'movies') return 'movie';
+      if (activeFilters.type === 'series') return 'tv';
+      if (activeFilters.type === 'reality') return 'tv';
+      if (activeFilters.type === 'anime') return 'tv';
+
+      // If genre selected is TV-only (Reality / Talk)
+      const g = FILTER_GENRES.find(x => x.key === activeFilters.genre);
+      if (g && g.movie === null && g.tv !== null) return 'tv';
+
+      // Base type fallback
+      if (seeAllBaseType === 'series') return 'tv';
+      return 'movie';
     }
 
-    function buildSeeAllUrl(type, catKey, year, page) {
-      const cat = FILTER_CATEGORIES.find(c => c.key === catKey) || FILTER_CATEGORIES[0];
+    function buildSeeAllUrl(page) {
+      const mediaType = resolveSeeAllMediaType();
+      const isTV = mediaType === 'tv';
       const today = getTodayStr();
       const cb = Date.now();
 
-      let base = '';
       const params = [`api_key=${TMDB_API_KEY}`, `page=${page}`, `t=${cb}`];
+      let base = `${TMDB_BASE}/discover/${isTV ? 'tv' : 'movie'}`;
 
-      if (type === 'series') {
-        base = `${TMDB_BASE}/discover/tv`;
+      // 1) Type Logic
+      if (activeFilters.type === 'reality' || activeFilters.genre === 'reality') {
+        params.push('with_genres=10764');
         params.push('sort_by=popularity.desc');
-        if (cat.tv) params.push(`with_genres=${cat.tv}`);
-        if (cat.lang) params.push(`with_original_language=${cat.lang}`);
-        if (year !== 'all') params.push(`first_air_date_year=${year}`);
-      } else if (type === 'recent') {
-        base = `${TMDB_BASE}/discover/movie`;
-        params.push(`sort_by=primary_release_date.desc`);
-        if (year === 'all') {
-          params.push(`primary_release_date.lte=${today}`);
-        } else {
-          params.push(`primary_release_year=${year}`);
-        }
-        if (cat.movie) params.push(`with_genres=${cat.movie}`);
-        if (cat.lang) params.push(`with_original_language=${cat.lang}`);
+      } else if (activeFilters.type === 'anime') {
+        params.push('with_genres=16');
+        params.push('with_original_language=ja');
+        params.push('sort_by=popularity.desc');
       } else {
-        base = `${TMDB_BASE}/discover/movie`;
-        params.push('sort_by=popularity.desc');
-        if (cat.movie) params.push(`with_genres=${cat.movie}`);
-        if (cat.lang) params.push(`with_original_language=${cat.lang}`);
-        if (year !== 'all') params.push(`primary_release_year=${year}`);
+        // Sort
+        if (seeAllBaseType === 'recent' && activeFilters.type === 'all' && activeFilters.year === 'all') {
+          params.push(isTV ? 'sort_by=first_air_date.desc' : 'sort_by=primary_release_date.desc');
+          params.push(isTV ? `first_air_date.lte=${today}` : `primary_release_date.lte=${today}`);
+        } else {
+          params.push('sort_by=popularity.desc');
+        }
+
+        // Genre
+        const g = FILTER_GENRES.find(x => x.key === activeFilters.genre);
+        if (g && activeFilters.genre !== 'all' && activeFilters.genre !== 'reality' && activeFilters.genre !== 'talk') {
+          const gid = isTV ? g.tv : g.movie;
+          if (gid) params.push(`with_genres=${gid}`);
+        }
+      }
+
+      // 2) Industry / Language
+      const ind = FILTER_INDUSTRIES.find(x => x.key === activeFilters.industry);
+      if (ind && ind.lang) {
+        params.push(`with_original_language=${ind.lang}`);
+      }
+
+      // 3) Year
+      if (activeFilters.year !== 'all') {
+        const y = activeFilters.year;
+        if (y === '2010s') {
+          params.push(isTV ? 'first_air_date.gte=2010-01-01' : 'primary_release_date.gte=2010-01-01');
+          params.push(isTV ? 'first_air_date.lte=2019-12-31' : 'primary_release_date.lte=2019-12-31');
+        } else if (y === '2000s') {
+          params.push(isTV ? 'first_air_date.gte=2000-01-01' : 'primary_release_date.gte=2000-01-01');
+          params.push(isTV ? 'first_air_date.lte=2009-12-31' : 'primary_release_date.lte=2009-12-31');
+        } else {
+          params.push(isTV ? `first_air_date_year=${y}` : `primary_release_year=${y}`);
+        }
+      }
+
+      // 4) Rating
+      const rate = FILTER_RATINGS.find(x => x.key === activeFilters.rating);
+      if (rate && rate.val) {
+        params.push(`vote_average.gte=${rate.val}`);
+        params.push('vote_count.gte=40');
       }
 
       return `${base}?${params.join('&')}`;
@@ -1745,12 +1981,11 @@
 
     function renderSeeAllSkeletons() {
       const grid = document.getElementById('seeall-grid');
-      document.getElementById('seeall-empty').style.display = 'none';
       document.getElementById('seeall-load-more').style.display = 'none';
-      grid.innerHTML = Array(9).fill(`
-        <div class="sk-card" style="width:100%;">
-          <div class="sk-img" style="width:100%;height:155px;border-radius:15px;"></div>
-          <div class="sk-line"></div>
+      grid.innerHTML = Array(6).fill(`
+        <div class="seeall-card">
+          <div class="seeall-img-wrap" style="background:#14141a;"></div>
+          <div class="sk-line" style="width:90%;height:12px;"></div>
         </div>
       `).join('');
     }
@@ -1759,7 +1994,6 @@
       if (seeAllLoading) return;
       seeAllLoading = true;
       const grid = document.getElementById('seeall-grid');
-      const emptyEl = document.getElementById('seeall-empty');
       const loadMoreBtn = document.getElementById('seeall-load-more');
 
       if (reset) {
@@ -1769,7 +2003,7 @@
       }
 
       try {
-        const url = buildSeeAllUrl(seeAllType, seeAllCat, seeAllYear, seeAllPage);
+        const url = buildSeeAllUrl(seeAllPage);
         const res = await fetch(url, { cache: 'no-store' });
         const data = await res.json();
         const results = data.results || [];
@@ -1777,35 +2011,37 @@
         if (reset) grid.innerHTML = '';
 
         if (results.length === 0 && seeAllPage === 1) {
-          emptyEl.style.display = 'block';
+          grid.innerHTML = `<div class="seeall-empty">No results found for selected filter.<br>Try changing Category or Year.</div>`;
           loadMoreBtn.style.display = 'none';
         } else {
-          emptyEl.style.display = 'none';
           const html = results.map((raw, i) => {
             const item = normalizeItem(raw);
             const safeTitle = item.title.replace(/"/g, '&quot;');
             const payload = encodePayload({ title: item.title, img: item.img });
+            const qBadge = getQualityBadge(raw, i);
+            const ratingHtml = item.rating ? `<span class="seeall-badge-tr">★ ${item.rating}</span>` : '';
             return `
               <div class="seeall-card tap" style="animation-delay:${Math.min(i * 28, 260)}ms" onclick="openSheet('${payload}')">
                 <div class="seeall-img-wrap">
+                  <span class="seeall-badge-tl">${qBadge}</span>
+                  ${ratingHtml}
                   <img src="${item.img}" loading="lazy" onerror="this.src='https://via.placeholder.com/300x450/15151a/fff?text=No+Image'">
                 </div>
                 <p title="${safeTitle}">${item.title}</p>
+                ${item.year ? `<small>${item.year}</small>` : ''}
               </div>`;
           }).join('');
 
           if (reset) grid.innerHTML = html;
           else grid.insertAdjacentHTML('beforeend', html);
 
-          const totalPages = data.total_pages || 1;
+          const totalPages = Math.min(data.total_pages || 1, 20);
           loadMoreBtn.style.display = seeAllPage < totalPages ? 'block' : 'none';
           loadMoreBtn.innerText = 'Load More';
         }
       } catch (e) {
         if (reset) {
-          grid.innerHTML = '';
-          emptyEl.innerText = '⚠️ Unable to load results. Check connection.';
-          emptyEl.style.display = 'block';
+          grid.innerHTML = `<div class="seeall-empty">⚠️ Unable to load results. Check connection.</div>`;
         }
         loadMoreBtn.innerText = 'Load More';
       } finally {
@@ -1852,14 +2088,23 @@
       }
     }
 
+    /* FIXED SEARCH URL BUILDER (CineTV / MwsGuy clean encoding) */
     function buildSearchUrl(site, query) {
-      const q = encodeURIComponent(query).replace(/%20/g, '+');
-      let base = site.base.replace(/\/+$/, ''); 
-      if (site.path && site.path.trim() !== "") {
-        let path = site.path.startsWith('/') ? site.path : '/' + site.path;
-        return base + path + q;
+      let base = site.base.replace(/\/+$/, '');
+      if (!site.path || site.path.trim() === '') return base + '/';
+
+      const isHashSite = site.path.includes('#');
+      let encodedQ;
+      if (isHashSite) {
+        // Clean punctuation like ':' or '•' which breaks MwsGuy/CinoTV hash search
+        const cleaned = query.replace(/[:•|/\\?&=#%]+/g, ' ').replace(/\s+/g, ' ').trim();
+        encodedQ = encodeURIComponent(cleaned); // uses %20 for spaces
+      } else {
+        encodedQ = encodeURIComponent(query).replace(/%20/g, '+');
       }
-      return base + '/';
+
+      let path = site.path.startsWith('/') ? site.path : '/' + site.path;
+      return base + path + encodedQ;
     }
 
     function updateWatchButton() {
