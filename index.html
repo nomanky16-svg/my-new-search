@@ -19,6 +19,9 @@
       --accent-2: #7a00ff;
       --blob-1: #7a00ff;
       --blob-2: #ff2a55;
+      --glass-blur: 30px;
+      --glass-alpha: 0.05;
+      --glass-border-alpha: 0.1;
       --glass-bg: rgba(255, 255, 255, 0.05);
       --glass-border: rgba(255, 255, 255, 0.1);
       --nav-bg: rgba(12, 12, 18, 0.78);
@@ -37,7 +40,13 @@
     @keyframes move { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(60px, 60px) scale(1.3); } }
 
     ::-webkit-scrollbar { display: none; }
-    .glass { background: var(--glass-bg); backdrop-filter: blur(30px) saturate(200%); -webkit-backdrop-filter: blur(30px) saturate(200%); border: 1px solid var(--glass-border); box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.18); }
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur)) saturate(200%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(200%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.18);
+    }
     .tap { transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1); }
     .tap:active { transform: scale(0.92); }
 
@@ -184,24 +193,6 @@
     .card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.35s ease; }
     .card p { width: var(--card-w); max-width: var(--card-w); display: block; font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #e2e2ea; line-height: 1.35; }
 
-    /* REAL QUALITY BADGE ON HOME CARD */
-    .card-q-badge {
-      position: absolute;
-      top: 7px;
-      left: 7px;
-      padding: 3px 7px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #ff2a55, #ff5e62);
-      color: #fff;
-      font-family: 'Syne', sans-serif;
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      border: 1px solid rgba(255,255,255,0.35);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.45);
-      z-index: 2;
-    }
-
     /* SKELETON */
     .sk-card { flex: 0 0 var(--card-w); width: var(--card-w); }
     .sk-img { width: var(--card-w); height: 194px; border-radius: 18px; background: linear-gradient(90deg, #14141a 25%, #22222c 50%, #14141a 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; margin-bottom: 8px; }
@@ -222,8 +213,8 @@
       align-items: center;
       padding: 8px;
       background: var(--nav-bg);
-      backdrop-filter: blur(32px) saturate(200%);
-      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      backdrop-filter: blur(var(--glass-blur)) saturate(200%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(200%);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 16px 40px rgba(0,0,0,0.78), inset 0 1px 0 rgba(255,255,255,0.18);
       overflow: hidden;
@@ -268,18 +259,17 @@
       inset: 0;
       border-radius: 27px;
       background:
-        radial-gradient(circle at 22% 28%, rgba(255, 42, 85, 0.55) 0%, transparent 55%),
-        radial-gradient(circle at 80% 25%, rgba(0, 210, 255, 0.55) 0%, transparent 58%),
-        radial-gradient(circle at 50% 92%, rgba(122, 0, 255, 0.62) 0%, transparent 60%),
+        radial-gradient(circle at 22% 28%, var(--blob-1) 0%, transparent 58%),
+        radial-gradient(circle at 80% 25%, var(--blob-2) 0%, transparent 60%),
         linear-gradient(180deg, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0.12) 55%, rgba(255,255,255,0.22) 100%);
+      opacity: 0.92;
       backdrop-filter: blur(18px) saturate(200%) brightness(1.08);
       -webkit-backdrop-filter: blur(18px) saturate(200%) brightness(1.08);
       border: 1px solid rgba(255,255,255,0.42);
       box-shadow:
         inset 0 1px 2px rgba(255,255,255,0.55),
         inset 0 -2px 5px rgba(255,255,255,0.18),
-        0 4px 14px rgba(0,0,0,0.35),
-        0 0 16px rgba(122, 0, 255, 0.32);
+        0 4px 14px rgba(0,0,0,0.35);
       transform-origin: 50% 50%;
       transition: transform 0.36s cubic-bezier(0.22, 1.25, 0.36, 1), border-radius 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
       will-change: transform;
@@ -292,11 +282,9 @@
       border-radius: inherit;
       background: conic-gradient(
         from 120deg,
-        rgba(0, 210, 255, 0.85),
-        rgba(122, 0, 255, 0.8),
-        rgba(255, 42, 85, 0.85),
-        rgba(255, 200, 110, 0.75),
-        rgba(0, 210, 255, 0.85)
+        var(--accent-1),
+        var(--accent-2),
+        var(--accent-1)
       );
       filter: blur(3px);
       opacity: 0.85;
@@ -322,20 +310,12 @@
       transform: scaleX(1.03) scaleY(0.98);
       border-radius: 29px;
       border-color: rgba(255,255,255,0.62);
-      background:
-        radial-gradient(circle at 20% 25%, rgba(255, 42, 85, 0.68) 0%, transparent 56%),
-        radial-gradient(circle at 82% 25%, rgba(0, 210, 255, 0.68) 0%, transparent 58%),
-        radial-gradient(circle at 50% 92%, rgba(122, 0, 255, 0.72) 0%, transparent 60%),
-        linear-gradient(180deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.18) 45%, rgba(255,255,255,0.26) 100%);
       box-shadow:
         0 4px 12px rgba(0,0,0,0.45),
         inset 0 2px 3px rgba(255,255,255,0.82),
         inset 0 -3px 6px rgba(255,255,255,0.24),
-        inset 0 0 14px rgba(255,255,255,0.16),
-        0 0 18px rgba(0, 210, 255, 0.35);
+        inset 0 0 14px rgba(255,255,255,0.16);
     }
-    .nav-blob-pos.lifted .nav-blob-lens::before { opacity: 1; }
-    .nav-blob-pos.lifted .nav-blob-lens::after { opacity: 1; }
 
     .nav-blob-pos.dragging .nav-blob-lens {
       transition: none;
@@ -343,8 +323,7 @@
       border-radius: 32px;
       border-color: rgba(255,255,255,0.68);
       box-shadow:
-        inset 0 2px 4px rgba(255,255,255,0.8),
-        0 0 22px rgba(122, 0, 255, 0.45);
+        inset 0 2px 4px rgba(255,255,255,0.8);
     }
 
     @keyframes navLiquidSquish {
@@ -391,7 +370,7 @@
       backdrop-filter: blur(24px) saturate(190%);
       -webkit-backdrop-filter: blur(24px) saturate(190%);
       border: 1px solid rgba(255,255,255,0.28);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.35), 0 0 14px rgba(122,0,255,0.25);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.35);
       color: #fff;
       cursor: pointer;
       transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s;
@@ -693,17 +672,18 @@
     }
     .setting-btn:active { transform: scale(0.94); }
 
+    /* THEME SWATCHES + COMPACT MORE SHUTTER */
     .theme-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 9px;
       margin-top: 12px;
     }
     .theme-swatch {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
+      gap: 9px;
+      padding: 9px 11px;
       border-radius: 14px;
       background: rgba(255,255,255,0.045);
       border: 1.5px solid rgba(255,255,255,0.1);
@@ -713,16 +693,88 @@
     .theme-swatch.active {
       border-color: #fff;
       background: rgba(255,255,255,0.11);
-      box-shadow: 0 0 14px rgba(255,255,255,0.18);
+      box-shadow: 0 0 12px rgba(255,255,255,0.16);
     }
     .theme-dot {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
     }
-    .theme-name { font-size: 12px; font-weight: 700; color: #e2e2ea; }
+    .theme-name { font-size: 11.5px; font-weight: 700; color: #e2e2ea; line-height: 1.15; }
+
+    /* COMPACT RIGHT-ALIGNED SHUTTER FOR 12 EXTRA THEMES */
+    .theme-more-shutter-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+    .theme-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #d8d8e8;
+      font-family: 'Syne', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .theme-more-btn:active { transform: scale(0.94); }
+    .theme-more-chev {
+      font-size: 15px;
+      line-height: 1;
+      transition: transform 0.3s ease;
+      display: inline-block;
+    }
+    .theme-more-btn.open .theme-more-chev {
+      transform: rotate(180deg);
+    }
+    .theme-more-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1), margin-top 0.25s;
+      margin-top: 0;
+    }
+    .theme-more-panel.open {
+      max-height: 520px;
+      margin-top: 10px;
+      overflow-y: auto;
+    }
+
+    /* LIQUID GLASS CUSTOMIZER */
+    .glass-custom-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .custom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: #c8c8d8;
+      font-weight: 600;
+    }
+    .custom-row input[type="range"] {
+      width: 52%;
+      accent-color: var(--accent-1);
+      height: 4px;
+      cursor: pointer;
+    }
+    .custom-val {
+      min-width: 42px;
+      text-align: right;
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+    }
 
     /* ================= SEE ALL FILTER VIEW ================= */
     .seeall-view {
@@ -899,20 +951,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-    }
-    .seeall-badge-tl {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      padding: 3px 8px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #ff2a55, #ff5e62);
-      border: 1px solid rgba(255,255,255,0.32);
-      font-family: 'Syne', sans-serif;
-      font-size: 10px;
-      font-weight: 800;
-      color: #fff;
-      z-index: 2;
     }
     .seeall-badge-tr {
       position: absolute;
@@ -1106,14 +1144,45 @@
           <button class="setting-btn tap" onclick="manualRefreshContent()">↻ Refresh All Sections</button>
         </div>
       </div>
+
+      <!-- ACCENT THEME + 12 EXTRA SHUTTER + LIQUID GLASS CUSTOMIZER -->
       <div class="result-item">
-        <strong>Accent Theme</strong>
-        <span>Liquid Glass Color Engine</span>
+        <strong>Accent Theme & Liquid Glass</strong>
+        <span>Top 4 + 12 Extra Combos + Glass Tuning</span>
         <div class="theme-grid" id="theme-grid"></div>
+
+        <div class="theme-more-shutter-wrap">
+          <div class="theme-more-btn tap" id="theme-more-btn" onclick="toggleMoreThemes()">
+            <span>🎨 +12 More Combos</span>
+            <span class="theme-more-chev" id="theme-more-chev">⌄</span>
+          </div>
+        </div>
+        <div class="theme-more-panel" id="theme-more-panel">
+          <div class="theme-grid" id="theme-extra-grid"></div>
+        </div>
+
+        <div class="glass-custom-box">
+          <div class="custom-row">
+            <span>Glass Blur (Frost)</span>
+            <input type="range" id="glass-blur-range" min="8" max="48" step="2" value="30" oninput="updateGlassCustom('blur', this.value)">
+            <span class="custom-val" id="glass-blur-val">30px</span>
+          </div>
+          <div class="custom-row">
+            <span>Glass Opacity</span>
+            <input type="range" id="glass-alpha-range" min="2" max="16" step="1" value="5" oninput="updateGlassCustom('alpha', this.value)">
+            <span class="custom-val" id="glass-alpha-val">0.05</span>
+          </div>
+          <div class="custom-row" style="margin-bottom:0;">
+            <span>Glass Border Glow</span>
+            <input type="range" id="glass-border-range" min="5" max="28" step="1" value="10" oninput="updateGlassCustom('border', this.value)">
+            <span class="custom-val" id="glass-border-val">0.10</span>
+          </div>
+        </div>
       </div>
+
       <div class="result-item">
         <strong>App Version</strong>
-        <span>v6.7 (Real Site Quality + MwsGuy Fixed)</span>
+        <span>v6.8 (Clean Cards + 16 Themes + Glass Custom + MwsGuy Fix)</span>
         <div style="margin-top:10px;">
           <button class="setting-btn tap" onclick="manualCheckUpdate()">✨ Check App Update</button>
         </div>
@@ -1213,7 +1282,7 @@
     const TMDB_BASE = 'https://api.themoviedb.org/3';
     const IMG_BASE = 'https://image.tmdb.org/t/p/w500';
     const BG_BASE = 'https://image.tmdb.org/t/p/original';
-    const APP_VERSION = '6.7';
+    const APP_VERSION = '6.8';
 
     const defaultSites = [
       { name: "MovieLinkBD", base: "https://jqke4b.movielinkbd.cx", path: "/search?q=", type: "wp", cat: "bengali" },
@@ -1223,7 +1292,7 @@
       { name: "Cinevood", base: "https://new3.cinevood.plus", path: "/search.html?q=", type: "wp", cat: "new" },
       { name: "HDPlay4u", base: "https://hdplay4u.tv", path: "/?q=", type: "wp", cat: "action" },
       { name: "CinoTV", base: "https://www.cinotv.online", path: "/#/search/", type: "ott", cat: "trending" },
-      { name: "MwsGuy", base: "https://v4-mwsguy.blogspot.com", path: "/search?q=", type: "wp", cat: "series" },
+      { name: "MwsGuy", base: "https://v4-mwsguy.blogspot.com", path: "/p/search.html#", type: "wp", cat: "series" },
       { name: "HiStream", base: "https://histream.lol", path: "/search?q=", type: "ott", cat: "histream" },
       { name: "Ghostflix", base: "https://ghostflix.st", path: "/browse?q=", type: "ott", cat: "action" },
       { name: "Chillflix", base: "https://www.chillflix.lol", path: "/search?q=", type: "ott", cat: "trending" },
@@ -1259,12 +1328,30 @@
       { c1: '#56ab2f', c2: '#a8e063', glow: 'rgba(86,171,47,0.42)', border: 'rgba(160,230,120,0.45)', shadow: 'rgba(86,171,47,0.35)', text: '#d4ffbe' }
     ];
 
-    const THEMES = {
+    /* TOP 4 MAIN THEMES + 12 EXTRA THEMES IN SHUTTER */
+    const MAIN_THEMES = {
       violet: { name: 'Crimson Violet', a1: '#ff2a55', a2: '#7a00ff', b1: '#7a00ff', b2: '#ff2a55' },
       cyan:   { name: 'Cyber Cyan',     a1: '#00d2ff', a2: '#0066ff', b1: '#0066ff', b2: '#00d2ff' },
       mint:   { name: 'Emerald Mint',   a1: '#00f5a0', a2: '#00a896', b1: '#00a896', b2: '#00f5a0' },
       gold:   { name: 'Sunset Gold',    a1: '#ff8a00', a2: '#e52e71', b1: '#e52e71', b2: '#ff8a00' }
     };
+
+    const EXTRA_THEMES = {
+      magenta:  { name: 'Neon Magenta',  a1: '#ff0080', a2: '#7928ca', b1: '#7928ca', b2: '#ff0080' },
+      ocean:    { name: 'Ocean Blue',    a1: '#00c6ff', a2: '#0072ff', b1: '#0072ff', b2: '#00c6ff' },
+      sunset:   { name: 'Sunset Flame',  a1: '#ff512f', a2: '#dd2476', b1: '#dd2476', b2: '#ff512f' },
+      aurora:   { name: 'Aurora Green',  a1: '#43e97b', a2: '#38f9d7', b1: '#38f9d7', b2: '#43e97b' },
+      royal:    { name: 'Royal Purple',  a1: '#8e2de2', a2: '#4a00e0', b1: '#4a00e0', b2: '#8e2de2' },
+      rose:     { name: 'Rose Pink',     a1: '#f857a6', a2: '#ff5858', b1: '#ff5858', b2: '#f857a6' },
+      lava:     { name: 'Lava Crimson',  a1: '#cb2d3e', a2: '#ef473a', b1: '#ef473a', b2: '#cb2d3e' },
+      electric: { name: 'Electric Indigo',a1: '#4facfe', a2: '#00f2fe', b1: '#00f2fe', b2: '#4facfe' },
+      amber:    { name: 'Golden Amber',  a1: '#f7971e', a2: '#ffd200', b1: '#ffd200', b2: '#f7971e' },
+      teal:     { name: 'Deep Teal',     a1: '#11998e', a2: '#38ef7d', b1: '#38ef7d', b2: '#11998e' },
+      wine:     { name: 'Velvet Wine',   a1: '#c94b4b', a2: '#4b134f', b1: '#4b134f', b2: '#c94b4b' },
+      quartz:   { name: 'Rose Quartz',   a1: '#ee9ca7', a2: '#ffdde1', b1: '#ffdde1', b2: '#ee9ca7' }
+    };
+
+    const ALL_THEMES = { ...MAIN_THEMES, ...EXTRA_THEMES };
 
     const FILTER_TYPES = [
       { key: 'all',     name: 'All Types' },
@@ -1356,9 +1443,6 @@
     let currentSearchFilter = 'all';
     let currentTheme = 'violet';
 
-    /* REAL SITE QUALITY MAP (from RSS feed titles) */
-    let siteQualityMap = {};
-
     let seeAllBaseType = 'movies';
     let seeAllPage = 1;
     let seeAllLoading = false;
@@ -1386,26 +1470,80 @@
       }, 2500);
     }
 
+    /* THEME + LIQUID GLASS CUSTOMIZATION */
     function applyTheme(themeKey) {
-      const t = THEMES[themeKey] || THEMES.violet;
+      const t = ALL_THEMES[themeKey] || MAIN_THEMES.violet;
       currentTheme = themeKey;
       document.documentElement.style.setProperty('--accent-1', t.a1);
       document.documentElement.style.setProperty('--accent-2', t.a2);
       document.documentElement.style.setProperty('--blob-1', t.b1);
       document.documentElement.style.setProperty('--blob-2', t.b2);
       localStorage.setItem('nk_theme', themeKey);
-      renderThemeGrid();
+      renderThemeGrids();
     }
 
-    function renderThemeGrid() {
-      const grid = document.getElementById('theme-grid');
-      if (!grid) return;
-      grid.innerHTML = Object.entries(THEMES).map(([k, t]) => `
-        <div class="theme-swatch tap ${currentTheme === k ? 'active' : ''}" onclick="applyTheme('${k}')">
-          <span class="theme-dot" style="background: linear-gradient(135deg, ${t.a1}, ${t.a2});"></span>
-          <span class="theme-name">${t.name}</span>
-        </div>
-      `).join('');
+    function applyGlassSettings() {
+      const blur = parseInt(localStorage.getItem('nk_glass_blur') || '30', 10);
+      const alphaInt = parseInt(localStorage.getItem('nk_glass_alpha') || '5', 10);
+      const borderInt = parseInt(localStorage.getItem('nk_glass_border') || '10', 10);
+      const alpha = alphaInt / 100;
+      const borderAlpha = borderInt / 100;
+
+      document.documentElement.style.setProperty('--glass-blur', blur + 'px');
+      document.documentElement.style.setProperty('--glass-alpha', alpha);
+      document.documentElement.style.setProperty('--glass-bg', `rgba(255, 255, 255, ${alpha})`);
+      document.documentElement.style.setProperty('--glass-border', `rgba(255, 255, 255, ${borderAlpha})`);
+
+      const blurRange = document.getElementById('glass-blur-range');
+      const alphaRange = document.getElementById('glass-alpha-range');
+      const borderRange = document.getElementById('glass-border-range');
+      if (blurRange) blurRange.value = blur;
+      if (alphaRange) alphaRange.value = alphaInt;
+      if (borderRange) borderRange.value = borderInt;
+
+      const blurVal = document.getElementById('glass-blur-val');
+      const alphaVal = document.getElementById('glass-alpha-val');
+      const borderVal = document.getElementById('glass-border-val');
+      if (blurVal) blurVal.innerText = blur + 'px';
+      if (alphaVal) alphaVal.innerText = alpha.toFixed(2);
+      if (borderVal) borderVal.innerText = borderAlpha.toFixed(2);
+    }
+
+    function updateGlassCustom(type, val) {
+      if (type === 'blur') localStorage.setItem('nk_glass_blur', val);
+      if (type === 'alpha') localStorage.setItem('nk_glass_alpha', val);
+      if (type === 'border') localStorage.setItem('nk_glass_border', val);
+      applyGlassSettings();
+    }
+
+    function renderThemeGrids() {
+      const mainGrid = document.getElementById('theme-grid');
+      if (mainGrid) {
+        mainGrid.innerHTML = Object.entries(MAIN_THEMES).map(([k, t]) => `
+          <div class="theme-swatch tap ${currentTheme === k ? 'active' : ''}" onclick="applyTheme('${k}')">
+            <span class="theme-dot" style="background: linear-gradient(135deg, ${t.a1}, ${t.a2});"></span>
+            <span class="theme-name">${t.name}</span>
+          </div>
+        `).join('');
+      }
+
+      const extraGrid = document.getElementById('theme-extra-grid');
+      if (extraGrid) {
+        extraGrid.innerHTML = Object.entries(EXTRA_THEMES).map(([k, t]) => `
+          <div class="theme-swatch tap ${currentTheme === k ? 'active' : ''}" onclick="applyTheme('${k}')">
+            <span class="theme-dot" style="background: linear-gradient(135deg, ${t.a1}, ${t.a2});"></span>
+            <span class="theme-name">${t.name}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function toggleMoreThemes() {
+      const btn = document.getElementById('theme-more-btn');
+      const panel = document.getElementById('theme-more-panel');
+      if (!btn || !panel) return;
+      const isOpen = panel.classList.toggle('open');
+      btn.classList.toggle('open', isOpen);
     }
 
     function initQualityPref() {
@@ -1471,6 +1609,7 @@
 
     window.onload = async () => {
       applyTheme(localStorage.getItem('nk_theme') || 'violet');
+      applyGlassSettings();
       initQualityPref();
       updateNavBlob('home', false);
       initNavSlider();
@@ -1623,70 +1762,7 @@
 
       closeDrawer(); 
       renderProviders();
-      siteQualityMap = {};
-      loadSiteRealQualities(activeSite);
       loadDynamicData(activeSite.cat || 'trending');
-    }
-
-    /* ================= REAL QUALITY FETCH FROM SITE RSS ================= */
-    function normalizeTitleKey(str) {
-      return (str || '').toLowerCase()
-        .replace(/\[.*?\]|\(.*?\)/g, ' ')
-        .replace(/download|full movie|hindi|dubbed|movie|series|web series|season|episode|part|20\d\d|4k|2160p|1080p|720p|480p|cam|hdcam|hd|fhd|bluray|webrip|dd5\.1|dual audio/g, ' ')
-        .replace(/[^a-z0-9]+/g, ' ')
-        .trim();
-    }
-
-    function extractQualityFromTitle(title) {
-      const t = (title || '').toLowerCase();
-      if (/(4k|2160p|uhd)/.test(t)) return '4K';
-      if (/(2k|1440p)/.test(t)) return '2K';
-      if (/(fhd|1080p)/.test(t)) return 'FHD';
-      if (/(hdcam|camrip|\bcam\b|predvd|hq)/.test(t)) return 'CAM';
-      if (/(720p|\bhd\b)/.test(t)) return 'HD';
-      if (/(480p|\bsd\b|webrip)/.test(t)) return 'WEB';
-      return null;
-    }
-
-    function loadSiteRealQualities(site) {
-      if (!site || !site.base) return;
-      const feedUrl = site.base.replace(/\/+$/, '') + '/feed/';
-      const proxyUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}&count=30`;
-
-      fetch(proxyUrl, { cache: 'no-store' })
-        .then(r => r.ok ? r.json() : null)
-        .then(data => {
-          if (!data || !Array.isArray(data.items)) return;
-          const map = {};
-          data.items.forEach(item => {
-            const rawTitle = item.title || '';
-            const q = extractQualityFromTitle(rawTitle);
-            if (!q) return;
-            const key = normalizeTitleKey(rawTitle);
-            if (key.length > 2) map[key] = q;
-          });
-          siteQualityMap = map;
-          // Re-render cards with real qualities if available
-          const currentCat = activeSite.cat || 'trending';
-          loadDynamicData(currentCat, true);
-        })
-        .catch(() => {});
-    }
-
-    function getRealQualityForTitle(title) {
-      if (!title || Object.keys(siteQualityMap).length === 0) return null;
-      const key = normalizeTitleKey(title);
-      if (!key) return null;
-
-      if (siteQualityMap[key]) return siteQualityMap[key];
-
-      // Fuzzy partial match
-      for (const k in siteQualityMap) {
-        if (k.includes(key) || key.includes(k)) {
-          return siteQualityMap[k];
-        }
-      }
-      return null;
     }
 
     function getTodayStr() {
@@ -1838,12 +1914,9 @@
       const createCard = (item, idx) => {
         const safeTitle = item.title.replace(/"/g, '&quot;');
         const payload = encodePayload({title: item.title, img: item.img});
-        const realQ = getRealQualityForTitle(item.title);
-        const qHtml = realQ ? `<span class="card-q-badge">${realQ}</span>` : '';
         return `
         <div class="card tap" style="animation-delay:${Math.min(idx * 35, 280)}ms" onclick="openSheet('${payload}')">
           <div class="card-img-wrap">
-            ${qHtml}
             <img src="${item.img}" loading="lazy" onerror="this.src='https://via.placeholder.com/300x450/15151a/fff?text=No+Image'">
           </div>
           <p title="${safeTitle}">${item.title}</p>
@@ -2083,13 +2156,10 @@
             const item = normalizeItem(raw);
             const safeTitle = item.title.replace(/"/g, '&quot;');
             const payload = encodePayload({ title: item.title, img: item.img });
-            const realQ = getRealQualityForTitle(item.title);
-            const qHtml = realQ ? `<span class="seeall-badge-tl">${realQ}</span>` : '';
             const ratingHtml = item.rating ? `<span class="seeall-badge-tr">★ ${item.rating}</span>` : '';
             return `
               <div class="seeall-card tap" style="animation-delay:${Math.min(i * 28, 260)}ms" onclick="openSheet('${payload}')">
                 <div class="seeall-img-wrap">
-                  ${qHtml}
                   ${ratingHtml}
                   <img src="${item.img}" loading="lazy" onerror="this.src='https://via.placeholder.com/300x450/15151a/fff?text=No+Image'">
                 </div>
@@ -2154,14 +2224,18 @@
       }
     }
 
-    /* FIXED SEARCH URL BUILDER */
+    /* FIXED SEARCH URL BUILDER (MwsGuy hyphen fix + CinoTV %20 fix) */
     function buildSearchUrl(site, query) {
       let base = site.base.replace(/\/+$/, '');
       if (!site.path || site.path.trim() === '') return base + '/';
 
       const isHashSite = site.path.includes('#');
       let encodedQ;
-      if (isHashSite) {
+      if (site.name.toLowerCase() === 'mwsguy') {
+        // Avoid %20 -> 20 glitch & Blogger default black screen
+        const cleaned = query.replace(/[:•|/\\?&=#%]+/g, ' ').replace(/\s+/g, '-').trim();
+        encodedQ = encodeURIComponent(cleaned).replace(/%2D/gi, '-');
+      } else if (isHashSite) {
         const cleaned = query.replace(/[:•|/\\?&=#%]+/g, ' ').replace(/\s+/g, ' ').trim();
         encodedQ = encodeURIComponent(cleaned);
       } else {
@@ -2512,7 +2586,8 @@
       if (viewName === 'search') renderSearchHistory();
       if (viewName === 'settings') {
         updateLastUpdatedText();
-        renderThemeGrid();
+        renderThemeGrids();
+        applyGlassSettings();
       }
       if (viewName === 'home') {
         setTimeout(() => window.scrollTo({ top: homeScrollY, behavior: 'instant' }), 10);
