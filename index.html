@@ -5,7 +5,6 @@
   <title>NK Flix</title>
   <link rel="manifest" href="manifest.json">
   
-  <!-- PWA Theme -->
   <meta name="theme-color" content="#030305">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,6 +17,8 @@
       --text-muted: #8b8b99;
       --accent-1: #ff2a55;
       --accent-2: #7a00ff;
+      --blob-1: #7a00ff;
+      --blob-2: #ff2a55;
       --glass-bg: rgba(255, 255, 255, 0.05);
       --glass-border: rgba(255, 255, 255, 0.1);
       --nav-bg: rgba(12, 12, 18, 0.78);
@@ -29,10 +30,10 @@
     body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 118px; overflow-x: hidden; }
     body.locked { overflow: hidden; }
     
-    .liquid-bg { position: fixed; inset: 0; z-index: -2; overflow: hidden; background: radial-gradient(circle at 50% 0%, #0e0820 0%, #030305 72%); }
-    .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.42; animation: move 13s infinite alternate; }
-    .blob-1 { width: 300px; height: 300px; background: var(--accent-2); top: -10%; left: -10%; }
-    .blob-2 { width: 250px; height: 250px; background: var(--accent-1); bottom: 20%; right: -10%; animation-delay: 2s; }
+    .liquid-bg { position: fixed; inset: 0; z-index: -2; overflow: hidden; background: radial-gradient(circle at 50% 0%, #0e0820 0%, #030305 72%); transition: background 0.4s ease; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.42; animation: move 13s infinite alternate; transition: background 0.4s ease; }
+    .blob-1 { width: 300px; height: 300px; background: var(--blob-1); top: -10%; left: -10%; }
+    .blob-2 { width: 250px; height: 250px; background: var(--blob-2); bottom: 20%; right: -10%; animation-delay: 2s; }
     @keyframes move { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(60px, 60px) scale(1.3); } }
 
     ::-webkit-scrollbar { display: none; }
@@ -49,10 +50,10 @@
       z-index: 400;
       padding: 12px 18px;
       border-radius: 20px;
-      background: linear-gradient(90deg, rgba(255,42,85,0.92), rgba(122,0,255,0.92));
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
       backdrop-filter: blur(20px);
       border: 1px solid rgba(255,255,255,0.35);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.6), 0 0 20px rgba(122,0,255,0.45);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -102,13 +103,12 @@
       backdrop-filter: blur(24px) saturate(190%);
       -webkit-backdrop-filter: blur(24px) saturate(190%);
       border: 1px solid rgba(255,255,255,0.22);
-      box-shadow: 0 12px 32px rgba(0,0,0,0.7), 0 0 16px rgba(122,0,255,0.25);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.7);
       color: #fff;
       padding: 12px 20px;
       border-radius: 99px;
       font-size: 13.5px;
       font-weight: 600;
-      letter-spacing: 0.2px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1.25, 0.36, 1);
@@ -120,6 +120,28 @@
     }
     .liquid-toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
 
+    /* BACK TO TOP */
+    .back-top-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 102px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      z-index: 95;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #fff;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.88);
+      transition: opacity 0.25s, transform 0.3s cubic-bezier(0.22, 1.25, 0.36, 1);
+      cursor: pointer;
+    }
+    .back-top-btn.show { opacity: 1; pointer-events: all; transform: translateY(0) scale(1); }
+
     /* HEADER */
     .header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(to bottom, rgba(3,3,5,0.94) 25%, transparent); }
     .icon-btn { width: 45px; height: 45px; border-radius: 16px; display: flex; justify-content: center; align-items: center; font-size: 20px; cursor: pointer; color: #fff; }
@@ -127,7 +149,8 @@
 
     /* HERO CAROUSEL */
     .hero { position: relative; height: 515px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 20px 24px; overflow: hidden; touch-action: pan-y; }
-    .hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; z-index: -1; mask-image: linear-gradient(to bottom, black 42%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 42%, transparent 100%); opacity: 0.72; transition: background-image 0.45s ease; will-change: background-image; }
+    .hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; z-index: -1; mask-image: linear-gradient(to bottom, black 42%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 42%, transparent 100%); opacity: 0.72; transition: background-image 0.45s ease; animation: kenburns 14s ease-in-out infinite alternate; }
+    @keyframes kenburns { 0% { transform: scale(1); } 100% { transform: scale(1.09); } }
     .hero-poster { width: 158px; height: 236px; border-radius: 21px; object-fit: cover; box-shadow: 0 20px 42px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.12); margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.12); background: #15151a; transition: opacity 0.35s ease; }
     .hero-title { font-family: 'Syne', sans-serif; font-size: 23px; font-weight: 700; text-align: center; line-height: 1.22; margin-bottom: 8px; max-width: 92%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .hero-tags { display: flex; gap: 8px; margin-bottom: 12px; font-size: 11px; font-weight: 700; color: #d4d4dc; letter-spacing: 0.5px; }
@@ -140,14 +163,26 @@
     /* STRICT FIXED-WIDTH CARD ROWS */
     .section-header { display: flex; justify-content: space-between; align-items: center; padding: 0 20px 14px; margin-top: 14px; }
     .section-header h2 { font-family: 'Syne', sans-serif; font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #00f5a0; box-shadow: 0 0 8px #00f5a0; display: inline-block; animation: pulseLive 1.8s infinite; }
-    @keyframes pulseLive { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.82); } }
+    .see-all-btn {
+      font-size: 11.5px;
+      font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      color: #e4d8ff;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 5px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .see-all-btn:active { transform: scale(0.92); background: rgba(122,0,255,0.25); }
     .sec-pill { font-size: 11px; font-weight: 700; color: var(--text-muted); background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 4px 11px; border-radius: 20px; }
     
     .scroll-row { display: flex; gap: var(--card-gap); overflow-x: auto; padding: 0 20px 22px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
-    .card { flex: 0 0 var(--card-w); width: var(--card-w); min-width: var(--card-w); max-width: var(--card-w); overflow: hidden; scroll-snap-align: start; cursor: pointer; display: flex; flex-direction: column; }
+    .card { flex: 0 0 var(--card-w); width: var(--card-w); min-width: var(--card-w); max-width: var(--card-w); overflow: hidden; scroll-snap-align: start; cursor: pointer; display: flex; flex-direction: column; animation: cardReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes cardReveal { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .card-img-wrap { position: relative; width: var(--card-w); height: 194px; border-radius: 18px; overflow: hidden; margin-bottom: 8px; border: 1px solid var(--glass-border); background: #15151a; box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
-    .card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.3s ease; }
+    .card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.35s ease; }
     .card p { width: var(--card-w); max-width: var(--card-w); display: block; font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #e2e2ea; line-height: 1.35; }
 
     /* SKELETON */
@@ -322,9 +357,32 @@
     .sheet-overlay.active { opacity: 1; pointer-events: all; }
     .bottom-sheet { position: fixed; bottom: 0; left: 0; right: 0; height: 88vh; background: linear-gradient(180deg, #121218 0%, #07070a 100%); border-radius: 35px 35px 0 0; z-index: 350; transition: transform 0.4s cubic-bezier(0.2, 0.85, 0.2, 1); display: flex; flex-direction: column; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.16); transform: translateY(100%); box-shadow: 0 -20px 50px rgba(0,0,0,0.8); }
     .bottom-sheet.open { transform: translateY(0); }
-    
-    .sheet-back-btn { position: absolute; top: 18px; left: 18px; z-index: 10; width: 40px; height: 40px; font-size: 22px; }
-    .sheet-drag { width: 60px; height: 5px; background: rgba(255,255,255,0.26); border-radius: 10px; margin: 14px auto 14px; }
+
+    /* SLEEK LIQUID BACK BUTTON */
+    .sheet-back-btn {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 10;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid rgba(255,255,255,0.28);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.35), 0 0 14px rgba(122,0,255,0.25);
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s;
+    }
+    .sheet-back-btn:active { transform: scale(0.88); }
+    .sheet-back-btn svg { width: 19px; height: 19px; stroke: #fff; stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+    .sheet-drag { width: 60px; height: 5px; background: rgba(255,255,255,0.26); border-radius: 10px; margin: 14px auto 14px; cursor: pointer; }
     .sheet-scroll { flex: 1; overflow-y: auto; padding: 8px 20px 100px; }
     
     .detail-img { width: 144px; height: 212px; border-radius: 20px; object-fit: cover; margin: 0 auto 15px; display: block; box-shadow: 0 20px 40px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.12); background: #15151a; }
@@ -334,7 +392,6 @@
     .action-row { display: flex; justify-content: center; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
     .action-btn { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--text); cursor: pointer; }
     .action-icon { width: 52px; height: 52px; border-radius: 18px; background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; font-size: 21px; border: 1px solid rgba(255,255,255,0.12); transition: 0.2s; }
-    .action-btn.active-alert .action-icon { background: rgba(0, 245, 160, 0.16); border-color: rgba(0, 245, 160, 0.55); box-shadow: 0 0 14px rgba(0, 245, 160, 0.35); }
 
     .quality-select { width: 100%; padding: 16px; border-radius: 18px; background: rgba(255,255,255,0.06); color: #fff; font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 600; border: 1px solid var(--glass-border); outline: none; margin-bottom: 15px; appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 15px center; background-size: 16px; }
     .quality-select option { background: #000; }
@@ -349,6 +406,34 @@
     .search-box { width: 100%; padding: 18px 20px; border-radius: 20px; background: rgba(255,255,255,0.06); color: #fff; font-size: 16px; border: 1px solid var(--glass-border); outline: none; margin-bottom: 15px; backdrop-filter: blur(14px); transition: border-color 0.2s, box-shadow 0.2s; }
     .search-box:focus { border-color: rgba(122,0,255,0.65); box-shadow: 0 0 0 3px rgba(122,0,255,0.16); }
     .search-btn { width: 100%; padding: 16px; border-radius: 20px; background: linear-gradient(90deg, #fff, #e5d9ce); color: #000; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; border: none; cursor: pointer; box-shadow: 0 8px 22px rgba(255,255,255,0.16); }
+
+    /* SEARCH FILTER PILLS */
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .filter-pill {
+      flex-shrink: 0;
+      padding: 8px 15px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      color: #b8b8c8;
+      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(255,255,255,0.11);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .filter-pill.active {
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      color: #fff;
+      border-color: rgba(255,255,255,0.32);
+      box-shadow: 0 6px 16px rgba(122,0,255,0.3);
+    }
 
     /* SEARCH HISTORY MANUAL TOGGLE BAR */
     .history-toggle {
@@ -385,7 +470,7 @@
       margin-top: 0;
     }
     .history-panel.open {
-      max-height: 290px;
+      max-height: 310px;
       margin-top: 10px;
       overflow-y: auto;
     }
@@ -424,12 +509,19 @@
       font-weight: 500;
       color: #e8e8f0;
       cursor: pointer;
-      transition: background 0.18s, transform 0.15s;
+      transition: background 0.18s, transform 0.15s, border-color 0.2s;
+      border: 1px solid transparent;
+      touch-action: pan-y;
     }
     .history-chip:last-child { margin-bottom: 0; }
-    .history-chip:active { transform: scale(0.98); background: rgba(122,0,255,0.18); }
+    .history-chip:active { transform: scale(0.98); }
+    .history-chip.holding {
+      background: rgba(255, 42, 85, 0.22) !important;
+      border-color: rgba(255, 42, 85, 0.65) !important;
+      transform: scale(0.97);
+    }
     .history-chip .h-q { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 8px; }
-    .history-chip .h-go { color: var(--text-muted); font-size: 12px; flex-shrink: 0; }
+    .history-chip .h-go { color: var(--text-muted); font-size: 11.5px; flex-shrink: 0; }
     .history-empty { text-align: center; padding: 14px 8px; font-size: 12.5px; color: var(--text-muted); }
 
     /* COLORFUL LIQUID GLASS SEARCH RESULT CARDS */
@@ -451,10 +543,6 @@
     }
     .result-item:active { transform: scale(0.98); }
 
-    @keyframes cardReveal {
-      from { opacity: 0; transform: translateY(12px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
     .result-item.reveal {
       animation: cardReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
@@ -533,16 +621,18 @@
     
     .loader { text-align: center; padding: 40px; color: var(--text-muted); font-size: 14px; display: none; }
 
-    /* SAVED LONG PRESS ITEM */
+    /* SAVED VIEW UPGRADE */
     .saved-item {
       position: relative;
       background: rgba(255,255,255,0.055);
       backdrop-filter: blur(14px);
-      padding: 16px;
+      padding: 12px;
       border-radius: 18px;
       margin-bottom: 12px;
       color: #fff;
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 14px;
       border: 1px solid var(--glass-border);
       cursor: pointer;
       transition: transform 0.2s, background 0.3s, border-color 0.3s;
@@ -554,10 +644,20 @@
       border-color: rgba(255, 42, 85, 0.65) !important;
       transform: scale(0.96);
     }
-    .saved-item strong { display: block; font-family: 'Syne', sans-serif; font-size: 15px; margin-bottom: 4px; }
-    .saved-item span { font-size: 12px; color: var(--text-muted); }
+    .saved-thumb {
+      width: 52px;
+      height: 74px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #15151a;
+      border: 1px solid rgba(255,255,255,0.12);
+      flex-shrink: 0;
+    }
+    .saved-info { min-width: 0; flex: 1; }
+    .saved-info strong { display: block; font-family: 'Syne', sans-serif; font-size: 15px; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .saved-info span { font-size: 12px; color: var(--text-muted); }
 
-    /* SETTINGS BUTTONS */
+    /* SETTINGS BUTTONS & THEME CARDS */
     .setting-btn {
       margin-top: 8px;
       display: inline-flex;
@@ -576,177 +676,177 @@
     }
     .setting-btn:active { transform: scale(0.94); }
 
-    /* ================= ALL 16 SITES NOTIFICATION MODAL ================= */
-    .alert-modal-overlay {
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .theme-swatch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.045);
+      border: 1.5px solid rgba(255,255,255,0.1);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .theme-swatch.active {
+      border-color: #fff;
+      background: rgba(255,255,255,0.11);
+      box-shadow: 0 0 14px rgba(255,255,255,0.18);
+    }
+    .theme-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .theme-name { font-size: 12px; font-weight: 700; color: #e2e2ea; }
+
+    /* ================= SEE ALL FILTER VIEW ================= */
+    .seeall-view {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 450;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.28s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .alert-modal-overlay.open {
-      opacity: 1;
-      pointer-events: all;
-    }
-    .alert-modal {
-      width: 100%;
-      max-width: 360px;
-      background: linear-gradient(180deg, #14141d 0%, #0a0a10 100%);
-      border-radius: 28px;
-      padding: 22px 18px 20px;
-      border: 1px solid rgba(255,255,255,0.14);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.12);
-      transform: scale(0.92) translateY(14px);
-      transition: transform 0.3s cubic-bezier(0.22, 1.25, 0.36, 1);
-      position: relative;
-    }
-    .alert-modal-overlay.open .alert-modal {
-      transform: scale(1) translateY(0);
-    }
-    .alert-modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 10px;
-    }
-    .alert-modal-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      line-height: 1.25;
-      color: #fff;
-    }
-    .alert-modal-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .alert-modal-desc {
-      font-size: 13px;
-      line-height: 1.45;
-      color: #9e9eb0;
-      margin-bottom: 16px;
-    }
-    .alert-input-wrap {
-      width: 100%;
-      margin-bottom: 12px;
-    }
-    .alert-input {
-      width: 100%;
-      padding: 15px 16px;
-      border-radius: 16px;
-      background: rgba(255,255,255,0.045);
-      border: 1.5px solid rgba(0, 220, 160, 0.35);
-      color: #fff;
-      font-size: 15px;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .alert-input:focus {
-      border-color: #00e6a8;
-      box-shadow: 0 0 0 3px rgba(0, 230, 168, 0.15);
-    }
-    .alert-set-btn {
-      width: 100%;
-      padding: 15px 18px;
-      border-radius: 16px;
-      background: linear-gradient(90deg, #00f5a0, #00d9f5);
-      color: #031510;
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 15.5px;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 245, 160, 0.28);
-      margin-bottom: 18px;
-      transition: transform 0.15s;
-    }
-    .alert-set-btn:active { transform: scale(0.96); }
-    .alert-active-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: #8b8b99;
-      margin-bottom: 10px;
-    }
-    .alert-list {
-      max-height: 190px;
-      overflow-y: auto;
+      z-index: 180;
+      background: var(--bg);
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
     }
-    .alert-card {
+    .seeall-view.open {
+      transform: translateY(0);
+      pointer-events: all;
+    }
+    .seeall-header {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 13px;
-      border-radius: 16px;
-      background: rgba(255,255,255,0.045);
-      border: 1px solid rgba(255,255,255,0.09);
+      gap: 14px;
+      padding: 16px 20px 12px;
+      background: linear-gradient(to bottom, rgba(3,3,5,0.98), rgba(3,3,5,0.85));
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      flex-shrink: 0;
     }
-    .alert-card-info {
-      min-width: 0;
-      flex: 1;
-    }
-    .alert-card-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 14.5px;
-      font-weight: 800;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .alert-card-status {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #f5c451;
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .alert-card-status.found {
-      color: #00f5a0;
-    }
-    .alert-del-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: rgba(255, 42, 85, 0.14);
-      border: 1px solid rgba(255, 42, 85, 0.45);
+    .seeall-back {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.22);
       cursor: pointer;
       flex-shrink: 0;
     }
-    .alert-empty {
-      text-align: center;
-      font-size: 12.5px;
+    .seeall-back svg { width: 19px; height: 19px; stroke: #fff; stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .seeall-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .seeall-filters {
+      padding: 12px 20px 8px;
+      flex-shrink: 0;
+      background: rgba(8, 8, 14, 0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .filter-row-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
       color: var(--text-muted);
-      padding: 12px 6px;
+      margin-bottom: 6px;
+    }
+    .filter-chip-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+    .filter-chip {
+      flex-shrink: 0;
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      color: #c4c4d4;
+      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(255,255,255,0.11);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .filter-chip.active {
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      color: #fff;
+      border-color: rgba(255,255,255,0.35);
+      box-shadow: 0 6px 16px rgba(122,0,255,0.32);
+    }
+    .seeall-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px 60px;
+    }
+    .seeall-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .seeall-card {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      animation: cardReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .seeall-img-wrap {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 15px;
+      overflow: hidden;
+      background: #15151a;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.45);
+      margin-bottom: 6px;
+    }
+    .seeall-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .seeall-card p {
+      font-size: 12px;
+      font-weight: 500;
+      color: #e2e2ea;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .load-more-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .load-more-btn:active { transform: scale(0.97); }
+    .seeall-empty {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
     }
   </style>
 </head>
@@ -768,6 +868,9 @@
 
   <!-- LIQUID TOAST -->
   <div class="liquid-toast" id="liquid-toast"></div>
+
+  <!-- BACK TO TOP -->
+  <div class="back-top-btn glass tap" id="back-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
 
   <header class="header">
     <div class="icon-btn glass tap" onclick="openDrawer()">☰</div>
@@ -803,8 +906,8 @@
 
     <div id="home-sections">
       <div class="section-header">
-        <h2><span class="live-dot"></span> Recent Uploads</h2>
-        <span class="sec-pill" id="recent-pill">Daily Live</span>
+        <h2>Recent Uploads</h2>
+        <button class="see-all-btn tap" onclick="openSeeAll('recent')">See All ›</button>
       </div>
       <div class="scroll-row" id="list-recent">
         <div class="sk-card"><div class="sk-img"></div><div class="sk-line"></div></div>
@@ -813,10 +916,16 @@
         <div class="sk-card"><div class="sk-img"></div><div class="sk-line"></div></div>
       </div>
 
-      <div class="section-header"><h2>Movies</h2></div>
+      <div class="section-header">
+        <h2>Movies</h2>
+        <button class="see-all-btn tap" onclick="openSeeAll('movies')">See All ›</button>
+      </div>
       <div class="scroll-row" id="list-movies"></div>
 
-      <div class="section-header"><h2>Web Series</h2></div>
+      <div class="section-header">
+        <h2>Web Series</h2>
+        <button class="see-all-btn tap" onclick="openSeeAll('series')">See All ›</button>
+      </div>
       <div class="scroll-row" id="list-series"></div>
     </div>
   </div>
@@ -835,14 +944,21 @@
       <div class="history-panel" id="history-panel">
         <div class="history-inner">
           <div class="history-head">
-            <span>Recent Searches</span>
+            <span>Recent Searches (Hold to delete)</span>
             <span class="history-clear" onclick="event.stopPropagation(); clearSearchHistory()">Clear All</span>
           </div>
           <div id="history-list"></div>
         </div>
       </div>
 
-      <div id="search-status" style="text-align:center; margin: 20px 0; font-size: 14px; color: var(--text-muted);"></div>
+      <!-- SEARCH RESULT FILTER PILLS -->
+      <div class="filter-pills" id="search-filter-pills" style="display:none;">
+        <div class="filter-pill active" data-filter="all" onclick="setSearchFilter('all')">All Sites</div>
+        <div class="filter-pill" data-filter="direct" onclick="setSearchFilter('direct')">Direct Search</div>
+        <div class="filter-pill" data-filter="manual" onclick="setSearchFilter('manual')">Manual Copy</div>
+      </div>
+
+      <div id="search-status" style="text-align:center; margin: 14px 0; font-size: 14px; color: var(--text-muted);"></div>
       <div id="res-direct"></div>
       <div class="divider-text" id="search-divider" style="display:none;">MANUAL SEARCH SITES</div>
       <div id="res-copy"></div>
@@ -853,7 +969,8 @@
   <div class="page-view" id="view-saved">
     <div style="padding: 0 20px;">
       <h1 style="font-family:'Syne'; font-size: 26px; margin-bottom: 8px; font-weight: 800;">Saved</h1>
-      <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 20px;">Hold (long-press) any movie to delete it</p>
+      <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;">Hold (long-press) any movie to delete it</p>
+      <input type="text" class="search-box" id="saved-search-input" placeholder="Filter saved movies..." oninput="loadSaved()" autocomplete="off" style="padding: 14px 16px; margin-bottom: 16px;">
       <div id="saved-items"></div>
     </div>
   </div>
@@ -867,22 +984,20 @@
         <span id="setting-domains" style="color:#fff;">Loading...</span>
       </div>
       <div class="result-item">
-        <strong>Content Status</strong>
+        <strong>Content Status (Auto-Update)</strong>
         <span id="setting-last-updated" style="color:#c4b5fd;">Not updated yet</span>
         <div style="margin-top:10px;">
-          <button class="setting-btn tap" onclick="manualRefreshContent()">↻ Refresh Content</button>
+          <button class="setting-btn tap" onclick="manualRefreshContent()">↻ Refresh All Sections</button>
         </div>
       </div>
       <div class="result-item">
-        <strong>All 16 Sites Alerts</strong>
-        <span id="setting-alerts" style="color:#00f5a0;">0 Active Alerts</span>
-        <div style="margin-top:10px;">
-          <button class="setting-btn tap" onclick="openAlertModal()">🔔 Manage All-Sites Alerts</button>
-        </div>
+        <strong>Accent Theme</strong>
+        <span>Liquid Glass Color Engine</span>
+        <div class="theme-grid" id="theme-grid"></div>
       </div>
       <div class="result-item">
         <strong>App Version</strong>
-        <span>v6.4 (Quetta Notification + All-Sites Alert)</span>
+        <span>v6.5 (19 Sites + Dynamic See All Filters)</span>
         <div style="margin-top:10px;">
           <button class="setting-btn tap" onclick="manualCheckUpdate()">✨ Check App Update</button>
         </div>
@@ -890,10 +1005,33 @@
     </div>
   </div>
 
+  <!-- SEE ALL FILTER VIEW -->
+  <div class="seeall-view" id="seeall-view">
+    <div class="seeall-header">
+      <div class="seeall-back tap" onclick="closeSeeAll()">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </div>
+      <div class="seeall-title" id="seeall-title">Movies</div>
+    </div>
+    <div class="seeall-filters">
+      <div class="filter-row-label">Category</div>
+      <div class="filter-chip-row" id="seeall-cat-row"></div>
+      <div class="filter-row-label">Year</div>
+      <div class="filter-chip-row" id="seeall-year-row" style="margin-bottom:0;"></div>
+    </div>
+    <div class="seeall-scroll" id="seeall-scroll">
+      <div class="seeall-grid" id="seeall-grid"></div>
+      <div class="seeall-empty" id="seeall-empty" style="display:none;">No results found for this filter.</div>
+      <button class="load-more-btn tap" id="seeall-load-more" onclick="loadMoreSeeAll()" style="display:none;">Load More</button>
+    </div>
+  </div>
+
   <!-- BOTTOM SHEET -->
   <div class="sheet-overlay" id="sheet-overlay" onclick="closeSheet()"></div>
   <div class="bottom-sheet" id="bottom-sheet">
-    <button class="icon-btn glass tap sheet-back-btn" onclick="closeSheet()">←</button>
+    <button class="sheet-back-btn tap" onclick="closeSheet()">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
     <div class="sheet-drag" onclick="closeSheet()"></div>
     <div class="sheet-scroll">
       <img class="detail-img" id="det-img" src="">
@@ -907,15 +1045,15 @@
         <div class="action-btn tap" onclick="saveCurrentMovie()">
           <div class="action-icon">🔖</div><span>Save</span>
         </div>
-        <div class="action-btn tap" id="notify-action-btn" onclick="openAlertModalWithCurrent()">
-          <div class="action-icon">🔔</div><span>Notify</span>
+        <div class="action-btn tap" onclick="shareCurrentMovie()">
+          <div class="action-icon">🔗</div><span>Share</span>
         </div>
         <div class="action-btn tap" onclick="openBrowserDirect()">
           <div class="action-icon">🌐</div><span>Browser</span>
         </div>
       </div>
 
-      <select class="quality-select" id="quality-select">
+      <select class="quality-select" id="quality-select" onchange="saveQualityPref(this.value)">
         <option value="4K">4K Ultra HD [2160p]</option>
         <option value="1080p">1080p Full HD</option>
         <option value="720p">720p HD</option>
@@ -926,25 +1064,6 @@
         <div>▶ Get Download Link</div>
         <div>⬇️</div>
       </a>
-    </div>
-  </div>
-
-  <!-- ALL 16 SITES NOTIFICATION MODAL -->
-  <div class="alert-modal-overlay" id="alert-modal-overlay" onclick="closeAlertModal(event)">
-    <div class="alert-modal" onclick="event.stopPropagation()">
-      <div class="alert-modal-header">
-        <div class="alert-modal-title">🔔 All 16 sites<br>Notification</div>
-        <div class="alert-modal-close tap" onclick="closeAlertModal()">✕</div>
-      </div>
-      <div class="alert-modal-desc">
-        Movie name type karo aur alert set karo. Jaise hi movie upload/release hogi, aapko turant notification milegi (site name ke saath).
-      </div>
-      <div class="alert-input-wrap">
-        <input type="text" class="alert-input" id="alert-movie-input" placeholder="Type movie name..." autocomplete="off">
-      </div>
-      <button class="alert-set-btn tap" onclick="setMovieAlert()">Set</button>
-      <div class="alert-active-label">ACTIVE ALERTS</div>
-      <div class="alert-list" id="alert-list"></div>
     </div>
   </div>
 
@@ -964,7 +1083,7 @@
     const TMDB_BASE = 'https://api.themoviedb.org/3';
     const IMG_BASE = 'https://image.tmdb.org/t/p/w500';
     const BG_BASE = 'https://image.tmdb.org/t/p/original';
-    const APP_VERSION = '6.4';
+    const APP_VERSION = '6.5';
 
     const defaultSites = [
       { name: "MovieLinkBD", base: "https://jqke4b.movielinkbd.cx", path: "/search?q=", type: "wp", cat: "bengali" },
@@ -972,6 +1091,9 @@
       { name: "YoMovies", base: "https://yomovies.org.im", path: "/?s=", type: "wp", cat: "bollywood" },
       { name: "PRMovies", base: "https://prmovies.style", path: "/?s=", type: "wp", cat: "indian" },
       { name: "Cinevood", base: "https://new3.cinevood.plus", path: "/search.html?q=", type: "wp", cat: "new" },
+      { name: "HDPlay4u", base: "https://hdplay4u.tv", path: "/?q=", type: "wp", cat: "action" },
+      { name: "CinoTV", base: "https://www.cinotv.online", path: "/#/search/", type: "ott", cat: "trending" },
+      { name: "MwsGuy", base: "https://v4-mwsguy.blogspot.com", path: "/p/search.html#", type: "wp", cat: "series" },
       { name: "HiStream", base: "https://histream.lol", path: "/search?q=", type: "ott", cat: "histream" },
       { name: "Ghostflix", base: "https://ghostflix.st", path: "/browse?q=", type: "ott", cat: "action" },
       { name: "Chillflix", base: "https://www.chillflix.lol", path: "/search?q=", type: "ott", cat: "trending" },
@@ -1001,8 +1123,36 @@
       { c1: '#f7971e', c2: '#ffd200', glow: 'rgba(247,151,30,0.42)', border: 'rgba(255,205,110,0.45)', shadow: 'rgba(247,151,30,0.35)', text: '#ffe8b0' },
       { c1: '#11998e', c2: '#38ef7d', glow: 'rgba(17,153,142,0.42)', border: 'rgba(100,235,180,0.45)', shadow: 'rgba(17,153,142,0.35)', text: '#b8f7e6' },
       { c1: '#c94b4b', c2: '#4b134f', glow: 'rgba(201,75,75,0.45)', border: 'rgba(230,135,135,0.45)', shadow: 'rgba(201,75,75,0.36)', text: '#f2c2c2' },
-      { c1: '#ee9ca7', c2: '#ffdde1', glow: 'rgba(238,156,167,0.42)', border: 'rgba(255,200,210,0.45)', shadow: 'rgba(238,156,167,0.35)', text: '#ffe0e5' }
+      { c1: '#ee9ca7', c2: '#ffdde1', glow: 'rgba(238,156,167,0.42)', border: 'rgba(255,200,210,0.45)', shadow: 'rgba(238,156,167,0.35)', text: '#ffe0e5' },
+      { c1: '#9d50bb', c2: '#6e48aa', glow: 'rgba(157,80,187,0.45)', border: 'rgba(190,140,220,0.45)', shadow: 'rgba(157,80,187,0.36)', text: '#e5ccff' },
+      { c1: '#ff9966', c2: '#ff5e62', glow: 'rgba(255,153,102,0.42)', border: 'rgba(255,180,150,0.45)', shadow: 'rgba(255,153,102,0.35)', text: '#ffd8c2' },
+      { c1: '#56ab2f', c2: '#a8e063', glow: 'rgba(86,171,47,0.42)', border: 'rgba(160,230,120,0.45)', shadow: 'rgba(86,171,47,0.35)', text: '#d4ffbe' }
     ];
+
+    const THEMES = {
+      violet: { name: 'Crimson Violet', a1: '#ff2a55', a2: '#7a00ff', b1: '#7a00ff', b2: '#ff2a55' },
+      cyan:   { name: 'Cyber Cyan',     a1: '#00d2ff', a2: '#0066ff', b1: '#0066ff', b2: '#00d2ff' },
+      mint:   { name: 'Emerald Mint',   a1: '#00f5a0', a2: '#00a896', b1: '#00a896', b2: '#00f5a0' },
+      gold:   { name: 'Sunset Gold',    a1: '#ff8a00', a2: '#e52e71', b1: '#e52e71', b2: '#ff8a00' }
+    };
+
+    const FILTER_CATEGORIES = [
+      { key: 'all',       name: 'All',             movie: null,  tv: null  },
+      { key: 'action',    name: 'Action',          movie: 28,    tv: 10759 },
+      { key: 'adventure', name: 'Adventure',       movie: 12,    tv: 10759 },
+      { key: 'comedy',    name: 'Comedy',          movie: 35,    tv: 35    },
+      { key: 'drama',     name: 'Drama',           movie: 18,    tv: 18    },
+      { key: 'thriller',  name: 'Thriller',        movie: 53,    tv: 9648  },
+      { key: 'scifi',     name: 'Sci-Fi',          movie: 878,   tv: 10765 },
+      { key: 'horror',    name: 'Horror',          movie: 27,    tv: 9648  },
+      { key: 'romance',   name: 'Romance',         movie: 10749, tv: 18    },
+      { key: 'crime',     name: 'Crime',           movie: 80,    tv: 80    },
+      { key: 'animation', name: 'Animation',       movie: 16,    tv: 16    },
+      { key: 'bengali',   name: 'Bengali',         movie: null,  tv: null,  lang: 'bn' },
+      { key: 'hindi',     name: 'Hindi/Bollywood', movie: null,  tv: null,  lang: 'hi' }
+    ];
+
+    const FILTER_YEARS = ['all', '2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018'];
 
     let sites = defaultSites;
     let activeSite = sites[0];
@@ -1017,7 +1167,15 @@
     let historyOpen = false;
     let toastTimer = null;
     let suppressSavedClick = false;
-    let alertCheckBusy = false;
+    let suppressHistoryClick = false;
+    let currentSearchFilter = 'all';
+    let currentTheme = 'violet';
+
+    let seeAllType = 'movies';
+    let seeAllCat = 'all';
+    let seeAllYear = 'all';
+    let seeAllPage = 1;
+    let seeAllLoading = false;
 
     function encodePayload(obj) {
       return encodeURIComponent(JSON.stringify(obj)).replace(/'/g, '%27');
@@ -1031,28 +1189,46 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         el.classList.remove('show');
-      }, 2600);
+      }, 2500);
     }
 
-    function getNotifIcon() {
-      return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#7a00ff"/><text x="50" y="64" font-size="42" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">NK</text></svg>');
+    function applyTheme(themeKey) {
+      const t = THEMES[themeKey] || THEMES.violet;
+      currentTheme = themeKey;
+      document.documentElement.style.setProperty('--accent-1', t.a1);
+      document.documentElement.style.setProperty('--accent-2', t.a2);
+      document.documentElement.style.setProperty('--blob-1', t.b1);
+      document.documentElement.style.setProperty('--blob-2', t.b2);
+      localStorage.setItem('nk_theme', themeKey);
+      renderThemeGrid();
     }
 
-    /* SERVICE WORKER REGISTER */
+    function renderThemeGrid() {
+      const grid = document.getElementById('theme-grid');
+      if (!grid) return;
+      grid.innerHTML = Object.entries(THEMES).map(([k, t]) => `
+        <div class="theme-swatch tap ${currentTheme === k ? 'active' : ''}" onclick="applyTheme('${k}')">
+          <span class="theme-dot" style="background: linear-gradient(135deg, ${t.a1}, ${t.a2});"></span>
+          <span class="theme-name">${t.name}</span>
+        </div>
+      `).join('');
+    }
+
+    function initQualityPref() {
+      const sel = document.getElementById('quality-select');
+      const savedQ = localStorage.getItem('nk_quality') || '4K';
+      if (sel && [...sel.options].some(o => o.value === savedQ)) {
+        sel.value = savedQ;
+      }
+    }
+    function saveQualityPref(val) {
+      localStorage.setItem('nk_quality', val);
+      showToast('Quality set to ' + val);
+    }
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').then(reg => {
-          reg.update().catch(() => {});
-          reg.addEventListener('updatefound', () => {
-            const nw = reg.installing;
-            if (!nw) return;
-            nw.addEventListener('statechange', () => {
-              if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-                document.getElementById('update-banner').classList.add('show');
-              }
-            });
-          });
-        }).catch(err => console.log('SW failed', err));
+        navigator.serviceWorker.register('sw.js').catch(() => {});
       });
     }
 
@@ -1070,17 +1246,11 @@
       if ('caches' in window) {
         caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
       }
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.update()));
-      }
       setTimeout(() => location.reload(), 200);
     }
 
     function manualCheckUpdate() {
       document.getElementById('update-banner').classList.add('show');
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.update().catch(()=>{})));
-      }
       showToast('Checking for updates...');
     }
 
@@ -1103,8 +1273,6 @@
       sites = list;
       document.getElementById('setting-domains').innerText = `${sites.length} Sites Connected (Auto)`;
       renderProviders();
-      renderAlertList();
-      startAlertPolling();
 
       const savedName = localStorage.getItem('site_name');
       let idx = sites.findIndex(s => s.name === savedName);
@@ -1114,15 +1282,16 @@
     }
 
     window.onload = async () => {
+      applyTheme(localStorage.getItem('nk_theme') || 'violet');
+      initQualityPref();
       updateNavBlob('home', false);
       initNavSlider();
       initPullToRefresh();
       renderProviders();
       checkVersionBanner();
-      updateAlertsSettingsCount();
-      renderAlertList();
       renderSearchHistory();
-      startAlertPolling();
+      startAutoUpdateTimer();
+      updateBackTopVisibility();
 
       const BAN = ['sinot', 'movieslink.pd'];
       let remote = null;
@@ -1147,15 +1316,30 @@
       applySites(mergeSites(defaultSites, remote || []));
     };
 
+    function startAutoUpdateTimer() {
+      if (window._autoUpdateTimer) clearInterval(window._autoUpdateTimer);
+      window._autoUpdateTimer = setInterval(() => {
+        if (document.visibilityState === 'visible') {
+          loadDynamicData(activeSite.cat || 'trending', true);
+        }
+      }, 60000);
+    }
+
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         const now = Date.now();
-        if (now - lastDataFetch > 5 * 60 * 1000) {
+        if (now - lastDataFetch > 2 * 60 * 1000) {
           loadDynamicData(activeSite.cat || 'trending', true);
         }
-        checkAllMovieAlerts();
       }
     });
+
+    window.addEventListener('scroll', updateBackTopVisibility, { passive: true });
+    function updateBackTopVisibility() {
+      const btn = document.getElementById('back-top-btn');
+      if (!btn) return;
+      btn.classList.toggle('show', window.scrollY > 320);
+    }
 
     function initPullToRefresh() {
       const home = document.getElementById('view-home');
@@ -1195,7 +1379,7 @@
           loadDynamicData(activeSite.cat || 'trending', true).then(() => {
             setTimeout(() => {
               ptr.classList.remove('visible', 'spin');
-              showToast('Content Updated');
+              showToast('Recent, Movies & Series Updated');
             }, 450);
           });
         } else {
@@ -1206,9 +1390,9 @@
     }
 
     function manualRefreshContent() {
-      showToast('Refreshing content...');
+      showToast('Refreshing all sections...');
       loadDynamicData(activeSite.cat || 'trending', true).then(() => {
-        showToast('Content Updated');
+        showToast('All Sections Updated');
       });
     }
 
@@ -1248,8 +1432,6 @@
       document.getElementById('header-title').innerText = displayName;
       document.getElementById('hero-site').innerText = activeSite.name;
       document.getElementById('hero-cat').innerText = activeSite.cat || 'Latest';
-      const pill = document.getElementById('recent-pill');
-      if (pill) pill.innerText = activeSite.name;
 
       closeDrawer(); 
       renderProviders();
@@ -1286,26 +1468,32 @@
         case 'action':
           recent = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=28&sort_by=primary_release_date.desc&primary_release_date.lte=${today}&t=${cb}`;
           movies = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=28&sort_by=popularity.desc&t=${cb}`;
+          series = `${TMDB_BASE}/discover/tv?api_key=${TMDB_API_KEY}&with_genres=10759&sort_by=popularity.desc&t=${cb}`;
           break;
         case 'thriller':
           recent = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=53&sort_by=primary_release_date.desc&primary_release_date.lte=${today}&t=${cb}`;
           movies = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=53&sort_by=popularity.desc&t=${cb}`;
+          series = `${TMDB_BASE}/discover/tv?api_key=${TMDB_API_KEY}&with_genres=9648&sort_by=popularity.desc&t=${cb}`;
           break;
         case 'scifi':
           recent = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=878&sort_by=primary_release_date.desc&primary_release_date.lte=${today}&t=${cb}`;
           movies = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=878&sort_by=popularity.desc&t=${cb}`;
+          series = `${TMDB_BASE}/discover/tv?api_key=${TMDB_API_KEY}&with_genres=10765&sort_by=popularity.desc&t=${cb}`;
           break;
         case 'adventure':
           recent = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=12&sort_by=primary_release_date.desc&primary_release_date.lte=${today}&t=${cb}`;
           movies = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=12&sort_by=popularity.desc&t=${cb}`;
+          series = `${TMDB_BASE}/discover/tv?api_key=${TMDB_API_KEY}&with_genres=10759&sort_by=popularity.desc&t=${cb}`;
           break;
         case 'drama':
           recent = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=18&sort_by=primary_release_date.desc&primary_release_date.lte=${today}&t=${cb}`;
           movies = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=18&sort_by=popularity.desc&t=${cb}`;
+          series = `${TMDB_BASE}/discover/tv?api_key=${TMDB_API_KEY}&with_genres=18&sort_by=popularity.desc&t=${cb}`;
           break;
         case 'comedy':
           recent = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=35&sort_by=primary_release_date.desc&primary_release_date.lte=${today}&t=${cb}`;
           movies = `${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=35&sort_by=popularity.desc&t=${cb}`;
+          series = `${TMDB_BASE}/discover/tv?api_key=${TMDB_API_KEY}&with_genres=35&sort_by=popularity.desc&t=${cb}`;
           break;
         case 'series':
         case 'histream':
@@ -1336,26 +1524,27 @@
       
       try {
         const [res1, res2, res3] = await Promise.all([
-          fetch(urls.recent), fetch(urls.movies), fetch(urls.series)
+          fetch(urls.recent, { cache: 'no-store' }),
+          fetch(urls.movies, { cache: 'no-store' }),
+          fetch(urls.series, { cache: 'no-store' })
         ]);
         
         const d1 = await res1.json();
         const d2 = await res2.json();
         const d3 = await res3.json();
         
-        const recentList = (d1.results && d1.results.length > 0) ? d1.results.slice(0, 10) : (d2.results || []).slice(0, 10);
-        const moviesList = (d2.results && d2.results.length > 0) ? d2.results.slice(0, 10) : (d1.results || []).slice(0, 10);
-        const seriesList = (d3.results && d3.results.length > 0) ? d3.results.slice(0, 10) : (d1.results || []).slice(0, 10);
+        const recentList = (d1.results && d1.results.length > 0) ? d1.results.slice(0, 12) : (d2.results || []).slice(0, 12);
+        const moviesList = (d2.results && d2.results.length > 0) ? d2.results.slice(0, 12) : (d1.results || []).slice(0, 12);
+        const seriesList = (d3.results && d3.results.length > 0) ? d3.results.slice(0, 12) : (d1.results || []).slice(0, 12);
 
         renderHomeUI(recentList, moviesList, seriesList);
         lastDataFetch = Date.now();
         updateLastUpdatedText();
-        checkAllMovieAlerts();
         
       } catch (e) {
         console.error(e);
         try {
-          const fb1 = await (await fetch(`${TMDB_BASE}/trending/movie/day?api_key=${TMDB_API_KEY}&t=${Date.now()}`)).json();
+          const fb1 = await (await fetch(`${TMDB_BASE}/trending/movie/day?api_key=${TMDB_API_KEY}&t=${Date.now()}`, { cache: 'no-store' })).json();
           renderHomeUI(fb1.results, fb1.results, fb1.results);
           lastDataFetch = Date.now();
           updateLastUpdatedText();
@@ -1370,7 +1559,7 @@
       const el = document.getElementById('setting-last-updated');
       if (!el) return;
       const d = new Date();
-      el.innerText = `Updated at ${d.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})}`;
+      el.innerText = `Auto-updated at ${d.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})}`;
     }
 
     function normalizeItem(item) {
@@ -1392,11 +1581,11 @@
       renderHeroSlide(0);
       startHeroAuto();
 
-      const createCard = (item) => {
+      const createCard = (item, idx) => {
         const safeTitle = item.title.replace(/"/g, '&quot;');
         const payload = encodePayload({title: item.title, img: item.img});
         return `
-        <div class="card tap" onclick="openSheet('${payload}')">
+        <div class="card tap" style="animation-delay:${Math.min(idx * 35, 280)}ms" onclick="openSheet('${payload}')">
           <div class="card-img-wrap"><img src="${item.img}" loading="lazy" onerror="this.src='https://via.placeholder.com/300x450/15151a/fff?text=No+Image'"></div>
           <p title="${safeTitle}">${item.title}</p>
         </div>`;
@@ -1464,6 +1653,173 @@
       }, { passive: true });
     })();
 
+    /* ================= SEE ALL + DYNAMIC CATEGORY/YEAR FILTER ================= */
+    function openSeeAll(type) {
+      seeAllType = type;
+      seeAllCat = 'all';
+      seeAllYear = 'all';
+      seeAllPage = 1;
+
+      const titles = {
+        recent: 'Recent Uploads',
+        movies: 'Movies',
+        series: 'Web Series'
+      };
+      document.getElementById('seeall-title').innerText = titles[type] || 'Browse';
+      renderSeeAllFilterChips();
+
+      const view = document.getElementById('seeall-view');
+      view.classList.add('open');
+      document.body.classList.add('locked');
+
+      fetchSeeAll(true);
+    }
+
+    function closeSeeAll() {
+      document.getElementById('seeall-view').classList.remove('open');
+      document.body.classList.remove('locked');
+    }
+
+    function renderSeeAllFilterChips() {
+      const catRow = document.getElementById('seeall-cat-row');
+      catRow.innerHTML = FILTER_CATEGORIES.map(c => `
+        <div class="filter-chip ${seeAllCat === c.key ? 'active' : ''}" onclick="setSeeAllCategory('${c.key}')">${c.name}</div>
+      `).join('');
+
+      const yearRow = document.getElementById('seeall-year-row');
+      yearRow.innerHTML = FILTER_YEARS.map(y => `
+        <div class="filter-chip ${seeAllYear === y ? 'active' : ''}" onclick="setSeeAllYear('${y}')">${y === 'all' ? 'All Years' : y}</div>
+      `).join('');
+    }
+
+    function setSeeAllCategory(key) {
+      if (seeAllCat === key) return;
+      seeAllCat = key;
+      seeAllPage = 1;
+      renderSeeAllFilterChips();
+      fetchSeeAll(true);
+    }
+
+    function setSeeAllYear(year) {
+      if (seeAllYear === year) return;
+      seeAllYear = year;
+      seeAllPage = 1;
+      renderSeeAllFilterChips();
+      fetchSeeAll(true);
+    }
+
+    function buildSeeAllUrl(type, catKey, year, page) {
+      const cat = FILTER_CATEGORIES.find(c => c.key === catKey) || FILTER_CATEGORIES[0];
+      const today = getTodayStr();
+      const cb = Date.now();
+
+      let base = '';
+      const params = [`api_key=${TMDB_API_KEY}`, `page=${page}`, `t=${cb}`];
+
+      if (type === 'series') {
+        base = `${TMDB_BASE}/discover/tv`;
+        params.push('sort_by=popularity.desc');
+        if (cat.tv) params.push(`with_genres=${cat.tv}`);
+        if (cat.lang) params.push(`with_original_language=${cat.lang}`);
+        if (year !== 'all') params.push(`first_air_date_year=${year}`);
+      } else if (type === 'recent') {
+        base = `${TMDB_BASE}/discover/movie`;
+        params.push(`sort_by=primary_release_date.desc`);
+        if (year === 'all') {
+          params.push(`primary_release_date.lte=${today}`);
+        } else {
+          params.push(`primary_release_year=${year}`);
+        }
+        if (cat.movie) params.push(`with_genres=${cat.movie}`);
+        if (cat.lang) params.push(`with_original_language=${cat.lang}`);
+      } else {
+        base = `${TMDB_BASE}/discover/movie`;
+        params.push('sort_by=popularity.desc');
+        if (cat.movie) params.push(`with_genres=${cat.movie}`);
+        if (cat.lang) params.push(`with_original_language=${cat.lang}`);
+        if (year !== 'all') params.push(`primary_release_year=${year}`);
+      }
+
+      return `${base}?${params.join('&')}`;
+    }
+
+    function renderSeeAllSkeletons() {
+      const grid = document.getElementById('seeall-grid');
+      document.getElementById('seeall-empty').style.display = 'none';
+      document.getElementById('seeall-load-more').style.display = 'none';
+      grid.innerHTML = Array(9).fill(`
+        <div class="sk-card" style="width:100%;">
+          <div class="sk-img" style="width:100%;height:155px;border-radius:15px;"></div>
+          <div class="sk-line"></div>
+        </div>
+      `).join('');
+    }
+
+    async function fetchSeeAll(reset = false) {
+      if (seeAllLoading) return;
+      seeAllLoading = true;
+      const grid = document.getElementById('seeall-grid');
+      const emptyEl = document.getElementById('seeall-empty');
+      const loadMoreBtn = document.getElementById('seeall-load-more');
+
+      if (reset) {
+        renderSeeAllSkeletons();
+      } else {
+        loadMoreBtn.innerText = 'Loading...';
+      }
+
+      try {
+        const url = buildSeeAllUrl(seeAllType, seeAllCat, seeAllYear, seeAllPage);
+        const res = await fetch(url, { cache: 'no-store' });
+        const data = await res.json();
+        const results = data.results || [];
+
+        if (reset) grid.innerHTML = '';
+
+        if (results.length === 0 && seeAllPage === 1) {
+          emptyEl.style.display = 'block';
+          loadMoreBtn.style.display = 'none';
+        } else {
+          emptyEl.style.display = 'none';
+          const html = results.map((raw, i) => {
+            const item = normalizeItem(raw);
+            const safeTitle = item.title.replace(/"/g, '&quot;');
+            const payload = encodePayload({ title: item.title, img: item.img });
+            return `
+              <div class="seeall-card tap" style="animation-delay:${Math.min(i * 28, 260)}ms" onclick="openSheet('${payload}')">
+                <div class="seeall-img-wrap">
+                  <img src="${item.img}" loading="lazy" onerror="this.src='https://via.placeholder.com/300x450/15151a/fff?text=No+Image'">
+                </div>
+                <p title="${safeTitle}">${item.title}</p>
+              </div>`;
+          }).join('');
+
+          if (reset) grid.innerHTML = html;
+          else grid.insertAdjacentHTML('beforeend', html);
+
+          const totalPages = data.total_pages || 1;
+          loadMoreBtn.style.display = seeAllPage < totalPages ? 'block' : 'none';
+          loadMoreBtn.innerText = 'Load More';
+        }
+      } catch (e) {
+        if (reset) {
+          grid.innerHTML = '';
+          emptyEl.innerText = '⚠️ Unable to load results. Check connection.';
+          emptyEl.style.display = 'block';
+        }
+        loadMoreBtn.innerText = 'Load More';
+      } finally {
+        seeAllLoading = false;
+      }
+    }
+
+    function loadMoreSeeAll() {
+      if (seeAllLoading) return;
+      seeAllPage++;
+      fetchSeeAll(false);
+    }
+
+    /* BOTTOM SHEET */
     function openHeroSheet() {
       const target = heroSlides[heroIndex] || currentHeroData;
       if (!target || !target.title) return;
@@ -1482,7 +1838,6 @@
       document.getElementById('det-title').innerText = currentDetailMovie.title;
       document.getElementById('det-meta').innerText = `Search on ${activeSite.name}`;
 
-      updateNotifyButtonState();
       updateWatchButton();
       document.getElementById('bottom-sheet').classList.add('open');
       document.getElementById('sheet-overlay').classList.add('active');
@@ -1492,7 +1847,7 @@
     function closeSheet() {
       document.getElementById('bottom-sheet').classList.remove('open');
       document.getElementById('sheet-overlay').classList.remove('active');
-      if (!document.getElementById('drawer').classList.contains('open')) {
+      if (!document.getElementById('drawer').classList.contains('open') && !document.getElementById('seeall-view').classList.contains('open')) {
         document.body.classList.remove('locked');
       }
     }
@@ -1527,8 +1882,8 @@
 
     function openBrowserDirect() {
       if (currentDetailMovie) {
-          const url = document.getElementById('final-watch-btn').href;
-          window.open(url, '_blank', 'noopener,noreferrer');
+        const url = document.getElementById('final-watch-btn').href;
+        window.open(url, '_blank', 'noopener,noreferrer');
       }
     }
 
@@ -1544,268 +1899,26 @@
       }
     }
 
-    /* ================= ALL 16 SITES ALERTS SYSTEM (UPDATED NOTIFICATION STEP) ================= */
-    function getSiteAlerts() {
-      try {
-        return JSON.parse(localStorage.getItem('site_alerts') || '[]');
-      } catch (e) { return []; }
-    }
-
-    function saveSiteAlerts(arr) {
-      localStorage.setItem('site_alerts', JSON.stringify(arr));
-      updateAlertsSettingsCount();
-      renderAlertList();
-    }
-
-    function updateAlertsSettingsCount() {
-      const alerts = getSiteAlerts();
-      const el = document.getElementById('setting-alerts');
-      if (el) el.innerText = `${alerts.length} Active Alerts`;
-    }
-
-    function updateNotifyButtonState() {
-      const btn = document.getElementById('notify-action-btn');
-      if (!btn || !currentDetailMovie) return;
-      const alerts = getSiteAlerts();
-      const exists = alerts.some(a => a.title.toLowerCase() === currentDetailMovie.title.toLowerCase());
-      btn.classList.toggle('active-alert', exists);
-      btn.querySelector('span').innerText = exists ? 'Notified' : 'Notify';
-    }
-
-    function openAlertModalWithCurrent() {
-      if (currentDetailMovie && currentDetailMovie.title) {
-        document.getElementById('alert-movie-input').value = currentDetailMovie.title;
-      }
-      closeSheet();
-      openAlertModal();
-    }
-
-    function openAlertModal() {
-      renderAlertList();
-      document.getElementById('alert-modal-overlay').classList.add('open');
-      document.body.classList.add('locked');
-    }
-
-    function closeAlertModal(e) {
-      if (e && e.target !== document.getElementById('alert-modal-overlay')) return;
-      document.getElementById('alert-modal-overlay').classList.remove('open');
-      if (!document.getElementById('bottom-sheet').classList.contains('open') && !document.getElementById('drawer').classList.contains('open')) {
-        document.body.classList.remove('locked');
-      }
-    }
-
-    function setMovieAlert() {
-      const input = document.getElementById('alert-movie-input');
-      const title = (input.value || '').trim();
-      if (!title || title.length < 2) {
-        showToast('⚠️ Please enter a valid movie name');
-        return;
-      }
-
-      const alerts = getSiteAlerts();
-      if (alerts.some(a => a.title.toLowerCase() === title.toLowerCase())) {
-        showToast('Already tracking this movie');
-        input.value = '';
-        return;
-      }
-
-      const addAlertNow = () => {
-        alerts.unshift({
-          title,
-          ts: Date.now(),
-          notified: false,
-          foundSites: []
-        });
-        saveSiteAlerts(alerts);
-        input.value = '';
-        updateNotifyButtonState();
-        showToast(`🔔 Alert set for "${title}" across ${sites.length} sites`);
-        fireBrowserNotification(
-          `🔔 Alert Set: ${title}`,
-          `Tracking "${title}" across all ${sites.length} connected sites. You will be notified when uploaded.`
-        );
-        checkAllMovieAlerts();
+    function shareCurrentMovie() {
+      if (!currentDetailMovie) return;
+      const title = currentDetailMovie.title;
+      const shareUrl = buildSearchUrl(activeSite, title);
+      const shareData = {
+        title: `NK Flix — ${title}`,
+        text: `🎬 Watch "${title}" on NK Flix (${activeSite.name})`,
+        url: shareUrl
       };
 
-      if ('Notification' in window && Notification.permission === 'default') {
-        Notification.requestPermission().then(() => addAlertNow()).catch(() => addAlertNow());
-      } else {
-        addAlertNow();
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(`${shareData.text}\n${shareData.url}`)
+          .then(() => showToast('🔗 Share link copied!'))
+          .catch(() => showToast('Could not copy link'));
       }
     }
 
-    function deleteMovieAlert(idx) {
-      const alerts = getSiteAlerts();
-      if (!alerts[idx]) return;
-      const removed = alerts[idx];
-      alerts.splice(idx, 1);
-      saveSiteAlerts(alerts);
-      updateNotifyButtonState();
-      showToast(`Deleted alert: ${removed.title}`);
-    }
-
-    function renderAlertList() {
-      const box = document.getElementById('alert-list');
-      if (!box) return;
-      const alerts = getSiteAlerts();
-      if (!alerts.length) {
-        box.innerHTML = `<div class="alert-empty">No active alerts yet. Type a movie name above and press Set.</div>`;
-        return;
-      }
-      box.innerHTML = alerts.map((a, i) => {
-        const safeTitle = a.title.replace(/"/g, '&quot;');
-        const found = a.foundSites && a.foundSites.length > 0;
-        const statusText = found
-          ? `✅ Available on: ${a.foundSites.join(', ')}`
-          : `⏳ Tracking across ${sites.length} sites...`;
-        return `
-          <div class="alert-card">
-            <div class="alert-card-info">
-              <div class="alert-card-title">🎬 ${safeTitle}</div>
-              <div class="alert-card-status ${found ? 'found' : ''}">${statusText}</div>
-            </div>
-            <div class="alert-del-btn tap" onclick="deleteMovieAlert(${i})">🗑️</div>
-          </div>`;
-      }).join('');
-    }
-
-    /* UPDATED: Mobile/Quetta Safe Notification (Service Worker showNotification) */
-    function fireBrowserNotification(title, body) {
-      if (!('Notification' in window) || Notification.permission !== 'granted') {
-        return;
-      }
-      const iconUrl = getNotifIcon();
-      const options = {
-        body: body,
-        icon: iconUrl,
-        badge: iconUrl,
-        vibrate: [200, 100, 200],
-        tag: 'nkflix-alert-' + Date.now(),
-        renotify: true
-      };
-
-      // Mobile/Quetta me new Notification() fail hota hai, isliye SW use karo
-      if (navigator.serviceWorker && navigator.serviceWorker.ready) {
-        navigator.serviceWorker.ready.then(reg => {
-          reg.showNotification(title, options).catch(() => {
-            try { new Notification(title, options); } catch (e) {}
-          });
-        }).catch(() => {
-          try { new Notification(title, options); } catch (e) {}
-        });
-      } else {
-        try { new Notification(title, options); } catch (e) {}
-      }
-
-      if (navigator.vibrate) {
-        try { navigator.vibrate([200, 100, 200]); } catch (e) {}
-      }
-    }
-
-    async function fetchWithTimeout(url, ms = 4500) {
-      const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), ms);
-      try {
-        return await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
-      } finally {
-        clearTimeout(t);
-      }
-    }
-
-    async function checkSingleSiteForMovie(site, movieTitle) {
-      if (!site.path || !site.path.trim()) return false;
-      const targetUrl = buildSearchUrl(site, movieTitle);
-      try {
-        const res = await fetchWithTimeout(targetUrl, 4000);
-        const text = await res.text();
-        if (text.toLowerCase().includes(movieTitle.toLowerCase())) return true;
-      } catch (e) {
-        try {
-          const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`;
-          const res2 = await fetchWithTimeout(proxyUrl, 4500);
-          const data = await res2.json();
-          const content = (data && data.contents ? data.contents : '').toLowerCase();
-          if (content.includes(movieTitle.toLowerCase())) return true;
-        } catch (e2) {}
-      }
-      return false;
-    }
-
-    async function checkAllMovieAlerts() {
-      if (alertCheckBusy) return;
-      const alerts = getSiteAlerts();
-      const pendingAlerts = alerts.filter(a => !a.notified);
-      if (!pendingAlerts.length) return;
-
-      alertCheckBusy = true;
-      try {
-        for (const alert of pendingAlerts) {
-          const title = alert.title;
-          const foundSites = [];
-
-          let tmdbFound = false;
-          try {
-            const tmdbRes = await fetchWithTimeout(
-              `${TMDB_BASE}/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(title)}&t=${Date.now()}`,
-              4500
-            );
-            const tmdbData = await tmdbRes.json();
-            if (tmdbData.results && tmdbData.results.some(r => {
-              const t = (r.title || r.name || '').toLowerCase();
-              return t.includes(title.toLowerCase());
-            })) {
-              tmdbFound = true;
-            }
-          } catch (e) {}
-
-          const directSites = sites.filter(s => s.path && s.path.trim() !== '');
-          for (let i = 0; i < directSites.length; i += 4) {
-            const batch = directSites.slice(i, i + 4);
-            const results = await Promise.all(
-              batch.map(s => checkSingleSiteForMovie(s, title).then(ok => ({ site: s, ok })).catch(() => ({ site: s, ok: false })))
-            );
-            results.forEach(r => {
-              if (r.ok && !foundSites.includes(r.site.name)) {
-                foundSites.push(r.site.name);
-              }
-            });
-            if (foundSites.length >= 3) break;
-          }
-
-          if (foundSites.length > 0 || tmdbFound) {
-            let sitesLabel = '';
-            if (foundSites.length > 0) {
-              sitesLabel = foundSites.slice(0, 3).join(', ');
-            } else {
-              sitesLabel = activeSite ? activeSite.name : 'All Sites';
-            }
-
-            alert.notified = true;
-            alert.foundSites = foundSites.length > 0 ? foundSites : [sitesLabel];
-
-            const notifTitle = `🎬 "${title}" Uploaded on ${sitesLabel}!`;
-            const notifBody = foundSites.length > 0
-              ? `Available now on: ${foundSites.join(', ')}. Tap to search all sites.`
-              : `"${title}" is now released/trending across connected sites. Tap to search.`;
-
-            fireBrowserNotification(notifTitle, notifBody);
-            showToast(notifTitle);
-          }
-        }
-        saveSiteAlerts(alerts);
-      } finally {
-        alertCheckBusy = false;
-      }
-    }
-
-    function startAlertPolling() {
-      if (window._alertPollTimer) clearInterval(window._alertPollTimer);
-      window._alertPollTimer = setInterval(() => {
-        checkAllMovieAlerts();
-      }, 60000);
-    }
-
-    /* SEARCH HISTORY (MANUAL TOGGLE) */
+    /* SEARCH HISTORY WITH HOLD-TO-DELETE */
     function getSearchHistory() {
       try {
         return JSON.parse(localStorage.getItem('search_history') || '[]');
@@ -1826,6 +1939,13 @@
       localStorage.removeItem('search_history');
       renderSearchHistory();
       showToast('Search history cleared');
+    }
+
+    function deleteSingleHistory(q) {
+      let hist = getSearchHistory().filter(x => x.toLowerCase() !== q.toLowerCase());
+      localStorage.setItem('search_history', JSON.stringify(hist));
+      renderSearchHistory();
+      showToast(`🗑️ "${q}" removed`);
     }
 
     function toggleHistory() {
@@ -1857,14 +1977,17 @@
         const safeQ = q.replace(/"/g, '&quot;');
         const encQ = encodePayload({ q });
         return `
-          <div class="history-chip" onclick="pickHistoryItem('${encQ}')">
+          <div class="history-chip" data-q="${safeQ}" onclick="handleHistoryClick('${encQ}')">
             <span class="h-q">🕘 ${safeQ}</span>
-            <span class="h-go">Search ›</span>
+            <span class="h-go">Hold to delete</span>
           </div>`;
       }).join('');
+
+      bindHistoryLongPress();
     }
 
-    function pickHistoryItem(payload) {
+    function handleHistoryClick(payload) {
+      if (suppressHistoryClick) return;
       try {
         const data = JSON.parse(decodeURIComponent(payload));
         document.getElementById('search-input').value = data.q;
@@ -1873,6 +1996,59 @@
         document.getElementById('history-panel').classList.remove('open');
         executeSearch();
       } catch (e) {}
+    }
+
+    function bindHistoryLongPress() {
+      const chips = document.querySelectorAll('.history-chip');
+      chips.forEach(el => {
+        let timer = null;
+        let startX = 0, startY = 0;
+
+        const startHold = (x, y) => {
+          startX = x; startY = y;
+          el.classList.add('holding');
+          timer = setTimeout(() => {
+            suppressHistoryClick = true;
+            el.classList.remove('holding');
+            if (navigator.vibrate) navigator.vibrate(35);
+            deleteSingleHistory(el.dataset.q || '');
+            setTimeout(() => { suppressHistoryClick = false; }, 350);
+          }, 650);
+        };
+
+        const cancelHold = () => {
+          clearTimeout(timer);
+          el.classList.remove('holding');
+        };
+
+        el.addEventListener('touchstart', e => {
+          if (e.touches.length !== 1) return;
+          startHold(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+
+        el.addEventListener('touchmove', e => {
+          if (!e.touches.length) return;
+          const dx = Math.abs(e.touches[0].clientX - startX);
+          const dy = Math.abs(e.touches[0].clientY - startY);
+          if (dx > 10 || dy > 10) cancelHold();
+        }, { passive: true });
+
+        el.addEventListener('touchend', () => cancelHold(), { passive: true });
+        el.addEventListener('touchcancel', () => cancelHold(), { passive: true });
+
+        el.addEventListener('mousedown', e => {
+          if (e.button !== 0) return;
+          startHold(e.clientX, e.clientY);
+        });
+        el.addEventListener('mousemove', e => {
+          const dx = Math.abs(e.clientX - startX);
+          const dy = Math.abs(e.clientY - startY);
+          if (dx > 10 || dy > 10) cancelHold();
+        });
+        el.addEventListener('mouseup', () => cancelHold());
+        el.addEventListener('mouseleave', () => cancelHold());
+        el.addEventListener('contextmenu', e => e.preventDefault());
+      });
     }
 
     /* NAV */
@@ -2025,9 +2201,8 @@
       if (viewName === 'saved') loadSaved();
       if (viewName === 'search') renderSearchHistory();
       if (viewName === 'settings') {
-        updateAlertsSettingsCount();
         updateLastUpdatedText();
-        renderAlertList();
+        renderThemeGrid();
       }
       if (viewName === 'home') {
         setTimeout(() => window.scrollTo({ top: homeScrollY, behavior: 'instant' }), 10);
@@ -2036,21 +2211,36 @@
       }
     }
 
-    /* SAVED VIEW WITH HOLD-TO-DELETE */
     function loadSaved() {
       const saved = JSON.parse(localStorage.getItem('saved_movies') || '[]');
       const box = document.getElementById('saved-items');
+      const filterInput = document.getElementById('saved-search-input');
+      const q = (filterInput ? filterInput.value : '').trim().toLowerCase();
+
+      const filtered = q ? saved.filter(m => m.title.toLowerCase().includes(q)) : saved;
+
       if (saved.length === 0) {
         box.innerHTML = '<p style="color:var(--text-muted); text-align:center; margin-top:40px;">No saved movies yet.</p>';
         return;
       }
-      box.innerHTML = saved.map((m, idx) => {
+
+      if (filtered.length === 0) {
+        box.innerHTML = '<p style="color:var(--text-muted); text-align:center; margin-top:40px;">No matching saved movie.</p>';
+        return;
+      }
+
+      box.innerHTML = filtered.map((m) => {
+        const realIdx = saved.findIndex(x => x.title === m.title);
         const payload = encodePayload(m);
         const safeTitle = m.title.replace(/"/g, '&quot;');
+        const thumb = m.img || 'https://via.placeholder.com/100x140/15151a/fff?text=🎬';
         return `
-          <div class="saved-item tap" data-idx="${idx}" data-title="${safeTitle}" onclick="handleSavedClick('${payload}')">
-            <strong>${safeTitle}</strong>
-            <span>Tap to open • Hold to delete</span>
+          <div class="saved-item tap" data-idx="${realIdx}" onclick="handleSavedClick('${payload}')">
+            <img class="saved-thumb" src="${thumb}" onerror="this.style.display='none'">
+            <div class="saved-info">
+              <strong>${safeTitle}</strong>
+              <span>Tap to open • Hold to delete</span>
+            </div>
           </div>`;
       }).join('');
 
@@ -2125,6 +2315,7 @@
       showToast(`🗑️ "${removed.title}" deleted`);
     }
 
+    /* SEARCH & FILTER PILLS */
     function handleEnterSearch(e) { if (e.key === 'Enter') executeSearch(); }
 
     function isGibberish(str) {
@@ -2144,13 +2335,38 @@
       const clickAttr = isManual ? `onclick="navigator.clipboard.writeText('${safeQ}'); showToast('Name copied!');"` : '';
 
       return `
-        <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item themed reveal tap" style="${styleVars}" ${clickAttr}>
+        <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item themed reveal tap" data-type="${isManual ? 'manual' : 'direct'}" style="${styleVars}" ${clickAttr}>
           <div class="result-head">
             <span class="site-badge" style="background: linear-gradient(135deg, ${t.c1}, ${t.c2});">${badge}</span>
             <strong>${icon} ${site.name}</strong>
           </div>
           <span>${subText}</span>
         </a>`;
+    }
+
+    function setSearchFilter(filter) {
+      currentSearchFilter = filter;
+      document.querySelectorAll('#search-filter-pills .filter-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.filter === filter);
+      });
+      applySearchFilterVisibility();
+    }
+
+    function applySearchFilterVisibility() {
+      const directWrap = document.getElementById('res-direct');
+      const copyWrap = document.getElementById('res-copy');
+      const divider = document.getElementById('search-divider');
+
+      document.querySelectorAll('#res-direct .result-item').forEach(el => {
+        el.style.display = (currentSearchFilter === 'all' || currentSearchFilter === 'direct') ? 'block' : 'none';
+      });
+      document.querySelectorAll('#res-copy .result-item').forEach(el => {
+        el.style.display = (currentSearchFilter === 'all' || currentSearchFilter === 'manual') ? 'block' : 'none';
+      });
+
+      const directVisible = currentSearchFilter === 'all' || currentSearchFilter === 'direct';
+      const copyVisible = currentSearchFilter === 'all' || currentSearchFilter === 'manual';
+      divider.style.display = (directVisible && copyVisible && directWrap.children.length && copyWrap.children.length) ? 'block' : 'none';
     }
 
     function executeSearch() {
@@ -2162,6 +2378,7 @@
         document.getElementById('res-direct').innerHTML = '';
         document.getElementById('res-copy').innerHTML = '';
         document.getElementById('search-divider').style.display = 'none';
+        document.getElementById('search-filter-pills').style.display = 'none';
         return;
       }
 
@@ -2170,6 +2387,7 @@
       const resDirect = document.getElementById('res-direct');
       const resCopy = document.getElementById('res-copy');
       const divider = document.getElementById('search-divider');
+      const pills = document.getElementById('search-filter-pills');
       
       resDirect.innerHTML = ''; resCopy.innerHTML = ''; divider.style.display = 'none';
       document.getElementById('search-status').innerText = `Scanning ${sites.length} sites...`;
@@ -2188,7 +2406,13 @@
         }
       });
 
-      if (directCount > 0 && copyCount > 0) divider.style.display = 'block';
+      if (directCount > 0 && copyCount > 0) {
+        pills.style.display = 'flex';
+        divider.style.display = 'block';
+      } else {
+        pills.style.display = 'none';
+      }
+      applySearchFilterVisibility();
       document.getElementById('search-status').innerText = `Found on ${directCount + copyCount} sites.`;
     }
 
