@@ -184,6 +184,24 @@
     .card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.35s ease; }
     .card p { width: var(--card-w); max-width: var(--card-w); display: block; font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #e2e2ea; line-height: 1.35; }
 
+    /* REAL QUALITY BADGE ON HOME CARD */
+    .card-q-badge {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      padding: 3px 7px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ff2a55, #ff5e62);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+      z-index: 2;
+    }
+
     /* SKELETON */
     .sk-card { flex: 0 0 var(--card-w); width: var(--card-w); }
     .sk-img { width: var(--card-w); height: 194px; border-radius: 18px; background: linear-gradient(90deg, #14141a 25%, #22222c 50%, #14141a 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; margin-bottom: 8px; }
@@ -706,7 +724,7 @@
     }
     .theme-name { font-size: 12px; font-weight: 700; color: #e2e2ea; }
 
-    /* ================= SEE ALL FILTER VIEW (VERTICAL SCROLL + COLLAPSIBLE SHUTTER) ================= */
+    /* ================= SEE ALL FILTER VIEW ================= */
     .seeall-view {
       position: fixed;
       inset: 0;
@@ -752,7 +770,6 @@
       flex: 1;
     }
 
-    /* Collapsible Filter Shutter */
     .seeall-filter-shutter {
       margin: 10px 20px 4px;
       flex-shrink: 0;
@@ -844,7 +861,7 @@
       box-shadow: 0 5px 14px rgba(122,0,255,0.32);
     }
 
-    /* PURE VERTICAL SCROLLING 2-COLUMN GRID (CloudStream / CineTV Style) */
+    /* PURE VERTICAL SCROLLING 2-COLUMN GRID */
     .seeall-scroll {
       flex: 1;
       overflow-y: auto;
@@ -889,9 +906,8 @@
       left: 8px;
       padding: 3px 8px;
       border-radius: 8px;
-      background: rgba(8, 8, 12, 0.82);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.22);
+      background: linear-gradient(135deg, #ff2a55, #ff5e62);
+      border: 1px solid rgba(255,255,255,0.32);
       font-family: 'Syne', sans-serif;
       font-size: 10px;
       font-weight: 800;
@@ -904,12 +920,12 @@
       right: 8px;
       padding: 3px 7px;
       border-radius: 8px;
-      background: rgba(122, 0, 255, 0.78);
+      background: rgba(10, 10, 18, 0.85);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.28);
+      border: 1px solid rgba(255,255,255,0.24);
       font-size: 10px;
       font-weight: 800;
-      color: #fff;
+      color: #ffd700;
       z-index: 2;
     }
     .seeall-card p {
@@ -1097,7 +1113,7 @@
       </div>
       <div class="result-item">
         <strong>App Version</strong>
-        <span>v6.6 (19 Sites + Vertical See All + Smart Category Filter)</span>
+        <span>v6.7 (Real Site Quality + MwsGuy Fixed)</span>
         <div style="margin-top:10px;">
           <button class="setting-btn tap" onclick="manualCheckUpdate()">✨ Check App Update</button>
         </div>
@@ -1154,7 +1170,7 @@
       
       <div class="action-row">
         <div class="action-btn tap" onclick="searchFromDetail()">
-          <div class="action-icon">🔍</div><span>Search</span>
+          <div class="action-icon">🔍</div><span>Search All</span>
         </div>
         <div class="action-btn tap" onclick="saveCurrentMovie()">
           <div class="action-icon">🔖</div><span>Save</span>
@@ -1197,7 +1213,7 @@
     const TMDB_BASE = 'https://api.themoviedb.org/3';
     const IMG_BASE = 'https://image.tmdb.org/t/p/w500';
     const BG_BASE = 'https://image.tmdb.org/t/p/original';
-    const APP_VERSION = '6.6';
+    const APP_VERSION = '6.7';
 
     const defaultSites = [
       { name: "MovieLinkBD", base: "https://jqke4b.movielinkbd.cx", path: "/search?q=", type: "wp", cat: "bengali" },
@@ -1207,7 +1223,7 @@
       { name: "Cinevood", base: "https://new3.cinevood.plus", path: "/search.html?q=", type: "wp", cat: "new" },
       { name: "HDPlay4u", base: "https://hdplay4u.tv", path: "/?q=", type: "wp", cat: "action" },
       { name: "CinoTV", base: "https://www.cinotv.online", path: "/#/search/", type: "ott", cat: "trending" },
-      { name: "MwsGuy", base: "https://v4-mwsguy.blogspot.com", path: "/p/search.html#", type: "wp", cat: "series" },
+      { name: "MwsGuy", base: "https://v4-mwsguy.blogspot.com", path: "/search?q=", type: "wp", cat: "series" },
       { name: "HiStream", base: "https://histream.lol", path: "/search?q=", type: "ott", cat: "histream" },
       { name: "Ghostflix", base: "https://ghostflix.st", path: "/browse?q=", type: "ott", cat: "action" },
       { name: "Chillflix", base: "https://www.chillflix.lol", path: "/search?q=", type: "ott", cat: "trending" },
@@ -1250,7 +1266,6 @@
       gold:   { name: 'Sunset Gold',    a1: '#ff8a00', a2: '#e52e71', b1: '#e52e71', b2: '#ff8a00' }
     };
 
-    /* ADVANCED FILTER DATA (MOVIEBOX / CINETV STYLE) */
     const FILTER_TYPES = [
       { key: 'all',     name: 'All Types' },
       { key: 'movies',  name: 'Movies' },
@@ -1341,7 +1356,9 @@
     let currentSearchFilter = 'all';
     let currentTheme = 'violet';
 
-    /* SEE ALL STATE */
+    /* REAL SITE QUALITY MAP (from RSS feed titles) */
+    let siteQualityMap = {};
+
     let seeAllBaseType = 'movies';
     let seeAllPage = 1;
     let seeAllLoading = false;
@@ -1606,7 +1623,70 @@
 
       closeDrawer(); 
       renderProviders();
+      siteQualityMap = {};
+      loadSiteRealQualities(activeSite);
       loadDynamicData(activeSite.cat || 'trending');
+    }
+
+    /* ================= REAL QUALITY FETCH FROM SITE RSS ================= */
+    function normalizeTitleKey(str) {
+      return (str || '').toLowerCase()
+        .replace(/\[.*?\]|\(.*?\)/g, ' ')
+        .replace(/download|full movie|hindi|dubbed|movie|series|web series|season|episode|part|20\d\d|4k|2160p|1080p|720p|480p|cam|hdcam|hd|fhd|bluray|webrip|dd5\.1|dual audio/g, ' ')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+    }
+
+    function extractQualityFromTitle(title) {
+      const t = (title || '').toLowerCase();
+      if (/(4k|2160p|uhd)/.test(t)) return '4K';
+      if (/(2k|1440p)/.test(t)) return '2K';
+      if (/(fhd|1080p)/.test(t)) return 'FHD';
+      if (/(hdcam|camrip|\bcam\b|predvd|hq)/.test(t)) return 'CAM';
+      if (/(720p|\bhd\b)/.test(t)) return 'HD';
+      if (/(480p|\bsd\b|webrip)/.test(t)) return 'WEB';
+      return null;
+    }
+
+    function loadSiteRealQualities(site) {
+      if (!site || !site.base) return;
+      const feedUrl = site.base.replace(/\/+$/, '') + '/feed/';
+      const proxyUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}&count=30`;
+
+      fetch(proxyUrl, { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data || !Array.isArray(data.items)) return;
+          const map = {};
+          data.items.forEach(item => {
+            const rawTitle = item.title || '';
+            const q = extractQualityFromTitle(rawTitle);
+            if (!q) return;
+            const key = normalizeTitleKey(rawTitle);
+            if (key.length > 2) map[key] = q;
+          });
+          siteQualityMap = map;
+          // Re-render cards with real qualities if available
+          const currentCat = activeSite.cat || 'trending';
+          loadDynamicData(currentCat, true);
+        })
+        .catch(() => {});
+    }
+
+    function getRealQualityForTitle(title) {
+      if (!title || Object.keys(siteQualityMap).length === 0) return null;
+      const key = normalizeTitleKey(title);
+      if (!key) return null;
+
+      if (siteQualityMap[key]) return siteQualityMap[key];
+
+      // Fuzzy partial match
+      for (const k in siteQualityMap) {
+        if (k.includes(key) || key.includes(k)) {
+          return siteQualityMap[k];
+        }
+      }
+      return null;
     }
 
     function getTodayStr() {
@@ -1743,17 +1823,6 @@
       return { title, img: poster, backdrop, rating, year };
     }
 
-    function getQualityBadge(raw, idx) {
-      const orig = (raw.original_language || '').toLowerCase();
-      const pop = raw.popularity || 0;
-      const year = (raw.release_date || raw.first_air_date || '').slice(0, 4);
-      if (raw.first_air_date || raw.name) return 'Web';
-      if (year >= '2025') return 'CamHD';
-      if (pop > 400 || idx % 3 === 0) return '4K';
-      if (idx % 2 === 0) return 'HD';
-      return '4K';
-    }
-
     function renderHomeUI(recent, movies, series) {
       if(!recent || recent.length === 0) return;
       
@@ -1769,9 +1838,14 @@
       const createCard = (item, idx) => {
         const safeTitle = item.title.replace(/"/g, '&quot;');
         const payload = encodePayload({title: item.title, img: item.img});
+        const realQ = getRealQualityForTitle(item.title);
+        const qHtml = realQ ? `<span class="card-q-badge">${realQ}</span>` : '';
         return `
         <div class="card tap" style="animation-delay:${Math.min(idx * 35, 280)}ms" onclick="openSheet('${payload}')">
-          <div class="card-img-wrap"><img src="${item.img}" loading="lazy" onerror="this.src='https://via.placeholder.com/300x450/15151a/fff?text=No+Image'"></div>
+          <div class="card-img-wrap">
+            ${qHtml}
+            <img src="${item.img}" loading="lazy" onerror="this.src='https://via.placeholder.com/300x450/15151a/fff?text=No+Image'">
+          </div>
           <p title="${safeTitle}">${item.title}</p>
         </div>`;
       };
@@ -1900,17 +1974,14 @@
     }
 
     function resolveSeeAllMediaType() {
-      // Explicit Type filter overrides
       if (activeFilters.type === 'movies') return 'movie';
       if (activeFilters.type === 'series') return 'tv';
       if (activeFilters.type === 'reality') return 'tv';
       if (activeFilters.type === 'anime') return 'tv';
 
-      // If genre selected is TV-only (Reality / Talk)
       const g = FILTER_GENRES.find(x => x.key === activeFilters.genre);
       if (g && g.movie === null && g.tv !== null) return 'tv';
 
-      // Base type fallback
       if (seeAllBaseType === 'series') return 'tv';
       return 'movie';
     }
@@ -1924,7 +1995,6 @@
       const params = [`api_key=${TMDB_API_KEY}`, `page=${page}`, `t=${cb}`];
       let base = `${TMDB_BASE}/discover/${isTV ? 'tv' : 'movie'}`;
 
-      // 1) Type Logic
       if (activeFilters.type === 'reality' || activeFilters.genre === 'reality') {
         params.push('with_genres=10764');
         params.push('sort_by=popularity.desc');
@@ -1933,7 +2003,6 @@
         params.push('with_original_language=ja');
         params.push('sort_by=popularity.desc');
       } else {
-        // Sort
         if (seeAllBaseType === 'recent' && activeFilters.type === 'all' && activeFilters.year === 'all') {
           params.push(isTV ? 'sort_by=first_air_date.desc' : 'sort_by=primary_release_date.desc');
           params.push(isTV ? `first_air_date.lte=${today}` : `primary_release_date.lte=${today}`);
@@ -1941,7 +2010,6 @@
           params.push('sort_by=popularity.desc');
         }
 
-        // Genre
         const g = FILTER_GENRES.find(x => x.key === activeFilters.genre);
         if (g && activeFilters.genre !== 'all' && activeFilters.genre !== 'reality' && activeFilters.genre !== 'talk') {
           const gid = isTV ? g.tv : g.movie;
@@ -1949,13 +2017,11 @@
         }
       }
 
-      // 2) Industry / Language
       const ind = FILTER_INDUSTRIES.find(x => x.key === activeFilters.industry);
       if (ind && ind.lang) {
         params.push(`with_original_language=${ind.lang}`);
       }
 
-      // 3) Year
       if (activeFilters.year !== 'all') {
         const y = activeFilters.year;
         if (y === '2010s') {
@@ -1969,7 +2035,6 @@
         }
       }
 
-      // 4) Rating
       const rate = FILTER_RATINGS.find(x => x.key === activeFilters.rating);
       if (rate && rate.val) {
         params.push(`vote_average.gte=${rate.val}`);
@@ -2018,12 +2083,13 @@
             const item = normalizeItem(raw);
             const safeTitle = item.title.replace(/"/g, '&quot;');
             const payload = encodePayload({ title: item.title, img: item.img });
-            const qBadge = getQualityBadge(raw, i);
+            const realQ = getRealQualityForTitle(item.title);
+            const qHtml = realQ ? `<span class="seeall-badge-tl">${realQ}</span>` : '';
             const ratingHtml = item.rating ? `<span class="seeall-badge-tr">★ ${item.rating}</span>` : '';
             return `
               <div class="seeall-card tap" style="animation-delay:${Math.min(i * 28, 260)}ms" onclick="openSheet('${payload}')">
                 <div class="seeall-img-wrap">
-                  <span class="seeall-badge-tl">${qBadge}</span>
+                  ${qHtml}
                   ${ratingHtml}
                   <img src="${item.img}" loading="lazy" onerror="this.src='https://via.placeholder.com/300x450/15151a/fff?text=No+Image'">
                 </div>
@@ -2088,7 +2154,7 @@
       }
     }
 
-    /* FIXED SEARCH URL BUILDER (CineTV / MwsGuy clean encoding) */
+    /* FIXED SEARCH URL BUILDER */
     function buildSearchUrl(site, query) {
       let base = site.base.replace(/\/+$/, '');
       if (!site.path || site.path.trim() === '') return base + '/';
@@ -2096,9 +2162,8 @@
       const isHashSite = site.path.includes('#');
       let encodedQ;
       if (isHashSite) {
-        // Clean punctuation like ':' or '•' which breaks MwsGuy/CinoTV hash search
         const cleaned = query.replace(/[:•|/\\?&=#%]+/g, ' ').replace(/\s+/g, ' ').trim();
-        encodedQ = encodeURIComponent(cleaned); // uses %20 for spaces
+        encodedQ = encodeURIComponent(cleaned);
       } else {
         encodedQ = encodeURIComponent(query).replace(/%20/g, '+');
       }
