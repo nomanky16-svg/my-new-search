@@ -1,29 +1,45 @@
-const CACHE_NAME = 'nk-flix-v3';
-const ASSETS = ['/', '/index.html', '/domains.json', '/manifest.json'];
+// NK Flix Service Worker v6.9
+const CACHE_NAME = 'nk-flix-v6.9';
+const ASSETS = ['./', './index.html', './domains.json', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
+  e.waitUntil(
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(ASSETS.map((a) => cache.add(a).catch(() => {})))
+    )
+  );
 });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
-      );
-    })
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  const url = new URL(req.url);
+
+  // Sirf same-site GET files (TMDB API, fonts, images, POST ko nahi chhedna)
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+
+  // ?t=123 jaise cache-bust params ko hatao, warna cache bharta rahega
+  const key = new Request(url.origin + url.pathname);
+
   e.respondWith(
-    fetch(e.request)
+    fetch(req)
       .then((res) => {
-        const resClone = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(e.request, resClone));
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(key, copy));
+        }
         return res;
       })
-      .catch(() => caches.match(e.request))
+      .catch(() =>
+        caches.match(key).then((r) => r || caches.match('./index.html'))
+      )
   );
 });
