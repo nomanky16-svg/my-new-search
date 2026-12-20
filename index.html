@@ -238,6 +238,57 @@
     .load-more-btn { width: 100%; margin-top: 18px; padding: 15px; border-radius: 18px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #fff; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14.5px; cursor: pointer; transition: 0.2s; }
     .load-more-btn:active { transform: scale(0.97); }
     .seeall-empty { text-align: center; padding: 50px 20px; color: var(--text-muted); font-size: 14px; grid-column: 1 / -1; }
+  
+/* NK Flix v7.0 - Liquid Glass upgrade layer (index.html ka logic nahi chhedta) */
+:root{--nk-spec:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 24px rgba(255,255,255,.05)}
+.nk-i{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.16em;flex-shrink:0}
+.nk-w{display:inline-flex;align-items:center;gap:.45em}
+.icon-btn .nk-i{width:22px;height:22px}.nav-item .nk-i{width:23px;height:23px}.action-icon .nk-i{width:25px;height:25px}
+.nav-item i{display:flex}.nav-item.active .nk-i{filter:drop-shadow(0 0 8px rgba(255,255,255,.65));transform:translateY(-1px)}
+.nk-i{transition:transform .3s cubic-bezier(.22,1.3,.36,1)}
+.glass,.result-item,.saved-item,.history-inner,.seeall-shutter-bar,.history-toggle,.theme-swatch,.setting-btn,.filter-chip,.filter-pill,.seeall-back{-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(190%) brightness(1.07);backdrop-filter:blur(var(--glass-blur)) saturate(190%) brightness(1.07);box-shadow:0 10px 28px rgba(0,0,0,.42),var(--nk-spec)}
+.bottom-nav{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 60%),var(--nav-bg);border:1px solid rgba(255,255,255,.24);box-shadow:0 20px 46px rgba(0,0,0,.7),var(--nk-spec)}
+.bottom-nav::before{content:'';position:absolute;top:1px;left:22px;right:22px;height:40%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent);pointer-events:none;z-index:1}
+.card-img-wrap,.seeall-img-wrap{box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+.card-img-wrap::after,.seeall-img-wrap::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.16),transparent 32%);pointer-events:none}
+.nk-q{position:absolute;top:8px;left:8px;z-index:3;padding:3px 8px;border-radius:9px;font:800 10px 'Syne',sans-serif;letter-spacing:.3px;color:#fff;background:rgba(14,12,24,.62);-webkit-backdrop-filter:blur(12px) saturate(200%);backdrop-filter:blur(12px) saturate(200%);border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 12px rgba(0,0,0,.45);animation:cardReveal .35s both}
+.drawer{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(10,10,16,.9) 45%);-webkit-backdrop-filter:blur(40px) saturate(190%);backdrop-filter:blur(40px) saturate(190%);box-shadow:inset -1px 0 0 rgba(255,255,255,.18)}
+.prov-item{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--nk-spec)}
+.prov-item.nk-bad .prov-icon,.prov-item.nk-bad div:nth-child(2){color:#ff6b86}
+.nk-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0;margin-left:auto}
+.nk-dot.bad{background:#ff3b5c;box-shadow:0 0 10px #ff3b5c}.nk-dot.ok{background:#35e08b;box-shadow:0 0 9px #35e08b}.nk-dot.wait{background:#777}
+/* detail sheet */
+.bottom-sheet{background:#07070a}
+.bottom-sheet::before{content:'';position:absolute;inset:0;background:var(--nk-bg) center/cover;filter:blur(46px) saturate(1.7) brightness(.55);transform:scale(1.4);z-index:0}
+.bottom-sheet::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(7,7,10,.78) 55%);z-index:0;pointer-events:none}
+.bottom-sheet>*{position:relative;z-index:2}.sheet-back-btn{position:absolute}
+.detail-img{width:168px;height:248px;border-radius:26px;box-shadow:0 26px 50px rgba(0,0,0,.75),0 0 60px rgba(122,0,255,.28),inset 0 0 0 1px rgba(255,255,255,.2)}
+.detail-title{font-size:25px;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.detail-meta{display:table;margin:0 auto 22px;padding:6px 16px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--nk-spec);color:#efe6ff}
+.action-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.action-btn{padding:12px 4px 10px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);box-shadow:0 10px 24px rgba(0,0,0,.4),var(--nk-spec);font-size:11.5px}
+.action-icon{width:auto;height:auto;background:none;border:0;backdrop-filter:none;color:#fff}
+.action-icon.pop{animation:nkPop .5s cubic-bezier(.22,1.5,.36,1)}
+@keyframes nkPop{0%{transform:scale(1)}35%{transform:scale(1.45) rotate(-8deg)}100%{transform:scale(1)}}
+#nk-qnote{font-size:12px;font-weight:700;color:#bdf5d8;text-align:center;margin:-6px 0 12px}
+.quality-select{background-color:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22);box-shadow:var(--nk-spec);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.watch-btn-final{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.35);box-shadow:0 14px 34px rgba(122,0,255,.4),var(--nk-spec)}
+.watch-btn-final::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:nkShine 3.2s infinite}
+@keyframes nkShine{to{left:130%}}
+/* header search bar */
+#nk-sbar{position:fixed;top:calc(68px + env(safe-area-inset-top,0px));left:16px;right:16px;z-index:160;opacity:0;transform:translateY(-14px) scale(.97);pointer-events:none;transition:.32s cubic-bezier(.22,1.25,.36,1)}
+#nk-sbar.open{opacity:1;transform:none;pointer-events:all}
+.nk-sb{display:flex;align-items:center;gap:8px;padding:7px 7px 7px 16px;border-radius:22px;background:rgba(18,14,30,.72)}
+.nk-sb input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:15px;user-select:text;-webkit-user-select:text}
+.nk-sb button{width:40px;height:40px;border-radius:15px;border:1px solid rgba(255,255,255,.3);color:#fff;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent-1),var(--accent-2))}
+.nk-site{font:800 10.5px 'Syne',sans-serif;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);white-space:nowrap}
+/* settings status */
+.nk-row{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid rgba(255,255,255,.06);font-size:13.5px}
+.nk-row:last-child{border:0}.nk-row b{font-weight:600}.nk-row b.bad{color:#ff6b86}
+.nk-row em{margin-left:auto;font-style:normal;font-size:11.5px;color:var(--text-muted)}.nk-row b.bad~em{color:#ff6b86;font-weight:700}
+.nk-row .nk-dot{margin-left:0}
+.filter-chip.active,.filter-pill.active{box-shadow:0 6px 18px rgba(122,0,255,.4),var(--nk-spec)}
+
   </style>
 </head>
 <body>
@@ -350,7 +401,7 @@
       </div>
       <div class="result-item">
         <strong>App Version</strong>
-        <span>v6.9 (Speed + Update Reminder + SW Fix)</span>
+        <span>v7.0 (Liquid Glass + Smart Quality)</span>
         <div style="margin-top:10px;"><button class="setting-btn tap" onclick="manualCheckUpdate()">✨ Check App Update</button></div>
       </div>
     </div>
@@ -417,7 +468,7 @@
     const TMDB_BASE = 'https://api.themoviedb.org/3';
     const IMG_BASE = 'https://image.tmdb.org/t/p/w500';
     const BG_BASE = 'https://image.tmdb.org/t/p/w1280';
-    const APP_VERSION = '6.9';
+    const APP_VERSION = '7.0';
     const NO_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='450'><rect width='100%25' height='100%25' fill='%2315151a'/><text x='50%25' y='50%25' fill='%23666' font-size='20' text-anchor='middle' font-family='sans-serif'>No Image</text></svg>";
 
     const defaultSites = [
@@ -1190,103 +1241,4 @@
       applySearchFilterVisibility();
     }
     function applySearchFilterVisibility() {
-      const dOn = currentSearchFilter === 'all' || currentSearchFilter === 'direct';
-      const cOn = currentSearchFilter === 'all' || currentSearchFilter === 'manual';
-      document.querySelectorAll('#res-direct .result-item').forEach(el => el.style.display = dOn ? 'block' : 'none');
-      document.querySelectorAll('#res-copy .result-item').forEach(el => el.style.display = cOn ? 'block' : 'none');
-      $('search-divider').style.display = (dOn && cOn && $('res-direct').children.length && $('res-copy').children.length) ? 'block' : 'none';
-    }
-    function executeSearch() {
-      const q = $('search-input').value.trim(); if (!q) return;
-      if (isGibberish(q)) {
-        $('search-status').innerText = `❌ "${q}" is not a valid movie name.`;
-        $('res-direct').innerHTML = ''; $('res-copy').innerHTML = '';
-        $('search-divider').style.display = 'none'; $('search-filter-pills').style.display = 'none';
-        return;
-      }
-      saveSearchHistory(q);
-      let dHtml = '', cHtml = '', dN = 0, cN = 0;
-      sites.forEach((s, idx) => {
-        const url = buildSearchUrl(s, q);
-        if (s.path && s.path.trim()) { dN++; dHtml += buildThemedResultHTML(s, idx, url, q, false, Math.min(dN * 35, 350)); }
-        else { cN++; cHtml += buildThemedResultHTML(s, idx, url, q, true, Math.min(cN * 35, 350)); }
-      });
-      $('res-direct').innerHTML = dHtml; $('res-copy').innerHTML = cHtml;
-      $('search-filter-pills').style.display = (dN && cN) ? 'flex' : 'none';
-      applySearchFilterVisibility();
-      $('search-status').innerText = `Found on ${dN + cN} sites.`;
-    }
-    function searchFromDetail() {
-      if (!currentDetailMovie) return;
-      closeSheet(); switchView('search', true);
-      $('search-input').value = currentDetailMovie.title; executeSearch();
-    }
-  </script>
-
-  <script>
-  /* ===== 10-DIN UPDATE REMINDER ===== */
-  (function () {
-    const LAST_UPDATED = "2026-12-20";   // update ke baad Claude nayi date dega
-    const DAYS = 10;
-
-    // Claude har update ke saath ye list badhata rahega
-    const UPDATE_LIST = [
-      "v6.9: 10 din ka update reminder banner + Claude AI button (prompt auto copy + auto type)",
-      "v6.9: sw.js fix (relative paths, safe caching, cache v6.9) aur ab register bhi hota hai",
-      "v6.9: speed: preconnect, auto-refresh 5 min (sirf Home par), async images, home data cache, TMDB cache-bust hataya, search results ek saath render",
-      "v6.9: fixes: dead placeholder image hataya (inline fallback), search/saved text escape (XSS fix), manual copy click fix, Check App Update ab asli version check karta hai"
-    ];
-
-    const PROMPT =
-`Mera NK Flix search engine app (index.html, GitHub repo, files: index.html, sw.js, manifest.json, domains.json, icon.svg) update karna hai.
-
-Ab tak ke updates:
-${UPDATE_LIST.map((x, i) => (i + 1) + ". " + x).join("\n")}
-
-Is baar karna hai:
-1. Nayi websites add karo (agar mil jayein).
-2. Naye functions add karo, app ko smooth aur advance banao.
-3. App ko fast aur tez banao.
-4. Jo galtiyan main bataunga unhe sahi karo.
-
-Pehle mujhse index.html (aur zaroorat ho to sw.js) maango. Update ke baad poori "Update list" banao ki tumne kya-kya badla, aur LAST_UPDATED ki date aaj ki kar do.
-
-Meri extra requests: `;
-
-    const diff = (Date.now() - new Date(LAST_UPDATED + "T00:00:00").getTime()) / 86400000;
-    if (isNaN(diff) || diff < DAYS) return;
-
-    const bar = document.createElement("div");
-    bar.style.cssText =
-      "position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:450;" +
-      "display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:18px;" +
-      "background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:#fff;" +
-      "font:700 13px 'Syne',sans-serif;border:1px solid rgba(255,255,255,.35);box-shadow:0 12px 30px rgba(0,0,0,.6)";
-    bar.innerHTML = '<span style="flex:1">⏰ App update ka time ho gaya (' + Math.floor(diff) + ' din)</span>';
-
-    const upd = document.createElement("button");
-    upd.textContent = "Claude AI";
-    upd.style.cssText = "background:#fff;color:#000;border:0;border-radius:99px;padding:8px 14px;font:800 12.5px 'Syne',sans-serif";
-    upd.onclick = async function () {
-      try { await navigator.clipboard.writeText(PROMPT); }
-      catch (e) {
-        const t = document.createElement("textarea");
-        t.value = PROMPT; document.body.appendChild(t); t.select();
-        document.execCommand("copy"); t.remove();
-      }
-      if (typeof showToast === "function") showToast("Prompt copy ho gaya");
-      window.open("https://claude.ai/new?q=" + encodeURIComponent(PROMPT), "_blank");
-    };
-
-    const close = document.createElement("button");
-    close.textContent = "✕";
-    close.setAttribute("aria-label", "Close");
-    close.style.cssText = "background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:50%;width:30px;height:30px;font-size:15px";
-    close.onclick = function () { bar.remove(); };   // kuch save nahi hota, reload par wapas aayega
-
-    bar.append(upd, close);
-    document.body.appendChild(bar);
-  })();
-  </script>
-</body>
-</html>
+      const dOn = curren
