@@ -50,7 +50,7 @@
     .tap { transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1); }
     .tap:active { transform: scale(0.92); }
 
-    /* UPDATE BANNER (APP VERSION) */
+    /* UPDATE BANNER */
     .update-banner {
       position: fixed;
       top: -80px;
@@ -75,280 +75,90 @@
     }
     .update-banner.show { top: 16px; }
 
-    /* ================= 10-DAY NK AI PROMPT BANNER ================= */
-    .prompt-banner {
-      position: fixed;
-      top: 72px;
-      left: 14px;
-      right: 14px;
-      z-index: 410;
-      padding: 14px 16px;
-      border-radius: 22px;
-      background: rgba(16, 12, 28, 0.88);
-      backdrop-filter: blur(26px) saturate(190%);
-      -webkit-backdrop-filter: blur(26px) saturate(190%);
-      border: 1px solid rgba(255,255,255,0.22);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.18);
-      transform: translateY(-140px);
-      opacity: 0;
-      transition: transform 0.45s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 0.3s;
-      pointer-events: none;
-    }
-    .prompt-banner.show {
-      transform: translateY(0);
-      opacity: 1;
-      pointer-events: all;
-    }
-    .prompt-banner-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-    .prompt-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 12px;
-      color: #fff;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-    }
-    .prompt-banner-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 13.5px;
-      font-weight: 800;
-      color: #fff;
-    }
-    .prompt-banner-time {
-      font-size: 10.5px;
-      color: #9e9eb0;
-      margin-top: 1px;
-    }
-    .prompt-banner-msg {
-      font-size: 13px;
-      color: #d8d8e8;
-      line-height: 1.4;
-      margin-bottom: 12px;
-    }
-    .prompt-banner-actions {
-      display: flex;
-      gap: 9px;
-    }
-    .prompt-btn-update {
-      flex: 1;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
-      color: #fff;
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 12.5px;
-      border: 1px solid rgba(255,255,255,0.25);
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
-    }
-    .prompt-btn-close {
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.07);
-      color: #c8c8d8;
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      font-size: 12.5px;
-      border: 1px solid rgba(255,255,255,0.12);
-      cursor: pointer;
-    }
-
-    /* ================= NK AI CHAT SCREEN ================= */
-    .ai-chat-overlay {
+    /* ================= 10-DAY UPDATE REMINDER MODAL (v7.0) ================= */
+    .update-reminder-overlay {
       position: fixed;
       inset: 0;
-      z-index: 600;
-      background: linear-gradient(180deg, #0b0814 0%, #030305 100%);
-      display: flex;
-      flex-direction: column;
-      transform: translateY(100%);
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-    .ai-chat-overlay.open {
-      transform: translateY(0);
-      pointer-events: all;
-    }
-    .ai-chat-header {
-      display: flex;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 970;
+      display: none;
       align-items: center;
-      gap: 12px;
+      justify-content: center;
+      padding: 20px;
+    }
+    .update-reminder-overlay.active { display: flex; }
+    .update-reminder-card {
+      width: 100%;
+      max-width: 380px;
+      background: linear-gradient(180deg, #1a1024 0%, #0a0a10 100%);
+      border-radius: 28px;
+      padding: 28px 22px 22px;
+      border: 1px solid rgba(196,181,253,0.28);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.9), 0 0 32px rgba(122,0,255,0.35), inset 0 1px 0 rgba(255,255,255,0.14);
+      text-align: center;
+      animation: reminderPop 0.42s cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+    @keyframes reminderPop {
+      from { opacity: 0; transform: scale(0.86) translateY(22px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .update-reminder-icon {
+      font-size: 46px;
+      display: block;
+      margin-bottom: 12px;
+      animation: reminderBounce 1.8s infinite;
+    }
+    @keyframes reminderBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .update-reminder-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #fff;
+      letter-spacing: 0.3px;
+    }
+    .update-reminder-version {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #c4b5fd;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+    }
+    .update-reminder-desc {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #a1a1b5;
+      margin-bottom: 22px;
+    }
+    .update-reminder-btn {
+      width: 100%;
       padding: 16px 18px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      background: rgba(10, 8, 18, 0.9);
-      backdrop-filter: blur(20px);
-    }
-    .ai-chat-back {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .ai-chat-back svg { width: 18px; height: 18px; stroke: #fff; stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .ai-chat-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border-radius: 16px;
       font-family: 'Syne', sans-serif;
       font-weight: 800;
-      font-size: 13px;
-      color: #fff;
-    }
-    .ai-chat-info { flex: 1; }
-    .ai-chat-name {
-      font-family: 'Syne', sans-serif;
       font-size: 15px;
-      font-weight: 800;
-      color: #fff;
-    }
-    .ai-chat-status {
-      font-size: 11px;
-      color: #00f5a0;
-      font-weight: 600;
-    }
-    .ai-chat-badge {
-      font-family: 'Syne', sans-serif;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 99px;
-      background: rgba(122, 0, 255, 0.22);
-      border: 1px solid rgba(196, 113, 237, 0.45);
-      color: #e0c8ff;
-    }
-
-    .ai-chat-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 18px 16px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .ai-msg {
-      align-self: flex-start;
-      max-width: 88%;
-      padding: 13px 15px;
-      border-radius: 18px 18px 18px 6px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
-      font-size: 13.5px;
-      line-height: 1.45;
-      color: #e8e8f2;
-      animation: cardReveal 0.3s ease both;
-    }
-    .ai-msg strong { font-family: 'Syne', sans-serif; color: #fff; }
-    .ai-msg ul { margin: 8px 0 0 16px; padding: 0; }
-    .ai-msg li { margin-bottom: 5px; }
-    .user-msg {
-      align-self: flex-end;
-      max-width: 82%;
-      padding: 12px 15px;
-      border-radius: 18px 18px 6px 18px;
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      color: #fff;
-      font-size: 13.5px;
-      font-weight: 600;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
-      animation: cardReveal 0.3s ease both;
-    }
-    .ai-typing {
-      align-self: flex-start;
-      padding: 12px 16px;
-      border-radius: 18px 18px 18px 6px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      color: #b8b8c8;
-      font-size: 12.5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .typing-dots span {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent-1);
-      margin-right: 3px;
-      animation: bounceDot 1s infinite;
-    }
-    .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
-    .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
-    @keyframes bounceDot { 0%,80%,100% { transform: scale(0.6); opacity: 0.5; } 40% { transform: scale(1); opacity: 1; } }
-
-    .ai-chat-footer {
-      padding: 12px 14px 18px;
-      background: rgba(10, 8, 18, 0.95);
-      border-top: 1px solid rgba(255,255,255,0.08);
-      display: flex;
-      gap: 9px;
-      align-items: center;
-    }
-    .ai-chat-input {
-      flex: 1;
-      padding: 14px 16px;
-      border-radius: 99px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.14);
-      color: #fff;
-      font-size: 14px;
-      outline: none;
-    }
-    .ai-chat-input:focus { border-color: var(--accent-1); }
-    .ai-send-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
       border: none;
-      color: #fff;
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       cursor: pointer;
-      flex-shrink: 0;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      margin-bottom: 10px;
+      transition: transform 0.15s;
     }
-    .ai-send-btn:active { transform: scale(0.9); }
-    .ai-action-chip {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 9px 14px;
-      border-radius: 12px;
-      background: rgba(0, 245, 160, 0.14);
-      border: 1px solid rgba(0, 245, 160, 0.45);
-      color: #00f5a0;
-      font-family: 'Syne', sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      margin-right: 8px;
+    .update-reminder-btn:active { transform: scale(0.96); }
+    .update-reminder-btn.primary {
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(122, 0, 255, 0.45);
+    }
+    .update-reminder-btn.secondary {
+      background: rgba(255,255,255,0.06);
+      color: #a1a1b5;
+      border: 1px solid rgba(255,255,255,0.14);
+      margin-bottom: 0;
     }
 
     /* PULL TO REFRESH */
@@ -475,7 +285,7 @@
     .sk-line { width: 80%; height: 13px; border-radius: 6px; background: linear-gradient(90deg, #14141a 25%, #22222c 50%, #14141a 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-    /* ================= LIQUID GLASS BOTTOM NAV ================= */
+    /* LIQUID GLASS BOTTOM NAV */
     .bottom-nav {
       position: fixed;
       bottom: 22px;
@@ -630,7 +440,6 @@
     .bottom-sheet { position: fixed; bottom: 0; left: 0; right: 0; height: 88vh; background: linear-gradient(180deg, #121218 0%, #07070a 100%); border-radius: 35px 35px 0 0; z-index: 350; transition: transform 0.4s cubic-bezier(0.2, 0.85, 0.2, 1); display: flex; flex-direction: column; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.16); transform: translateY(100%); box-shadow: 0 -20px 50px rgba(0,0,0,0.8); }
     .bottom-sheet.open { transform: translateY(0); }
 
-    /* SLEEK LIQUID BACK BUTTON */
     .sheet-back-btn {
       position: absolute;
       top: 18px;
@@ -707,7 +516,7 @@
       box-shadow: 0 6px 16px rgba(122,0,255,0.3);
     }
 
-    /* SEARCH HISTORY MANUAL TOGGLE BAR */
+    /* SEARCH HISTORY TOGGLE */
     .history-toggle {
       margin-top: 12px;
       height: 46px;
@@ -796,7 +605,7 @@
     .history-chip .h-go { color: var(--text-muted); font-size: 11.5px; flex-shrink: 0; }
     .history-empty { text-align: center; padding: 14px 8px; font-size: 12.5px; color: var(--text-muted); }
 
-    /* COLORFUL LIQUID GLASS SEARCH RESULT CARDS */
+    /* SEARCH RESULT CARDS */
     .result-item {
       position: relative;
       background: rgba(255,255,255,0.055);
@@ -814,11 +623,9 @@
       overflow: hidden;
     }
     .result-item:active { transform: scale(0.98); }
-
     .result-item.reveal {
       animation: cardReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-
     .result-item.themed {
       background:
         radial-gradient(circle at 14% 22%, var(--c1-glow) 0%, transparent 56%),
@@ -948,7 +755,6 @@
     }
     .setting-btn:active { transform: scale(0.94); }
 
-    /* THEME SWATCHES + COMPACT MORE SHUTTER */
     .theme-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -980,7 +786,6 @@
     }
     .theme-name { font-size: 11.5px; font-weight: 700; color: #e2e2ea; line-height: 1.15; }
 
-    /* COMPACT RIGHT-ALIGNED SHUTTER FOR 12 EXTRA THEMES */
     .theme-more-shutter-wrap {
       display: flex;
       justify-content: flex-end;
@@ -1052,7 +857,7 @@
       font-size: 11px;
     }
 
-    /* ================= SEE ALL FILTER VIEW ================= */
+    /* SEE ALL FILTER VIEW */
     .seeall-view {
       position: fixed;
       inset: 0;
@@ -1189,7 +994,6 @@
       box-shadow: 0 5px 14px rgba(122,0,255,0.32);
     }
 
-    /* PURE VERTICAL SCROLLING 2-COLUMN GRID */
     .seeall-scroll {
       flex: 1;
       overflow-y: auto;
@@ -1287,49 +1091,21 @@
     <div class="blob blob-2"></div>
   </div>
 
-  <!-- UPDATE BANNER (APP VERSION) -->
+  <!-- UPDATE BANNER -->
   <div class="update-banner" id="update-banner" onclick="applyAppUpdate()">
     <span>✨ New Update Available — Tap to Reload</span>
     <span>↻</span>
   </div>
 
-  <!-- 10-DAY NK AI PROMPT BANNER -->
-  <div class="prompt-banner" id="prompt-banner">
-    <div class="prompt-banner-top">
-      <div class="prompt-avatar">NK</div>
-      <div>
-        <div class="prompt-banner-title">NK AI • Update Prompt</div>
-        <div class="prompt-banner-time">10 din ho gaye hain • abhi</div>
-      </div>
-    </div>
-    <div class="prompt-banner-msg">
-      Hey! Tumne 10 din baad NK Flix khola hai. Naye updates check karne ke liye "Update" par tap karo.
-    </div>
-    <div class="prompt-banner-actions">
-      <button class="prompt-btn-update tap" onclick="openAIUpdateChat()">✨ Update</button>
-      <button class="prompt-btn-close tap" onclick="closePromptBanner()">Close</button>
-    </div>
-  </div>
-
-  <!-- NK AI CHAT OVERLAY -->
-  <div class="ai-chat-overlay" id="ai-chat-overlay">
-    <div class="ai-chat-header">
-      <div class="ai-chat-back tap" onclick="closeAIUpdateChat()">
-        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
-      </div>
-      <div class="ai-chat-avatar">NK</div>
-      <div class="ai-chat-info">
-        <div class="ai-chat-name">NK AI</div>
-        <div class="ai-chat-status">● Update Prompt Active</div>
-      </div>
-      <div class="ai-chat-badge">AI</div>
-    </div>
-
-    <div class="ai-chat-body" id="ai-chat-body"></div>
-
-    <div class="ai-chat-footer">
-      <input type="text" class="ai-chat-input" id="ai-chat-input" placeholder="Update prompt likho ya Enter dabao..." onkeypress="handleAIChatKey(event)">
-      <button class="ai-send-btn tap" onclick="sendAIChatPrompt()">➤</button>
+  <!-- 10-DAY UPDATE REMINDER MODAL -->
+  <div class="update-reminder-overlay" id="update-reminder-overlay">
+    <div class="update-reminder-card">
+      <span class="update-reminder-icon">🚀</span>
+      <h2 class="update-reminder-title">Update Available!</h2>
+      <div class="update-reminder-version">Version 7.0 • 10 din ho gaye</div>
+      <p class="update-reminder-desc">Aapka app 10 din se update nahi hua. Tap "Update Now" — DeepSeek AI khulega, prompt auto-copy hoga, bas Paste karke Send dabana!</p>
+      <button class="update-reminder-btn primary tap" onclick="handleUpdateTap()">✨ Update Now</button>
+      <button class="update-reminder-btn secondary tap" onclick="closeUpdateReminder()">Later</button>
     </div>
   </div>
 
@@ -1407,7 +1183,6 @@
       <input type="text" class="search-box" id="search-input" placeholder="Movie or Series name..." oninput="handleSearchInput()" onkeypress="handleEnterSearch(event)" autocomplete="off">
       <button class="search-btn tap" onclick="executeSearch()">Search All Sites</button>
 
-      <!-- MANUAL HISTORY TOGGLE BAR -->
       <div class="history-toggle" id="history-toggle" onclick="toggleHistory()">
         <span class="history-chev" id="history-chev">⌄</span>
       </div>
@@ -1421,7 +1196,6 @@
         </div>
       </div>
 
-      <!-- SEARCH RESULT FILTER PILLS -->
       <div class="filter-pills" id="search-filter-pills" style="display:none;">
         <div class="filter-pill active" data-filter="all" onclick="setSearchFilter('all')">All Sites</div>
         <div class="filter-pill" data-filter="direct" onclick="setSearchFilter('direct')">Direct Search</div>
@@ -1461,7 +1235,6 @@
         </div>
       </div>
 
-      <!-- ACCENT THEME + 12 EXTRA SHUTTER + LIQUID GLASS CUSTOMIZER -->
       <div class="result-item">
         <strong>Accent Theme & Liquid Glass</strong>
         <span>Top 4 + 12 Extra Combos + Glass Tuning</span>
@@ -1497,16 +1270,8 @@
       </div>
 
       <div class="result-item">
-        <strong>NK AI Reminder</strong>
-        <span>Har 10 din baad — jab tak update na ho</span>
-        <div style="margin-top:10px;">
-          <button class="setting-btn tap" onclick="test10DayPrompt()">⏰ Test 10-Day Update Prompt</button>
-        </div>
-      </div>
-
-      <div class="result-item">
         <strong>App Version</strong>
-        <span>v7.0 (NK AI Persistent 10-Day Prompt)</span>
+        <span>v7.0 (10-Day DeepSeek Update Reminder)</span>
         <div style="margin-top:10px;">
           <button class="setting-btn tap" onclick="manualCheckUpdate()">✨ Check App Update</button>
         </div>
@@ -1523,7 +1288,6 @@
       <div class="seeall-title" id="seeall-title">Movies</div>
     </div>
 
-    <!-- COLLAPSIBLE CATEGORY / FILTER SHUTTER -->
     <div class="seeall-filter-shutter" id="seeall-filter-shutter">
       <div class="seeall-shutter-bar" onclick="toggleSeeAllFilters()">
         <span>🎯 Category & Filters</span>
@@ -1778,6 +1542,89 @@
       rating: 'all'
     };
 
+    /* ================= 10-DAY UPDATE REMINDER + DEEPSEEK ================= */
+    const LAST_UPDATE_KEY = 'nk_last_update_ts';
+    const REMINDER_DAYS = 10;
+    const DEEPSEEK_PROMPT = `Hi, mujhe NK Flix app update karna hai.
+
+Current setup:
+- GitHub Pages PWA: NK Flix (Liquid Glass UI, v7.0)
+- 19 streaming websites (search engine + TMDB daily feed)
+- Files: index.html, domains.json, manifest.json, sw.js, icon.svg
+- Features: Liquid Glass UI, 19 sites search, TMDB daily feed, See All with advanced filters (type/industry/genre/year/rating), 16 themes, custom glass slider, bottom-sheet detail page, 10-day DeepSeek update reminder
+
+What I need:
+1. Latest working domains verify/update karo (domains.json format)
+2. Naye version ke liye updated index.html ka PURA code do (koi bhi section cut nahi karna)
+3. Bug fixes + naye features suggest karo jo add karke de sakte ho
+4. Version number bump karo
+
+Bas pura code dene ka — main GitHub par paste karunga. Baaki sab kuch same rakhna, koi breaking change nahi.`;
+
+    function checkUpdateReminder() {
+      let lastTs = parseInt(localStorage.getItem(LAST_UPDATE_KEY) || '0', 10);
+      if (!lastTs) {
+        localStorage.setItem(LAST_UPDATE_KEY, String(Date.now()));
+        return;
+      }
+      const tenDays = REMINDER_DAYS * 24 * 60 * 60 * 1000;
+      if (Date.now() - lastTs >= tenDays) {
+        const overlay = document.getElementById('update-reminder-overlay');
+        if (overlay) overlay.classList.add('active');
+      }
+    }
+
+    function closeUpdateReminder() {
+      const overlay = document.getElementById('update-reminder-overlay');
+      if (overlay) overlay.classList.remove('active');
+      // NOTE: kuch bhi localStorage me save nahi — reload par wapas aayega
+      // jab tak user Update Now na dabaye
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      ta.style.pointerEvents = 'none';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand('copy'); } catch(e) {}
+      ta.remove();
+    }
+
+    function copyPromptToClipboard(text) {
+      return new Promise((resolve) => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => resolve(true))
+            .catch(() => { fallbackCopy(text); resolve(true); });
+        } else {
+          fallbackCopy(text);
+          resolve(true);
+        }
+      });
+    }
+
+    function handleUpdateTap() {
+      // 1. Open DeepSeek FIRST (must be inside user gesture)
+      window.open('https://chat.deepseek.com/', '_blank', 'noopener,noreferrer');
+
+      // 2. Copy prompt
+      copyPromptToClipboard(DEEPSEEK_PROMPT).then(() => {
+        showToast('✅ Prompt copied! DeepSeek me Paste karke Send dabao');
+      });
+
+      // 3. Reset 10-day timer
+      localStorage.setItem(LAST_UPDATE_KEY, String(Date.now()));
+
+      // 4. Close modal
+      closeUpdateReminder();
+    }
+
     function encodePayload(obj) {
       return encodeURIComponent(JSON.stringify(obj)).replace(/'/g, '%27');
     }
@@ -1793,132 +1640,6 @@
       }, 2500);
     }
 
-    /* ================= v7.0 PERSISTENT 10-DAY UPDATE PROMPT + NK AI CHAT ================= */
-    function init10DayPrompt(forceShow = false) {
-      const KEY = 'nk_last_update_done_ts';
-      const now = Date.now();
-      const tenDays = 10 * 24 * 60 * 60 * 1000;
-      let lastTs = parseInt(localStorage.getItem(KEY) || '0', 10);
-
-      if (!lastTs) {
-        localStorage.setItem(KEY, now);
-        return;
-      }
-
-      if (forceShow || (now - lastTs >= tenDays)) {
-        document.getElementById('prompt-banner').classList.add('show');
-      }
-    }
-
-    /* Close sirf current screen se hide karta hai, timer reset NAHI karta
-       taaki jab tak update complete na ho, dobara website kholne par fir aaye */
-    function closePromptBanner() {
-      document.getElementById('prompt-banner').classList.remove('show');
-      showToast('⏰ Update tak prompt dobara aayega');
-    }
-
-    function test10DayPrompt() {
-      localStorage.setItem('nk_last_update_done_ts', Date.now() - (11 * 24 * 60 * 60 * 1000));
-      init10DayPrompt(true);
-      showToast('⏰ 10-Day Prompt Triggered');
-    }
-
-    function openAIUpdateChat() {
-      document.getElementById('prompt-banner').classList.remove('show');
-
-      const overlay = document.getElementById('ai-chat-overlay');
-      const body = document.getElementById('ai-chat-body');
-      const input = document.getElementById('ai-chat-input');
-
-      body.innerHTML = `
-        <div class="ai-msg">
-          <strong>👋 Hey! Main NK AI hoon.</strong><br><br>
-          Tumne 10 din baad NK Flix khola hai. Naye updates aur features check karne ke liye niche <strong>Enter</strong> dabao ya apna update prompt likho.
-        </div>
-      `;
-      input.value = '';
-      overlay.classList.add('open');
-      document.body.classList.add('locked');
-      setTimeout(() => input.focus(), 350);
-    }
-
-    /* Back/Close karne par bhi timer reset nahi hoga — update complete hone tak
-       prompt har baar website kholne par aayega */
-    function closeAIUpdateChat() {
-      document.getElementById('ai-chat-overlay').classList.remove('open');
-      document.body.classList.remove('locked');
-    }
-
-    function handleAIChatKey(e) {
-      if (e.key === 'Enter') sendAIChatPrompt();
-    }
-
-    function sendAIChatPrompt() {
-      const input = document.getElementById('ai-chat-input');
-      const body = document.getElementById('ai-chat-body');
-      const raw = (input.value || '').trim();
-      const userText = raw.length ? raw : 'Update Prompt';
-
-      const userDiv = document.createElement('div');
-      userDiv.className = 'user-msg';
-      userDiv.innerText = userText;
-      body.appendChild(userDiv);
-
-      input.value = '';
-      body.scrollTop = body.scrollHeight;
-
-      const typingDiv = document.createElement('div');
-      typingDiv.className = 'ai-typing';
-      typingDiv.innerHTML = `NK AI soch raha hai <span class="typing-dots"><span></span><span></span><span></span></span>`;
-      body.appendChild(typingDiv);
-      body.scrollTop = body.scrollHeight;
-
-      setTimeout(() => {
-        typingDiv.remove();
-        const replyDiv = document.createElement('div');
-        replyDiv.className = 'ai-msg';
-        replyDiv.innerHTML = `
-          <strong>✅ Update Prompt Received!</strong><br><br>
-          Main NK AI tumhare app me mojood hoon. Abhi ye updates/features check ya add kiye ja sakte hain:
-          <ul>
-            <li>🔔 Notification System (All-Sites Alert)</li>
-            <li>🎞️ Real Quality Badges (4K / FHD / CAM)</li>
-            <li>🌐 Nayi Websites & Live Domains Add</li>
-            <li>🎨 Naye Theme + Liquid Glass Customization</li>
-            <li>🎯 Category / Industry / Reality Shows Filters</li>
-            <li>🔍 Search History / Saved / UI Smoothness</li>
-          </ul>
-          <br>
-          <span class="ai-action-chip tap" onclick="markUpdateCompleted()">✅ Update Complete (10-Day Reset)</span>
-          <span class="ai-action-chip tap" onclick="copyUpdatePromptToRealAI()">📋 Copy Prompt & Open AI</span>
-          <span class="ai-action-chip tap" onclick="manualRefreshContent()">🔄 Refresh App Data</span>
-        `;
-        body.appendChild(replyDiv);
-        body.scrollTop = body.scrollHeight;
-      }, 850);
-    }
-
-    function markUpdateCompleted() {
-      localStorage.setItem('nk_last_update_done_ts', Date.now());
-      showToast('✅ Update Complete! Agla prompt 10 din baad');
-      closeAIUpdateChat();
-    }
-
-    function copyUpdatePromptToRealAI() {
-      const prompt = `NK Flix app me mujhe ye update karwana hai (NK Flix edoc password): `;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(prompt)
-          .then(() => {
-            showToast('📋 Prompt copied! Ab AI chat me paste karo');
-            window.open('https://chatgpt.com/', '_blank', 'noopener,noreferrer');
-          })
-          .catch(() => showToast('Copy failed'));
-      } else {
-        showToast('Clipboard not available');
-      }
-    }
-
-    /* THEME + LIQUID GLASS CUSTOMIZATION */
     function applyTheme(themeKey) {
       const t = ALL_THEMES[themeKey] || MAIN_THEMES.violet;
       currentTheme = themeKey;
@@ -2017,7 +1738,6 @@
 
     function applyAppUpdate() {
       localStorage.setItem('nk_flix_ver', APP_VERSION);
-      localStorage.setItem('nk_last_update_done_ts', Date.now());
       if ('caches' in window) {
         caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
       }
@@ -2065,10 +1785,10 @@
       initPullToRefresh();
       renderProviders();
       checkVersionBanner();
+      checkUpdateReminder();
       renderSearchHistory();
       startAutoUpdateTimer();
       updateBackTopVisibility();
-      init10DayPrompt();
 
       const BAN = ['sinot', 'movieslink.pd'];
       let remote = null;
@@ -2435,7 +2155,7 @@
       }, { passive: true });
     })();
 
-    /* ================= SEE ALL + COLLAPSIBLE ADVANCED FILTER ================= */
+    /* SEE ALL + COLLAPSIBLE ADVANCED FILTER */
     function openSeeAll(type) {
       seeAllBaseType = type;
       seeAllPage = 1;
@@ -2669,12 +2389,11 @@
     function closeSheet() {
       document.getElementById('bottom-sheet').classList.remove('open');
       document.getElementById('sheet-overlay').classList.remove('active');
-      if (!document.getElementById('drawer').classList.contains('open') && !document.getElementById('seeall-view').classList.contains('open') && !document.getElementById('ai-chat-overlay').classList.contains('open')) {
+      if (!document.getElementById('drawer').classList.contains('open') && !document.getElementById('seeall-view').classList.contains('open')) {
         document.body.classList.remove('locked');
       }
     }
 
-    /* FIXED SEARCH URL BUILDER */
     function buildSearchUrl(site, query) {
       let base = site.base.replace(/\/+$/, '');
       if (!site.path || site.path.trim() === '') return base + '/';
@@ -2751,7 +2470,6 @@
       }
     }
 
-    /* SEARCH HISTORY WITH HOLD-TO-DELETE */
     function getSearchHistory() {
       try {
         return JSON.parse(localStorage.getItem('search_history') || '[]');
@@ -3258,1233 +2976,5 @@
       executeSearch();
     }
   </script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
-<title>NK Flix</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#030305">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#030305;--text:#fff;--muted:#8b8b99;--a1:#ff2a55;--a2:#7a00ff;--b1:#7a00ff;--b2:#ff2a55;--gblur:30px;--gbg:rgba(255,255,255,.05);--gborder:rgba(255,255,255,.1);--navbg:rgba(12,12,18,.78);--cw:132px;--cg:14px}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:'Outfit',sans-serif;user-select:none;-webkit-user-select:none}
-body{background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:118px;overflow-x:hidden}
-body.locked{overflow:hidden}
-::-webkit-scrollbar{display:none}
-.lbg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(circle at 50% 0%,#0e0820 0%,#030305 72%)}
-.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42;animation:mv 13s infinite alternate}
-.b1{width:300px;height:300px;background:var(--b1);top:-10%;left:-10%}
-.b2{width:250px;height:250px;background:var(--b2);bottom:20%;right:-10%;animation-delay:2s}
-@keyframes mv{0%{transform:translate(0,0) scale(1)}100%{transform:translate(60px,60px) scale(1.3)}}
-.glass{background:var(--gbg);backdrop-filter:blur(var(--gblur)) saturate(200%);-webkit-backdrop-filter:blur(var(--gblur)) saturate(200%);border:1px solid var(--gborder);box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18)}
-.tap{transition:transform .15s cubic-bezier(.22,1,.36,1)}
-.tap:active{transform:scale(.92)}
-
-/* UPDATE + PROMPT BANNERS */
-.ubanner{position:fixed;top:-80px;left:16px;right:16px;z-index:400;padding:12px 18px;border-radius:20px;background:linear-gradient(90deg,var(--a1),var(--a2));border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:space-between;font-family:'Syne',sans-serif;font-weight:700;font-size:13.5px;color:#fff;transition:top .45s cubic-bezier(.22,1.2,.36,1);cursor:pointer}
-.ubanner.show{top:16px}
-.pbanner{position:fixed;top:72px;left:14px;right:14px;z-index:410;padding:14px 16px;border-radius:22px;background:rgba(16,12,28,.94);backdrop-filter:blur(26px) saturate(190%);border:1px solid rgba(255,255,255,.24);box-shadow:0 16px 40px rgba(0,0,0,.75);transform:translateY(-140px);opacity:0;transition:transform .45s cubic-bezier(.22,1.25,.36,1),opacity .3s;pointer-events:none}
-.pbanner.show{transform:translateY(0);opacity:1;pointer-events:all}
-.pb-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.pb-av{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--a1),var(--a2));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:12px;color:#fff;flex-shrink:0}
-.pb-title{font-family:'Syne',sans-serif;font-size:13.5px;font-weight:800;color:#fff}
-.pb-time{font-size:10.5px;color:#9e9eb0}
-.pb-msg{font-size:13px;color:#d8d8e8;line-height:1.4;margin-bottom:12px}
-.pb-acts{display:flex;gap:9px}
-.pb-upd{flex:1;padding:10px 14px;border-radius:14px;background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:12.5px;border:1px solid rgba(255,255,255,.25);cursor:pointer}
-.pb-cls{padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.07);color:#c8c8d8;font-family:'Syne',sans-serif;font-weight:700;font-size:12.5px;border:1px solid rgba(255,255,255,.12);cursor:pointer}
-
-/* UTILS */
-.ptr{position:fixed;top:72px;left:50%;transform:translateX(-50%) translateY(-20px) scale(.85);z-index:99;width:38px;height:38px;border-radius:50%;background:rgba(16,16,24,.85);border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:17px;opacity:0;pointer-events:none;transition:.22s}
-.ptr.vis{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
-.ptr.spin{animation:ptrS .8s linear infinite}
-@keyframes ptrS{from{transform:translateX(-50%) rotate(0deg)}to{transform:translateX(-50%) rotate(360deg)}}
-.toast{position:fixed;bottom:102px;left:50%;transform:translateX(-50%) translateY(18px) scale(.95);z-index:500;background:rgba(18,16,28,.92);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.22);color:#fff;padding:12px 20px;border-radius:99px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:88%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
-.btt{position:fixed;right:20px;bottom:102px;width:42px;height:42px;border-radius:50%;z-index:95;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;opacity:0;pointer-events:none;transform:translateY(14px) scale(.88);transition:.25s;cursor:pointer}
-.btt.show{opacity:1;pointer-events:all;transform:translateY(0) scale(1)}
-
-/* HEADER + HERO */
-.hdr{position:fixed;top:0;left:0;right:0;z-index:100;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(to bottom,rgba(3,3,5,.94) 25%,transparent)}
-.ibtn{width:45px;height:45px;border-radius:16px;display:flex;justify-content:center;align-items:center;font-size:20px;cursor:pointer;color:#fff}
-.title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;letter-spacing:1px;background:linear-gradient(90deg,#fff 20%,#c4b5fd 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-transform:uppercase}
-.hero{position:relative;height:515px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 20px 24px;overflow:hidden;touch-action:pan-y}
-.hbg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-1;mask-image:linear-gradient(to bottom,black 42%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,black 42%,transparent 100%);opacity:.72;transition:background-image .45s}
-.hposter{width:158px;height:236px;border-radius:21px;object-fit:cover;box-shadow:0 20px 42px rgba(0,0,0,.85);margin-bottom:14px;border:1px solid rgba(255,255,255,.12);background:#15151a}
-.htitle{font-family:'Syne',sans-serif;font-size:23px;font-weight:700;text-align:center;line-height:1.22;margin-bottom:8px;max-width:92%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.htags{display:flex;gap:8px;margin-bottom:12px;font-size:11px;font-weight:700;color:#d4d4dc}
-.htags span{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);padding:5px 12px;border-radius:20px;text-transform:uppercase}
-.hdots{display:flex;gap:6px;margin-bottom:14px;z-index:2}
-.hdot{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.28);transition:.25s;cursor:pointer}
-.hdot.active{width:22px;background:#fff}
-.bwatch{background:#fff;color:#000;padding:15px 38px;border-radius:99px;font-family:'Syne',sans-serif;font-weight:800;font-size:15.5px;border:none;display:flex;align-items:center;gap:10px;cursor:pointer;z-index:2}
-
-/* ROWS + CARDS */
-.sechdr{display:flex;justify-content:space-between;align-items:center;padding:0 20px 14px;margin-top:14px}
-.sechdr h2{font-family:'Syne',sans-serif;font-size:19px;font-weight:700}
-.seall{font-size:11.5px;font-weight:700;font-family:'Syne',sans-serif;color:#e4d8ff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:5px 12px;border-radius:20px;cursor:pointer}
-.srow{display:flex;gap:var(--cg);overflow-x:auto;padding:0 20px 22px;scroll-snap-type:x mandatory}
-.card{flex:0 0 var(--cw);width:var(--cw);min-width:var(--cw);max-width:var(--cw);scroll-snap-align:start;cursor:pointer;display:flex;flex-direction:column}
-.cwrap{position:relative;width:var(--cw);height:194px;border-radius:18px;overflow:hidden;margin-bottom:8px;border:1px solid var(--gborder);background:#15151a}
-.card img{width:100%;height:100%;object-fit:cover;display:block}
-.card p{width:var(--cw);font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e2e2ea}
-.sk-c{flex:0 0 var(--cw);width:var(--cw)}
-.sk-i{width:var(--cw);height:194px;border-radius:18px;background:linear-gradient(90deg,#14141a 25%,#22222c 50%,#14141a 75%);background-size:200% 100%;animation:sh 1.4s infinite;margin-bottom:8px}
-.sk-l{width:80%;height:13px;border-radius:6px;background:linear-gradient(90deg,#14141a 25%,#22222c 50%,#14141a 75%);background-size:200% 100%;animation:sh 1.4s infinite}
-@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.loader{text-align:center;padding:40px;color:var(--muted);font-size:14px;display:none}
-
-/* BOTTOM NAV */
-.bnav{position:fixed;bottom:22px;left:18px;right:18px;z-index:100;height:66px;border-radius:36px;display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--navbg);backdrop-filter:blur(var(--gblur)) saturate(200%);-webkit-backdrop-filter:blur(var(--gblur)) saturate(200%);border:1px solid rgba(255,255,255,.14);box-shadow:0 16px 40px rgba(0,0,0,.78);overflow:hidden;touch-action:pan-y}
-.nitem{position:relative;flex:1;height:100%;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:rgba(255,255,255,.52);font-size:11px;font-family:'Syne',sans-serif;font-weight:700;border-radius:28px;cursor:pointer}
-.nitem.active{color:#fff}
-.nitem i{font-style:normal;font-size:20px;line-height:1}
-.nbpos{position:absolute;top:7px;bottom:7px;left:8px;width:calc((100% - 16px)/4);z-index:2;pointer-events:none;transform:translateX(0%);transition:transform .42s cubic-bezier(.22,1.28,.36,1)}
-.nblens{position:absolute;inset:0;border-radius:27px;background:radial-gradient(circle at 22% 28%,var(--b1) 0%,transparent 58%),radial-gradient(circle at 80% 25%,var(--b2) 0%,transparent 60%),linear-gradient(180deg,rgba(255,255,255,.3) 0%,rgba(255,255,255,.12) 55%,rgba(255,255,255,.22) 100%);backdrop-filter:blur(18px) saturate(200%);border:1px solid rgba(255,255,255,.42);box-shadow:inset 0 1px 2px rgba(255,255,255,.55),0 4px 14px rgba(0,0,0,.35);transition:transform .36s cubic-bezier(.22,1.25,.36,1)}
-.nbpos.lifted .nblens{transform:scaleX(1.03) scaleY(.98);border-radius:29px}
-.nbpos.dragging .nblens{transition:none;transform:scaleX(1.12) scaleY(.88);border-radius:32px}
-@keyframes sq{0%{transform:translateY(0) scaleX(1) scaleY(1)}20%{transform:translateY(0) scaleX(.86) scaleY(1.12)}46%{transform:translateY(0) scaleX(1.09) scaleY(.93)}70%{transform:translateY(0) scaleX(.95) scaleY(1.07)}100%{transform:translateY(0) scaleX(1.03) scaleY(.98)}}
-.nblens.squish{transition:none;animation:sq .58s cubic-bezier(.25,.9,.3,1.05) both}
-
-/* DRAWER + SHEET */
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);z-index:200;opacity:0;pointer-events:none;transition:.3s}
-.ov.active{opacity:1;pointer-events:all}
-.drawer{position:fixed;top:0;left:-100%;width:85%;max-width:320px;height:100%;background:rgba(10,10,15,.96);z-index:250;padding:28px 20px;transition:transform .4s cubic-bezier(.2,.82,.2,1);overflow-y:auto;border-right:1px solid var(--gborder)}
-.drawer.open{left:0}
-.drawer h2{font-family:'Syne',sans-serif;font-size:24px;margin-bottom:18px;font-weight:800}
-.pitem{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;margin-bottom:9px;background:rgba(255,255,255,.035);border:1px solid transparent;cursor:pointer}
-.pitem.active{background:rgba(122,0,255,.18);border-color:rgba(255,255,255,.22)}
-.picon{width:40px;height:40px;border-radius:12px;background:var(--gbg);border:1px solid rgba(255,255,255,.08);display:flex;justify-content:center;align-items:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:#d8b4fe}
-.sov{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);z-index:300;opacity:0;pointer-events:none;transition:.3s}
-.sov.active{opacity:1;pointer-events:all}
-.sheet{position:fixed;bottom:0;left:0;right:0;height:88vh;background:linear-gradient(180deg,#121218 0%,#07070a 100%);border-radius:35px 35px 0 0;z-index:350;transition:transform .4s cubic-bezier(.2,.85,.2,1);display:flex;flex-direction:column;overflow:hidden;border-top:1px solid rgba(255,255,255,.16);transform:translateY(100%)}
-.sheet.open{transform:translateY(0)}
-.sback{position:absolute;top:18px;left:18px;z-index:10;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:#fff;cursor:pointer}
-.sback svg{width:19px;height:19px;stroke:#fff;stroke-width:2.4;fill:none}
-.sdrag{width:60px;height:5px;background:rgba(255,255,255,.26);border-radius:10px;margin:14px auto;cursor:pointer}
-.sscroll{flex:1;overflow-y:auto;padding:8px 20px 100px}
-.dimg{width:144px;height:212px;border-radius:20px;object-fit:cover;margin:0 auto 15px;display:block;background:#15151a}
-.dtitle{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;text-align:center;margin-bottom:5px}
-.dmeta{font-size:13px;color:#c4b5fd;text-align:center;margin-bottom:24px;font-weight:600}
-.arow{display:flex;justify-content:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
-.abtn{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--text);cursor:pointer}
-.aicon{width:52px;height:52px;border-radius:18px;background:rgba(255,255,255,.06);display:flex;justify-content:center;align-items:center;font-size:21px;border:1px solid rgba(255,255,255,.12)}
-.qsel{width:100%;padding:16px;border-radius:18px;background:rgba(255,255,255,.06);color:#fff;font-size:15px;font-weight:600;border:1px solid var(--gborder);outline:none;margin-bottom:15px}
-.qsel option{background:#000}
-.wbtn{width:100%;background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;padding:18px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;font-family:'Syne',sans-serif;font-weight:800;font-size:16px;text-decoration:none;border:none}
-
-/* VIEWS + SEARCH */
-.view{display:none;padding-top:90px}
-.view.active{display:block}
-.sbox{width:100%;padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.06);color:#fff;font-size:16px;border:1px solid var(--gborder);outline:none;margin-bottom:15px}
-.sbtn{width:100%;padding:16px;border-radius:20px;background:linear-gradient(90deg,#fff,#e5d9ce);color:#000;font-family:'Syne',sans-serif;font-weight:800;font-size:16px;border:none;cursor:pointer}
-.pills{display:flex;gap:8px;margin:14px 0 8px;overflow-x:auto}
-.pill{flex-shrink:0;padding:8px 15px;border-radius:99px;font-size:12.5px;font-weight:700;font-family:'Syne',sans-serif;color:#b8b8c8;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);cursor:pointer}
-.pill.active{background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff}
-.htog{margin-top:12px;height:46px;border-radius:16px;background:rgba(16,10,26,.72);border:1px solid rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;cursor:pointer}
-.hchev{font-size:20px;color:#8b8b99;transition:transform .32s;display:inline-block}
-.htog.open .hchev{transform:rotate(180deg);color:#fff}
-.hpanel{max-height:0;overflow:hidden;transition:max-height .36s,margin-top .25s;margin-top:0}
-.hpanel.open{max-height:310px;margin-top:10px;overflow-y:auto}
-.hinner{background:rgba(255,255,255,.04);border:1px solid var(--gborder);border-radius:18px;padding:10px}
-.hhead{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 8px;font-size:11px;font-weight:700;color:var(--muted)}
-.hclear{color:#ff6b8b;cursor:pointer;font-size:11px;font-weight:700}
-.hchip{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.045);margin-bottom:6px;font-size:13.5px;color:#e8e8f0;cursor:pointer;border:1px solid transparent}
-.hchip.holding{background:rgba(255,42,85,.22);border-color:rgba(255,42,85,.65);transform:scale(.97)}
-.hempty{text-align:center;padding:14px 8px;font-size:12.5px;color:var(--muted)}
-
-/* RESULT CARDS */
-.ritem{position:relative;background:rgba(255,255,255,.055);backdrop-filter:blur(18px);padding:16px;border-radius:20px;margin-bottom:12px;text-decoration:none;color:#fff;display:block;border:1px solid var(--gborder);cursor:pointer;overflow:hidden}
-.rhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.rbadge{min-width:32px;height:28px;padding:0 8px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:10.5px;color:#fff!important;border:1px solid rgba(255,255,255,.42)}
-.ritem strong{display:block;font-family:'Syne',sans-serif;font-size:15px}
-.ritem span:not(.rbadge){font-size:12px;color:var(--muted)}
-.divtxt{text-align:center;font-size:12px;color:var(--muted);margin:20px 0;font-weight:600}
-
-/* SAVED */
-.sitem{background:rgba(255,255,255,.055);padding:12px;border-radius:18px;margin-bottom:12px;color:#fff;display:flex;align-items:center;gap:14px;border:1px solid var(--gborder);cursor:pointer;touch-action:pan-y}
-.sitem.holding{background:rgba(255,42,85,.22);border-color:rgba(255,42,85,.65);transform:scale(.96)}
-.sthumb{width:52px;height:74px;border-radius:12px;object-fit:cover;background:#15151a;flex-shrink:0}
-.sinfo{min-width:0;flex:1}
-.sinfo strong{display:block;font-family:'Syne',sans-serif;font-size:15px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sinfo span{font-size:12px;color:var(--muted)}
-
-/* SETTINGS + THEMES */
-.setbtn{margin-top:8px;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;cursor:pointer}
-.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
-.tswatch{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:14px;background:rgba(255,255,255,.045);border:1.5px solid rgba(255,255,255,.1);cursor:pointer}
-.tswatch.active{border-color:#fff;background:rgba(255,255,255,.11)}
-.tdot{width:20px;height:20px;border-radius:50%;flex-shrink:0}
-.tname{font-size:11.5px;font-weight:700;color:#e2e2ea}
-.twrap{display:flex;justify-content:flex-end;margin-top:10px}
-.tbtn{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#d8d8e8;font-family:'Syne',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer}
-.tchev{font-size:15px;transition:transform .3s;display:inline-block}
-.tbtn.open .tchev{transform:rotate(180deg)}
-.tpanel{max-height:0;overflow:hidden;transition:max-height .38s;margin-top:0}
-.tpanel.open{max-height:520px;margin-top:10px;overflow-y:auto}
-.gbox{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
-.crow{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:12px;color:#c8c8d8;font-weight:600}
-.crow input[type="range"]{width:52%;accent-color:var(--a1)}
-.cval{min-width:42px;text-align:right;color:#fff;font-family:'Syne',sans-serif;font-size:11px}
-
-/* SEE ALL */
-.saview{position:fixed;inset:0;z-index:180;background:var(--bg);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .4s cubic-bezier(.22,1,.36,1);pointer-events:none}
-.saview.open{transform:translateY(0);pointer-events:all}
-.sahead{display:flex;align-items:center;gap:14px;padding:16px 20px 12px;border-bottom:1px solid rgba(255,255,255,.07)}
-.saback{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);cursor:pointer}
-.saback svg{width:19px;height:19px;stroke:#fff;stroke-width:2.4;fill:none}
-.satitle{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;flex:1}
-.safshut{margin:10px 20px 4px}
-.sabar{height:44px;border-radius:15px;background:rgba(16,10,26,.78);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between;padding:0 16px;cursor:pointer}
-.sabar span{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:#e4d8ff}
-.sachev{font-size:19px;color:#8b8b99;transition:transform .32s;display:inline-block}
-.safshut.open .sachev{transform:rotate(180deg);color:#fff}
-.safilters{max-height:0;overflow:hidden;transition:max-height .36s;background:rgba(12,10,20,.92);border-radius:16px;border:1px solid transparent}
-.safshut.open .safilters{max-height:320px;overflow-y:auto;margin-top:8px;padding:10px 12px;border-color:rgba(255,255,255,.09)}
-.flabel{font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--muted);margin:6px 0 5px}
-.frow{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;margin-bottom:4px}
-.fchip{flex-shrink:0;padding:6px 13px;border-radius:99px;font-size:11.5px;font-weight:700;font-family:'Syne',sans-serif;color:#c4c4d4;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);cursor:pointer;white-space:nowrap}
-.fchip.active{background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff}
-.sascroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 20px 60px}
-.sagrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}
-.sacard{display:flex;flex-direction:column;min-width:0;width:100%;cursor:pointer}
-.saimg{position:relative;width:100%;aspect-ratio:2/3;border-radius:16px;overflow:hidden;background:#15151a;border:1px solid var(--gborder);margin-bottom:7px}
-.saimg img{width:100%;height:100%;object-fit:cover;display:block}
-.sabadge{position:absolute;top:8px;right:8px;padding:3px 7px;border-radius:8px;background:rgba(10,10,18,.85);font-size:10px;font-weight:800;color:#ffd700}
-.sacard p{font-size:13px;font-weight:600;color:#e8e8f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sacard small{font-size:11px;color:var(--muted);margin-top:2px}
-.lmbtn{width:100%;margin-top:18px;padding:15px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:14.5px;cursor:pointer}
-.saempty{text-align:center;padding:50px 20px;color:var(--muted);font-size:14px;grid-column:1/-1}
-</style>
-</head>
-<body>
-
-<div class="lbg"><div class="blob b1"></div><div class="blob b2"></div></div>
-
-<div class="ubanner" id="update-banner" onclick="applyAppUpdate()">
-  <span>✨ New Update Available — Tap to Reload</span><span>↻</span>
-</div>
-
-<div class="pbanner" id="prompt-banner">
-  <div class="pb-top">
-    <div class="pb-av">NK</div>
-    <div>
-      <div class="pb-title">NK Flix • Update Prompt (v7.1)</div>
-      <div class="pb-time">10 din ho gaye hain • abhi</div>
-    </div>
-  </div>
-  <div class="pb-msg">
-    Hey! NK Flix v7.0 chal raha hai. Naye update (v7.1) ke liye "Update" par tap karo — prompt auto-copy hokar DeepSeek AI khul jayega.
-  </div>
-  <div class="pb-acts">
-    <button class="pb-upd tap" onclick="openDeepSeekUpdate()">✨ Update</button>
-    <button class="pb-cls tap" onclick="closePromptBanner()">Close</button>
-  </div>
-</div>
-
-<div class="ptr" id="ptr-indicator">↻</div>
-<div class="toast" id="liquid-toast"></div>
-<div class="btt glass tap" id="back-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
-
-<header class="hdr">
-  <div class="ibtn glass tap" onclick="openDrawer()">☰</div>
-  <div class="title" id="header-title">NK FLIX</div>
-  <div style="display:flex;gap:10px;">
-    <div class="ibtn glass tap" onclick="switchView('search',true)">🔍</div>
-  </div>
-</header>
-
-<div class="ov" id="drawer-overlay" onclick="closeDrawer()"></div>
-<div class="drawer" id="drawer"><h2>Providers</h2><div id="provider-list"></div></div>
-
-<!-- HOME -->
-<div id="view-home" class="view active" style="padding-top:0;">
-  <div class="hero" id="hero-section">
-    <div class="hbg" id="hero-bg"></div>
-    <img class="hposter" id="hero-img" src="" alt="" onerror="heroImgFallback()">
-    <div class="htitle" id="hero-title">Loading...</div>
-    <div class="htags"><span id="hero-cat">Latest</span><span id="hero-site">Site</span></div>
-    <div class="hdots" id="hero-dots"></div>
-    <button class="bwatch tap" onclick="openHeroSheet()"><span>▶</span> Watch Now</button>
-  </div>
-  <div class="loader" id="home-loader">Fetching fresh content...</div>
-  <div id="home-sections">
-    <div class="sechdr"><h2>Recent Uploads</h2><button class="seall tap" onclick="openSeeAll('recent')">See All ›</button></div>
-    <div class="srow" id="list-recent">
-      <div class="sk-c"><div class="sk-i"></div><div class="sk-l"></div></div>
-      <div class="sk-c"><div class="sk-i"></div><div class="sk-l"></div></div>
-      <div class="sk-c"><div class="sk-i"></div><div class="sk-l"></div></div>
-    </div>
-    <div class="sechdr"><h2>Movies</h2><button class="seall tap" onclick="openSeeAll('movies')">See All ›</button></div>
-    <div class="srow" id="list-movies"></div>
-    <div class="sechdr"><h2>Web Series</h2><button class="seall tap" onclick="openSeeAll('series')">See All ›</button></div>
-    <div class="srow" id="list-series"></div>
-  </div>
-</div>
-
-<!-- SEARCH -->
-<div id="view-search" class="view">
-  <div style="padding:0 20px;">
-    <h1 style="font-family:'Syne';font-size:26px;margin-bottom:20px;font-weight:800;">Search</h1>
-    <input type="text" class="sbox" id="search-input" placeholder="Movie or Series name..." oninput="handleSearchInput()" onkeypress="handleEnterSearch(event)" autocomplete="off">
-    <button class="sbtn tap" onclick="executeSearch()">Search All Sites</button>
-    <div class="htog" id="history-toggle" onclick="toggleHistory()"><span class="hchev" id="history-chev">⌄</span></div>
-    <div class="hpanel" id="history-panel">
-      <div class="hinner">
-        <div class="hhead"><span>Recent Searches (Hold to delete)</span><span class="hclear" onclick="event.stopPropagation();clearSearchHistory()">Clear All</span></div>
-        <div id="history-list"></div>
-      </div>
-    </div>
-    <div class="pills" id="search-filter-pills" style="display:none;">
-      <div class="pill active" data-filter="all" onclick="setSearchFilter('all')">All Sites</div>
-      <div class="pill" data-filter="direct" onclick="setSearchFilter('direct')">Direct Search</div>
-      <div class="pill" data-filter="manual" onclick="setSearchFilter('manual')">Manual Copy</div>
-    </div>
-    <div id="search-status" style="text-align:center;margin:14px 0;font-size:14px;color:var(--muted);"></div>
-    <div id="res-direct"></div>
-    <div class="divtxt" id="search-divider" style="display:none;">MANUAL SEARCH SITES</div>
-    <div id="res-copy"></div>
-  </div>
-</div>
-
-<!-- SAVED -->
-<div id="view-saved" class="view">
-  <div style="padding:0 20px;">
-    <h1 style="font-family:'Syne';font-size:26px;margin-bottom:8px;font-weight:800;">Saved</h1>
-    <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">Hold (long-press) any movie to delete it</p>
-    <input type="text" class="sbox" id="saved-search-input" placeholder="Filter saved movies..." oninput="loadSaved()" autocomplete="off" style="padding:14px 16px;margin-bottom:16px;">
-    <div id="saved-items"></div>
-  </div>
-</div>
-
-<!-- SETTINGS -->
-<div id="view-settings" class="view">
-  <div style="padding:0 20px;">
-    <h1 style="font-family:'Syne';font-size:26px;margin-bottom:20px;font-weight:800;">Settings</h1>
-    <div class="ritem"><strong>Auto-Domain Engine</strong><span id="setting-domains" style="color:#fff;">Loading...</span></div>
-    <div class="ritem">
-      <strong>Content Status (Auto-Update)</strong><span id="setting-last-updated" style="color:#c4b5fd;">Not updated yet</span>
-      <div style="margin-top:10px;"><button class="setbtn tap" onclick="manualRefreshContent()">↻ Refresh All Sections</button></div>
-    </div>
-    <div class="ritem">
-      <strong>Accent Theme & Liquid Glass</strong><span>Top 4 + 12 Extra Combos + Glass Tuning</span>
-      <div class="tgrid" id="theme-grid"></div>
-      <div class="twrap">
-        <div class="tbtn tap" id="theme-more-btn" onclick="toggleMoreThemes()">
-          <span>🎨 +12 More Combos</span><span class="tchev" id="theme-more-chev">⌄</span>
-        </div>
-      </div>
-      <div class="tpanel" id="theme-more-panel"><div class="tgrid" id="theme-extra-grid"></div></div>
-      <div class="gbox">
-        <div class="crow"><span>Glass Blur (Frost)</span><input type="range" id="glass-blur-range" min="8" max="48" step="2" value="30" oninput="updateGlassCustom('blur',this.value)"><span class="cval" id="glass-blur-val">30px</span></div>
-        <div class="crow"><span>Glass Opacity</span><input type="range" id="glass-alpha-range" min="2" max="16" step="1" value="5" oninput="updateGlassCustom('alpha',this.value)"><span class="cval" id="glass-alpha-val">0.05</span></div>
-        <div class="crow" style="margin-bottom:0;"><span>Glass Border Glow</span><input type="range" id="glass-border-range" min="5" max="28" step="1" value="10" oninput="updateGlassCustom('border',this.value)"><span class="cval" id="glass-border-val">0.10</span></div>
-      </div>
-    </div>
-    <div class="ritem">
-      <strong>NK Update Reminder (Version Lock)</strong><span id="setting-version-lock" style="color:#f5c451;">Target: v7.1 pending</span>
-      <div style="margin-top:10px;"><button class="setbtn tap" onclick="test10DayPrompt()">⏰ Test 10-Day Update Prompt</button></div>
-    </div>
-    <div class="ritem">
-      <strong>App Version</strong><span id="setting-version-text">v7.0 (Target v7.1 Lock)</span>
-      <div style="margin-top:10px;"><button class="setbtn tap" onclick="manualCheckUpdate()">✨ Check App Update</button></div>
-    </div>
-  </div>
-</div>
-
-<!-- SEE ALL -->
-<div class="saview" id="seeall-view">
-  <div class="sahead">
-    <div class="saback tap" onclick="closeSeeAll()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg></div>
-    <div class="satitle" id="seeall-title">Movies</div>
-  </div>
-  <div class="safshut" id="seeall-filter-shutter">
-    <div class="sabar" onclick="toggleSeeAllFilters()">
-      <span>🎯 Category & Filters</span><span class="sachev" id="seeall-chev">⌄</span>
-    </div>
-    <div class="safilters">
-      <div class="flabel">Type</div><div class="frow" id="filter-type-row"></div>
-      <div class="flabel">Industry / Language</div><div class="frow" id="filter-industry-row"></div>
-      <div class="flabel">Genre</div><div class="frow" id="filter-genre-row"></div>
-      <div class="flabel">Year</div><div class="frow" id="filter-year-row"></div>
-      <div class="flabel">Rating</div><div class="frow" id="filter-rating-row" style="margin-bottom:0;"></div>
-    </div>
-  </div>
-  <div class="sascroll" id="seeall-scroll">
-    <div class="sagrid" id="seeall-grid"></div>
-    <button class="lmbtn tap" id="seeall-load-more" onclick="loadMoreSeeAll()" style="display:none;">Load More</button>
-  </div>
-</div>
-
-<!-- BOTTOM SHEET -->
-<div class="sov" id="sheet-overlay" onclick="closeSheet()"></div>
-<div class="sheet" id="bottom-sheet">
-  <button class="sback tap" onclick="closeSheet()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
-  <div class="sdrag" onclick="closeSheet()"></div>
-  <div class="sscroll">
-    <img class="dimg" id="det-img" src="">
-    <div class="dtitle" id="det-title">Movie Title</div>
-    <div class="dmeta" id="det-meta">Source: App</div>
-    <div class="arow">
-      <div class="abtn tap" onclick="searchFromDetail()"><div class="aicon">🔍</div><span>Search All</span></div>
-      <div class="abtn tap" onclick="saveCurrentMovie()"><div class="aicon">🔖</div><span>Save</span></div>
-      <div class="abtn tap" onclick="shareCurrentMovie()"><div class="aicon">🔗</div><span>Share</span></div>
-      <div class="abtn tap" onclick="openBrowserDirect()"><div class="aicon">🌐</div><span>Browser</span></div>
-    </div>
-    <select class="qsel" id="quality-select" onchange="saveQualityPref(this.value)">
-      <option value="4K">4K Ultra HD [2160p]</option>
-      <option value="1080p">1080p Full HD</option>
-      <option value="720p">720p HD</option>
-      <option value="480p">480p SD</option>
-    </select>
-    <a class="wbtn tap" id="final-watch-btn" href="#" target="_blank" rel="noopener noreferrer">
-      <div>▶ Get Download Link</div><div>⬇️</div>
-    </a>
-  </div>
-</div>
-
-<!-- BOTTOM NAV -->
-<nav class="bnav" id="bottom-nav">
-  <div class="nbpos" id="nav-blob-pos"><div class="nblens" id="nav-blob-lens"></div></div>
-  <div class="nitem active tap" onclick="navClick('home')" id="nav-home"><i>🏠</i>Home</div>
-  <div class="nitem tap" onclick="navClick('search')" id="nav-search"><i>🔍</i>Search</div>
-  <div class="nitem tap" onclick="navClick('saved')" id="nav-saved"><i>🔖</i>Saved</div>
-  <div class="nitem tap" onclick="navClick('settings')" id="nav-settings"><i>⚙️</i>Settings</div>
-</nav>
-
-<script>
-const TMDB_API_KEY='4e44d9029b1270a757cddc766a1bcb63';
-const TMDB_BASE='https://api.themoviedb.org/3';
-const IMG_BASE='https://image.tmdb.org/t/p/w500';
-const BG_BASE='https://image.tmdb.org/t/p/original';
-const APP_VERSION='7.0';
-const TARGET_VERSION='7.1';
-
-const defaultSites=[
-  {name:"MovieLinkBD",base:"https://jqke4b.movielinkbd.cx",path:"/search?q=",type:"wp",cat:"bengali"},
-  {name:"RogMovies",base:"https://rogmovies.beauty",path:"/?s=",type:"wp",cat:"hindi"},
-  {name:"YoMovies",base:"https://yomovies.org.im",path:"/?s=",type:"wp",cat:"bollywood"},
-  {name:"PRMovies",base:"https://prmovies.style",path:"/?s=",type:"wp",cat:"indian"},
-  {name:"Cinevood",base:"https://new3.cinevood.plus",path:"/search.html?q=",type:"wp",cat:"new"},
-  {name:"HDPlay4u",base:"https://hdplay4u.tv",path:"/?q=",type:"wp",cat:"action"},
-  {name:"CinoTV",base:"https://www.cinotv.online",path:"/#/search/",type:"ott",cat:"trending"},
-  {name:"MwsGuy",base:"https://v4-mwsguy.blogspot.com",path:"/p/search.html#",type:"wp",cat:"series"},
-  {name:"HiStream",base:"https://histream.lol",path:"/search?q=",type:"ott",cat:"histream"},
-  {name:"Ghostflix",base:"https://ghostflix.st",path:"/browse?q=",type:"ott",cat:"action"},
-  {name:"Chillflix",base:"https://www.chillflix.lol",path:"/search?q=",type:"ott",cat:"trending"},
-  {name:"Nightflix",base:"https://nightflix.st",path:"/search?q=",type:"ott",cat:"thriller"},
-  {name:"FlyStream",base:"https://flystream.net",path:"/search?q=",type:"ott",cat:"scifi"},
-  {name:"Zoryva X",base:"https://zoryva.me",path:"/search?q=",type:"ott",cat:"adventure"},
-  {name:"CinemaOS",base:"https://cinemaos.me",path:"/search?q=",type:"ott",cat:"series"},
-  {name:"SonixHub",base:"https://sonixhub.net",path:"/search?q=",type:"ott",cat:"drama"},
-  {name:"Yoflix",base:"https://yupflix.org",path:"/search?q=",type:"ott",cat:"comedy"},
-  {name:"Movy",base:"https://www.movy.sx",path:"",type:"copy",cat:"top"},
-  {name:"Cinejoy",base:"https://cinejoy.pk",path:"/search?q=",type:"ott",cat:"new"}
-];
-
-const siteThemes=[
-  {c1:'#ff2a55',c2:'#ff8a5b',glow:'rgba(255,42,85,0.45)',border:'rgba(255,120,140,0.45)',shadow:'rgba(255,42,85,0.35)',text:'#ffc2cd'},
-  {c1:'#7a00ff',c2:'#c471ed',glow:'rgba(122,0,255,0.45)',border:'rgba(196,113,237,0.45)',shadow:'rgba(122,0,255,0.38)',text:'#e0c8ff'},
-  {c1:'#ff9a00',c2:'#ffd200',glow:'rgba(255,154,0,0.42)',border:'rgba(255,215,100,0.45)',shadow:'rgba(255,154,0,0.35)',text:'#ffe6a3'},
-  {c1:'#00d2ff',c2:'#3a7bd5',glow:'rgba(0,210,255,0.42)',border:'rgba(120,225,255,0.45)',shadow:'rgba(0,210,255,0.36)',text:'#b8f2ff'},
-  {c1:'#00f5a0',c2:'#00d9f5',glow:'rgba(0,245,160,0.40)',border:'rgba(110,255,210,0.45)',shadow:'rgba(0,245,160,0.34)',text:'#b6ffe6'},
-  {c1:'#ff0080',c2:'#7928ca',glow:'rgba(255,0,128,0.45)',border:'rgba(255,120,200,0.45)',shadow:'rgba(255,0,128,0.36)',text:'#ffc0e6'},
-  {c1:'#4facfe',c2:'#6a11cb',glow:'rgba(79,172,254,0.42)',border:'rgba(140,200,255,0.45)',shadow:'rgba(79,172,254,0.36)',text:'#c2e1ff'},
-  {c1:'#ff512f',c2:'#dd2476',glow:'rgba(255,81,47,0.45)',border:'rgba(255,140,120,0.45)',shadow:'rgba(255,81,47,0.36)',text:'#ffc7ba'},
-  {c1:'#43e97b',c2:'#38f9d7',glow:'rgba(67,233,123,0.40)',border:'rgba(130,255,180,0.45)',shadow:'rgba(67,233,123,0.34)',text:'#c0ffda'},
-  {c1:'#f857a6',c2:'#ff5858',glow:'rgba(248,87,166,0.42)',border:'rgba(255,150,190,0.45)',shadow:'rgba(248,87,166,0.35)',text:'#ffc9e0'},
-  {c1:'#8e2de2',c2:'#4a00e0',glow:'rgba(142,45,226,0.45)',border:'rgba(185,135,255,0.45)',shadow:'rgba(142,45,226,0.38)',text:'#dac6ff'},
-  {c1:'#00c6ff',c2:'#0072ff',glow:'rgba(0,198,255,0.42)',border:'rgba(110,215,255,0.45)',shadow:'rgba(0,198,255,0.36)',text:'#b8ecff'},
-  {c1:'#f7971e',c2:'#ffd200',glow:'rgba(247,151,30,0.42)',border:'rgba(255,205,110,0.45)',shadow:'rgba(247,151,30,0.35)',text:'#ffe8b0'},
-  {c1:'#11998e',c2:'#38ef7d',glow:'rgba(17,153,142,0.42)',border:'rgba(100,235,180,0.45)',shadow:'rgba(17,153,142,0.35)',text:'#b8f7e6'},
-  {c1:'#c94b4b',c2:'#4b134f',glow:'rgba(201,75,75,0.45)',border:'rgba(230,135,135,0.45)',shadow:'rgba(201,75,75,0.36)',text:'#f2c2c2'},
-  {c1:'#ee9ca7',c2:'#ffdde1',glow:'rgba(238,156,167,0.42)',border:'rgba(255,200,210,0.45)',shadow:'rgba(238,156,167,0.35)',text:'#ffe0e5'},
-  {c1:'#9d50bb',c2:'#6e48aa',glow:'rgba(157,80,187,0.45)',border:'rgba(190,140,220,0.45)',shadow:'rgba(157,80,187,0.36)',text:'#e5ccff'},
-  {c1:'#ff9966',c2:'#ff5e62',glow:'rgba(255,153,102,0.42)',border:'rgba(255,180,150,0.45)',shadow:'rgba(255,153,102,0.35)',text:'#ffd8c2'},
-  {c1:'#56ab2f',c2:'#a8e063',glow:'rgba(86,171,47,0.42)',border:'rgba(160,230,120,0.45)',shadow:'rgba(86,171,47,0.35)',text:'#d4ffbe'}
-];
-
-const MAIN_THEMES={
-  violet:{name:'Crimson Violet',a1:'#ff2a55',a2:'#7a00ff',b1:'#7a00ff',b2:'#ff2a55'},
-  cyan:{name:'Cyber Cyan',a1:'#00d2ff',a2:'#0066ff',b1:'#0066ff',b2:'#00d2ff'},
-  mint:{name:'Emerald Mint',a1:'#00f5a0',a2:'#00a896',b1:'#00a896',b2:'#00f5a0'},
-  gold:{name:'Sunset Gold',a1:'#ff8a00',a2:'#e52e71',b1:'#e52e71',b2:'#ff8a00'}
-};
-const EXTRA_THEMES={
-  magenta:{name:'Neon Magenta',a1:'#ff0080',a2:'#7928ca',b1:'#7928ca',b2:'#ff0080'},
-  ocean:{name:'Ocean Blue',a1:'#00c6ff',a2:'#0072ff',b1:'#0072ff',b2:'#00c6ff'},
-  sunset:{name:'Sunset Flame',a1:'#ff512f',a2:'#dd2476',b1:'#dd2476',b2:'#ff512f'},
-  aurora:{name:'Aurora Green',a1:'#43e97b',a2:'#38f9d7',b1:'#38f9d7',b2:'#43e97b'},
-  royal:{name:'Royal Purple',a1:'#8e2de2',a2:'#4a00e0',b1:'#4a00e0',b2:'#8e2de2'},
-  rose:{name:'Rose Pink',a1:'#f857a6',a2:'#ff5858',b1:'#ff5858',b2:'#f857a6'},
-  lava:{name:'Lava Crimson',a1:'#cb2d3e',a2:'#ef473a',b1:'#ef473a',b2:'#cb2d3e'},
-  electric:{name:'Electric Indigo',a1:'#4facfe',a2:'#00f2fe',b1:'#00f2fe',b2:'#4facfe'},
-  amber:{name:'Golden Amber',a1:'#f7971e',a2:'#ffd200',b1:'#ffd200',b2:'#f7971e'},
-  teal:{name:'Deep Teal',a1:'#11998e',a2:'#38ef7d',b1:'#38ef7d',b2:'#11998e'},
-  wine:{name:'Velvet Wine',a1:'#c94b4b',a2:'#4b134f',b1:'#4b134f',b2:'#c94b4b'},
-  quartz:{name:'Rose Quartz',a1:'#ee9ca7',a2:'#ffdde1',b1:'#ffdde1',b2:'#ee9ca7'}
-};
-const ALL_THEMES={...MAIN_THEMES,...EXTRA_THEMES};
-
-const FILTER_TYPES=[
-  {key:'all',name:'All Types'},{key:'movies',name:'Movies'},{key:'series',name:'Web Series'},
-  {key:'reality',name:'Reality Shows'},{key:'anime',name:'Anime'}
-];
-const FILTER_INDUSTRIES=[
-  {key:'all',name:'All Industries',lang:null},{key:'hi',name:'Bollywood',lang:'hi'},
-  {key:'en',name:'Hollywood',lang:'en'},{key:'te',name:'Tollywood',lang:'te'},
-  {key:'ta',name:'Kollywood',lang:'ta'},{key:'ml',name:'Mollywood',lang:'ml'},
-  {key:'kn',name:'Sandalwood',lang:'kn'},{key:'bn',name:'Bengali',lang:'bn'},
-  {key:'mr',name:'Marathi',lang:'mr'},{key:'pa',name:'Punjabi',lang:'pa'},
-  {key:'ko',name:'K-Drama',lang:'ko'},{key:'zh',name:'C-Drama',lang:'zh'},
-  {key:'ja',name:'J-Drama / Anime',lang:'ja'},{key:'tr',name:'Turkish',lang:'tr'},
-  {key:'es',name:'Spanish',lang:'es'},{key:'ur',name:'Pakistani',lang:'ur'}
-];
-const FILTER_GENRES=[
-  {key:'all',name:'All Genres',movie:null,tv:null},{key:'action',name:'Action',movie:28,tv:10759},
-  {key:'adventure',name:'Adventure',movie:12,tv:10759},{key:'comedy',name:'Comedy',movie:35,tv:35},
-  {key:'drama',name:'Drama',movie:18,tv:18},{key:'thriller',name:'Thriller',movie:53,tv:9648},
-  {key:'scifi',name:'Sci-Fi',movie:878,tv:10765},{key:'horror',name:'Horror',movie:27,tv:9648},
-  {key:'romance',name:'Romance',movie:10749,tv:18},{key:'crime',name:'Crime',movie:80,tv:80},
-  {key:'animation',name:'Animation',movie:16,tv:16},{key:'mystery',name:'Mystery',movie:9648,tv:9648},
-  {key:'fantasy',name:'Fantasy',movie:14,tv:10765},{key:'documentary',name:'Documentary',movie:99,tv:99},
-  {key:'reality',name:'Reality-TV',movie:null,tv:10764},{key:'talk',name:'Talk-Show',movie:null,tv:10767},
-  {key:'family',name:'Family',movie:10751,tv:10751},{key:'history',name:'History',movie:36,tv:36},
-  {key:'war',name:'War',movie:10752,tv:10768},{key:'western',name:'Western',movie:37,tv:37}
-];
-const FILTER_YEARS=[
-  {key:'all',name:'All Years'},{key:'2026',name:'2026'},{key:'2025',name:'2025'},
-  {key:'2024',name:'2024'},{key:'2023',name:'2023'},{key:'2022',name:'2022'},
-  {key:'2021',name:'2021'},{key:'2020',name:'2020'},{key:'2019',name:'2019'},
-  {key:'2018',name:'2018'},{key:'2010s',name:'2010s'},{key:'2000s',name:'2000s'}
-];
-const FILTER_RATINGS=[
-  {key:'all',name:'All Ratings',val:null},{key:'9',name:'9+',val:9},
-  {key:'8',name:'8+',val:8},{key:'7',name:'7+',val:7},{key:'6',name:'6+',val:6}
-];
-
-let sites=defaultSites,activeSite=sites[0],currentHeroData=null,heroSlides=[],heroIndex=0,heroAutoTimer=null,currentDetailMovie=null,homeScrollY=0,squishTimer=null,lastDataFetch=0,historyOpen=false,toastTimer=null,suppressSavedClick=false,suppressHistoryClick=false,currentSearchFilter='all',currentTheme='violet';
-let seeAllBaseType='movies',seeAllPage=1,seeAllLoading=false,seeAllFilterOpen=false;
-let activeFilters={type:'all',industry:'all',genre:'all',year:'all',rating:'all'};
-
-function encodePayload(o){return encodeURIComponent(JSON.stringify(o)).replace(/'/g,'%27');}
-function showToast(m){const e=document.getElementById('liquid-toast');if(!e)return;e.innerText=m;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),2500);}
-
-/* 7.0 -> 7.1 VERSION LOCK + PERSISTENT PROMPT */
-function isVersionUpdated(){return parseFloat(APP_VERSION)>=parseFloat(TARGET_VERSION);}
-
-function init10DayPrompt(forceShow=false){
-  const KEY='nk_last_update_done_ts',PENDING_KEY='nk_pending_update',now=Date.now(),tenDays=10*24*60*60*1000;
-  if(isVersionUpdated()){
-    localStorage.removeItem(PENDING_KEY);
-    localStorage.setItem(KEY,now);
-    document.getElementById('prompt-banner').classList.remove('show');
-    const lockEl=document.getElementById('setting-version-lock');
-    if(lockEl){lockEl.innerText='✅ Updated to v'+APP_VERSION;lockEl.style.color='#00f5a0';}
-    return;
-  }
-  const pending=localStorage.getItem(PENDING_KEY);
-  let lastTs=parseInt(localStorage.getItem(KEY)||'0',10);
-  if(!lastTs){localStorage.setItem(KEY,now);lastTs=now;}
-  if(forceShow||pending===TARGET_VERSION||(now-lastTs>=tenDays)){
-    localStorage.setItem(PENDING_KEY,TARGET_VERSION);
-    document.getElementById('prompt-banner').classList.add('show');
-  }
-}
-
-/* Close only hides current view; reload/refresh/reopen/tab-return shows again */
-function closePromptBanner(){
-  document.getElementById('prompt-banner').classList.remove('show');
-  if(!isVersionUpdated())showToast('⚠️ Reload/Reopen/Tab return par reminder fir aayega');
-}
-
-function test10DayPrompt(){
-  localStorage.setItem('nk_last_update_done_ts',Date.now()-(11*24*60*60*1000));
-  localStorage.setItem('nk_pending_update',TARGET_VERSION);
-  init10DayPrompt(true);
-  showToast('⏰ 10-Day Prompt Triggered (v7.0 → v7.1)');
-}
-
-function openDeepSeekUpdate(){
-  document.getElementById('prompt-banner').classList.remove('show');
-  const promptText=`NK Flix app ko v${APP_VERSION} se v${TARGET_VERSION} par update karna hai. Password: Nk flix edoc. Kripya latest features aur fixes add kar do.`;
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(promptText).then(()=>showToast('📋 Prompt copied! DeepSeek me paste karke Send dabao')).catch(()=>showToast('📋 DeepSeek khul raha hai...'));
-  }else showToast('📋 DeepSeek khul raha hai...');
-  setTimeout(()=>window.open('https://chat.deepseek.com/','_blank','noopener,noreferrer'),350);
-}
-
-function applyTheme(k){
-  const t=ALL_THEMES[k]||MAIN_THEMES.violet;currentTheme=k;
-  document.documentElement.style.setProperty('--a1',t.a1);
-  document.documentElement.style.setProperty('--a2',t.a2);
-  document.documentElement.style.setProperty('--b1',t.b1);
-  document.documentElement.style.setProperty('--b2',t.b2);
-  localStorage.setItem('nk_theme',k);renderThemeGrids();
-}
-
-function applyGlassSettings(){
-  const blur=parseInt(localStorage.getItem('nk_glass_blur')||'30',10);
-  const aInt=parseInt(localStorage.getItem('nk_glass_alpha')||'5',10);
-  const bInt=parseInt(localStorage.getItem('nk_glass_border')||'10',10);
-  document.documentElement.style.setProperty('--gblur',blur+'px');
-  document.documentElement.style.setProperty('--gbg',`rgba(255,255,255,${aInt/100})`);
-  document.documentElement.style.setProperty('--gborder',`rgba(255,255,255,${bInt/100})`);
-  const br=document.getElementById('glass-blur-range'),ar=document.getElementById('glass-alpha-range'),bor=document.getElementById('glass-border-range');
-  if(br)br.value=blur;if(ar)ar.value=aInt;if(bor)bor.value=bInt;
-  const bv=document.getElementById('glass-blur-val'),av=document.getElementById('glass-alpha-val'),bov=document.getElementById('glass-border-val');
-  if(bv)bv.innerText=blur+'px';if(av)av.innerText=(aInt/100).toFixed(2);if(bov)bov.innerText=(bInt/100).toFixed(2);
-}
-
-function updateGlassCustom(type,val){
-  if(type==='blur')localStorage.setItem('nk_glass_blur',val);
-  if(type==='alpha')localStorage.setItem('nk_glass_alpha',val);
-  if(type==='border')localStorage.setItem('nk_glass_border',val);
-  applyGlassSettings();
-}
-
-function renderThemeGrids(){
-  const mg=document.getElementById('theme-grid');
-  if(mg)mg.innerHTML=Object.entries(MAIN_THEMES).map(([k,t])=>`<div class="tswatch tap ${currentTheme===k?'active':''}" onclick="applyTheme('${k}')"><span class="tdot" style="background:linear-gradient(135deg,${t.a1},${t.a2})"></span><span class="tname">${t.name}</span></div>`).join('');
-  const eg=document.getElementById('theme-extra-grid');
-  if(eg)eg.innerHTML=Object.entries(EXTRA_THEMES).map(([k,t])=>`<div class="tswatch tap ${currentTheme===k?'active':''}" onclick="applyTheme('${k}')"><span class="tdot" style="background:linear-gradient(135deg,${t.a1},${t.a2})"></span><span class="tname">${t.name}</span></div>`).join('');
-}
-
-function toggleMoreThemes(){
-  const b=document.getElementById('theme-more-btn'),p=document.getElementById('theme-more-panel');
-  if(!b||!p)return;const o=p.classList.toggle('open');b.classList.toggle('open',o);
-}
-
-function initQualityPref(){
-  const s=document.getElementById('quality-select'),q=localStorage.getItem('nk_quality')||'4K';
-  if(s&&[...s.options].some(o=>o.value===q))s.value=q;
-}
-function saveQualityPref(v){localStorage.setItem('nk_quality',v);showToast('Quality set to '+v);}
-
-function checkVersionBanner(){
-  const sv=localStorage.getItem('nk_flix_ver');
-  if(sv&&sv!==APP_VERSION)document.getElementById('update-banner').classList.add('show');
-  else localStorage.setItem('nk_flix_ver',APP_VERSION);
-}
-
-function applyAppUpdate(){
-  localStorage.setItem('nk_flix_ver',APP_VERSION);
-  if('caches' in window)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));
-  setTimeout(()=>location.reload(),200);
-}
-function manualCheckUpdate(){document.getElementById('update-banner').classList.add('show');showToast('Checking for updates...');}
-
-function mergeSites(base,remote){
-  if(!Array.isArray(remote)||remote.length===0)return base;
-  const map=new Map(remote.map(s=>[s.name.toLowerCase(),s]));
-  const out=base.map(s=>{const r=map.get(s.name.toLowerCase());return r?{...s,...r}:s;});
-  remote.forEach(r=>{if(!base.some(b=>b.name.toLowerCase()===r.name.toLowerCase()))out.push(r);});
-  return out;
-}
-
-function applySites(list){
-  sites=list;
-  document.getElementById('setting-domains').innerText=`${sites.length} Sites Connected (Auto)`;
-  renderProviders();
-  const sn=localStorage.getItem('site_name');
-  let idx=sites.findIndex(s=>s.name===sn);
-  if(idx<0)idx=parseInt(localStorage.getItem('site_idx'))||0;
-  if(!sites[idx])idx=0;
-  selectProvider(idx);
-}
-
-window.onload=async()=>{
-  applyTheme(localStorage.getItem('nk_theme')||'violet');
-  applyGlassSettings();
-  initQualityPref();
-  updateNavBlob('home',false);
-  initNavSlider();
-  initPullToRefresh();
-  renderProviders();
-  checkVersionBanner();
-  renderSearchHistory();
-  startAutoUpdateTimer();
-  updateBackTopVisibility();
-  init10DayPrompt();
-
-  const BAN=['sinot','movieslink.pd'];
-  let remote=null;
-  try{
-    const res=await fetch('domains.json?t='+Date.now(),{cache:'no-store'});
-    if(res.ok){
-      const raw=await res.json();
-      remote=raw.filter(s=>!BAN.includes(s.name.toLowerCase()));
-      localStorage.setItem('sites_cache',JSON.stringify(remote));
-    }
-  }catch(e){}
-  if(!remote){try{const c=JSON.parse(localStorage.getItem('sites_cache')||'null');if(Array.isArray(c)&&c.length)remote=c;}catch(e){}}
-  applySites(mergeSites(defaultSites,remote||[]));
-};
-
-function startAutoUpdateTimer(){
-  if(window._aut)clearInterval(window._aut);
-  window._aut=setInterval(()=>{
-    if(document.visibilityState==='visible')loadDynamicData(activeSite.cat||'trending',true);
-  },60000);
-}
-
-document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState==='visible'){
-    const now=Date.now();
-    if(now-lastDataFetch>2*60*1000)loadDynamicData(activeSite.cat||'trending',true);
-    // Show pending version prompt again when returning to tab
-    if(!isVersionUpdated()&&localStorage.getItem('nk_pending_update')===TARGET_VERSION){
-      document.getElementById('prompt-banner').classList.add('show');
-    }
-  }
-});
-
-window.addEventListener('scroll',updateBackTopVisibility,{passive:true});
-function updateBackTopVisibility(){const b=document.getElementById('back-top-btn');if(b)b.classList.toggle('show',window.scrollY>320);}
-
-function initPullToRefresh(){
-  const home=document.getElementById('view-home'),ptr=document.getElementById('ptr-indicator');
-  let sy=0,pulling=false,dist=0;
-  home.addEventListener('touchstart',e=>{
-    if(window.scrollY>2||!home.classList.contains('active')||e.touches.length!==1)return;
-    sy=e.touches[0].clientY;pulling=true;dist=0;
-  },{passive:true});
-  home.addEventListener('touchmove',e=>{
-    if(!pulling)return;
-    const dy=e.touches[0].clientY-sy;
-    if(dy>0&&window.scrollY<=2){
-      dist=Math.min(dy*.45,80);
-      if(dist>18){
-        ptr.classList.add('vis');
-        ptr.style.transform=`translateX(-50%) translateY(${Math.min(dist*.4,26)}px) scale(1)`;
-        ptr.style.opacity=Math.min(.35+dist/90,1);
-      }
-    }
-  },{passive:true});
-  home.addEventListener('touchend',()=>{
-    if(!pulling)return;
-    pulling=false;ptr.style.transform='';ptr.style.opacity='';
-    if(dist>=52){
-      ptr.classList.add('vis','spin');
-      loadDynamicData(activeSite.cat||'trending',true).then(()=>setTimeout(()=>{ptr.classList.remove('vis','spin');showToast('Recent, Movies & Series Updated');},450));
-    }else ptr.classList.remove('vis','spin');
-    dist=0;
-  },{passive:true});
-}
-
-function manualRefreshContent(){showToast('Refreshing all sections...');loadDynamicData(activeSite.cat||'trending',true).then(()=>showToast('All Sections Updated'));}
-function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('drawer-overlay').classList.add('active');document.body.classList.add('locked');}
-function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawer-overlay').classList.remove('active');if(!document.getElementById('bottom-sheet').classList.contains('open'))document.body.classList.remove('locked');}
-
-function renderProviders(){
-  document.getElementById('provider-list').innerHTML=sites.map((s,i)=>`<div class="pitem tap ${s.name===activeSite.name?'active':''}" onclick="selectProvider(${i})"><div class="picon">${s.name.substring(0,2).toUpperCase()}</div><div style="font-weight:600;font-size:15px;">${s.name}</div></div>`).join('');
-}
-
-function selectProvider(idx){
-  if(!sites[idx])idx=0;
-  activeSite=sites[idx];
-  localStorage.setItem('site_idx',idx);
-  localStorage.setItem('site_name',activeSite.name);
-  const dn=activeSite.name.length>10?activeSite.name.slice(0,10)+'…':activeSite.name;
-  document.getElementById('header-title').innerText=dn;
-  document.getElementById('hero-site').innerText=activeSite.name;
-  document.getElementById('hero-cat').innerText=activeSite.cat||'Latest';
-  closeDrawer();renderProviders();loadDynamicData(activeSite.cat||'trending');
-}
-
-function getTodayStr(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
-
-function getEndpoints(cat){
-  const today=getTodayStr(),cb=Date.now(),ds=Math.floor(Date.now()/86400000);
-  let recent=`${TMDB_BASE}/trending/movie/day?api_key=${TMDB_API_KEY}&page=${(ds%5)+1}&t=${cb}`;
-  let movies=`${TMDB_BASE}/movie/popular?api_key=${TMDB_API_KEY}&page=${(ds%4)+1}&t=${cb}`;
-  let series=`${TMDB_BASE}/tv/popular?api_key=${TMDB_API_KEY}&page=${(ds%4)+1}&t=${cb}`;
-  switch(cat){
-    case 'bengali':
-      recent=`${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_original_language=bn&sort_by=primary_release_date.desc&primary_release_date.lte=${today}&t=${cb}`;
-      movies=`${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_original_language=bn&sort_by=popularity.desc&t=${cb}`;
-      series=`${TMDB_BASE}/discover/tv?api_key=${TMDB_API_KEY}&with_original_language=bn&sort_by=popularity.desc&t=${cb}`;break;
-    case 'hindi':case 'bollywood':case 'indian':
-      recent=`${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_original_language=hi&sort_by=primary_release_date.desc&primary_release_date.lte=${today}&t=${cb}`;
-      movies=`${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_original_language=hi&sort_by=popularity.desc&page=${(ds%3)+1}&t=${cb}`;
-      series=`${TMDB_BASE}/discover/tv?api_key=${TMDB_API_KEY}&with_original_language=hi&sort_by=popularity.desc&t=${cb}`;break;
-    case 'action':
-      recent=`${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=28&sort_by=primary_release_date.desc&primary_release_date.lte=${today}&t=${cb}`;
-      movies=`${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=28&sort_by=popularity.desc&t=${cb}`;
-      series=`${TMDB_BASE}/discover/tv?api_key=${TMDB_API_KEY}&with_genres=10759&sort_by=popularity.desc&t=${cb}`;break;
-    case 'thriller':
-      recent=`${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=53&sort_by=primary_release_date.desc&primary_release_date.lte=${today}&t=${cb}`;
-      movies=`${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=53&sort_by=popularity.desc&t=${cb}`;
-      series=`${TMDB_BASE}/discover/tv?api_key=${TMDB_API_KEY}&with_genres=9648&sort_by=popularity.desc&t=${cb}`;break;
-    case 'scifi':
-      recent=`${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=878&sort_by=primary_release_date.desc&primary_release_date.lte=${today}&t=${cb}`;
-      movies=`${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=878&sort_by=popularity.desc&t=${cb}`;
-      series=`${TMDB_BASE}/discover/tv?api_key=${TMDB_API_KEY}&with_genres=10765&sort_by=popularity.desc&t=${cb}`;break;
-    case 'adventure':
-      recent=`${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=12&sort_by=primary_release_date.desc&primary_release_date.lte=${today}&t=${cb}`;
-      movies=`${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=12&sort_by=popularity.desc&t=${cb}`;
-      series=`${TMDB_BASE}/discover/tv?api_key=${TMDB_API_KEY}&with_genres=10759&sort_by=popularity.desc&t=${cb}`;break;
-    case 'drama':
-      recent=`${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=18&sort_by=primary_release_date.desc&primary_release_date.lte=${today}&t=${cb}`;
-      movies=`${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=18&sort_by=popularity.desc&t=${cb}`;
-      series=`${TMDB_BASE}/discover/tv?api_key=${TMDB_API_KEY}&with_genres=18&sort_by=popularity.desc&t=${cb}`;break;
-    case 'comedy':
-      recent=`${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=35&sort_by=primary_release_date.desc&primary_release_date.lte=${today}&t=${cb}`;
-      movies=`${TMDB_BASE}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=35&sort_by=popularity.desc&t=${cb}`;
-      series=`${TMDB_BASE}/discover/tv?api_key=${TMDB_API_KEY}&with_genres=35&sort_by=popularity.desc&t=${cb}`;break;
-    case 'series':case 'histream':
-      recent=`${TMDB_BASE}/tv/on_the_air?api_key=${TMDB_API_KEY}&t=${cb}`;
-      movies=`${TMDB_BASE}/tv/top_rated?api_key=${TMDB_API_KEY}&t=${cb}`;
-      series=`${TMDB_BASE}/tv/airing_today?api_key=${TMDB_API_KEY}&t=${cb}`;break;
-    case 'new':
-      recent=`${TMDB_BASE}/movie/now_playing?api_key=${TMDB_API_KEY}&region=IN&t=${cb}`;
-      movies=`${TMDB_BASE}/movie/upcoming?api_key=${TMDB_API_KEY}&t=${cb}`;break;
-    case 'top':
-      recent=`${TMDB_BASE}/movie/top_rated?api_key=${TMDB_API_KEY}&t=${cb}`;
-      movies=`${TMDB_BASE}/movie/top_rated?api_key=${TMDB_API_KEY}&page=2&t=${cb}`;break;
-  }
-  return {recent,movies,series};
-}
-
-async function loadDynamicData(cat,silent=false){
-  if(!silent){
-    document.getElementById('home-sections').style.display='none';
-    document.getElementById('home-loader').style.display='block';
-    document.getElementById('hero-title').innerText='Loading...';
-  }
-  const urls=getEndpoints(cat);
-  try{
-    const [r1,r2,r3]=await Promise.all([fetch(urls.recent,{cache:'no-store'}),fetch(urls.movies,{cache:'no-store'}),fetch(urls.series,{cache:'no-store'})]);
-    const d1=await r1.json(),d2=await r2.json(),d3=await r3.json();
-    const rec=(d1.results&&d1.results.length>0)?d1.results.slice(0,12):(d2.results||[]).slice(0,12);
-    const mov=(d2.results&&d2.results.length>0)?d2.results.slice(0,12):(d1.results||[]).slice(0,12);
-    const ser=(d3.results&&d3.results.length>0)?d3.results.slice(0,12):(d1.results||[]).slice(0,12);
-    renderHomeUI(rec,mov,ser);
-    lastDataFetch=Date.now();updateLastUpdatedText();
-  }catch(e){
-    try{
-      const fb=await(await fetch(`${TMDB_BASE}/trending/movie/day?api_key=${TMDB_API_KEY}&t=${Date.now()}`,{cache:'no-store'})).json();
-      renderHomeUI(fb.results,fb.results,fb.results);
-      lastDataFetch=Date.now();updateLastUpdatedText();
-    }catch(err){}
-  }
-  document.getElementById('home-loader').style.display='none';
-  document.getElementById('home-sections').style.display='block';
-}
-
-function updateLastUpdatedText(){
-  const el=document.getElementById('setting-last-updated');
-  if(el){const d=new Date();el.innerText=`Auto-updated at ${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}`;}
-}
-
-function normalizeItem(i){
-  const title=i.title||i.name||'Untitled';
-  const img=i.poster_path?IMG_BASE+i.poster_path:(i.img||'https://via.placeholder.com/300x450/15151a/fff?text=No+Image');
-  const backdrop=i.backdrop_path?BG_BASE+i.backdrop_path:img;
-  const rating=i.vote_average?Number(i.vote_average).toFixed(1):null;
-  const date=i.release_date||i.first_air_date||'';
-  return {title,img,backdrop,rating,year:date?date.slice(0,4):''};
-}
-
-function renderHomeUI(recent,movies,series){
-  if(!recent||recent.length===0)return;
-  const nr=recent.map(normalizeItem),nm=movies.map(normalizeItem),ns=series.map(normalizeItem);
-  heroSlides=nr.slice(0,5);heroIndex=0;renderHeroSlide(0);startHeroAuto();
-  const card=i=>{
-    const st=i.title.replace(/"/g,'&quot;'),p=encodePayload({title:i.title,img:i.img});
-    return `<div class="card tap" onclick="openSheet('${p}')"><div class="cwrap"><img src="${i.img}" loading="lazy" onerror="this.src='https://via.placeholder.com/300x450/15151a/fff?text=No+Image'"></div><p title="${st}">${i.title}</p></div>`;
-  };
-  document.getElementById('list-recent').innerHTML=nr.map(card).join('');
-  document.getElementById('list-movies').innerHTML=nm.map(card).join('');
-  document.getElementById('list-series').innerHTML=ns.map(card).join('');
-}
-
-function renderHeroSlide(idx){
-  if(!heroSlides.length)return;
-  heroIndex=((idx%heroSlides.length)+heroSlides.length)%heroSlides.length;
-  const s=heroSlides[heroIndex];
-  currentHeroData={title:s.title,img:s.img,backdrop:s.backdrop};
-  document.getElementById('hero-bg').style.backgroundImage=`url("${s.backdrop}")`;
-  const ie=document.getElementById('hero-img');ie.src=s.img;ie.dataset.backdrop=s.backdrop;
-  document.getElementById('hero-title').innerText=s.title;
-  const de=document.getElementById('hero-dots');
-  if(de)de.innerHTML=heroSlides.map((_,i)=>`<div class="hdot ${i===heroIndex?'active':''}" onclick="goHeroSlide(${i})"></div>`).join('');
-}
-function heroImgFallback(){const e=document.getElementById('hero-img');if(e&&e.dataset.backdrop&&e.src!==e.dataset.backdrop)e.src=e.dataset.backdrop;else e.src='https://via.placeholder.com/300x450/15151a/fff?text=Poster';}
-function goHeroSlide(i){renderHeroSlide(i);startHeroAuto();}
-function startHeroAuto(){clearInterval(heroAutoTimer);heroAutoTimer=setInterval(()=>{if(!document.getElementById('view-home').classList.contains('active'))return;if(document.getElementById('bottom-sheet').classList.contains('open'))return;if(heroSlides.length>1)renderHeroSlide(heroIndex+1);},4500);}
-(function(){const h=document.getElementById('hero-section');let sx=0,sy=0,st=0;h.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();},{passive:true});h.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy,dt=Date.now()-st;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4&&dt<500){if(dx<0)renderHeroSlide(heroIndex+1);else renderHeroSlide(heroIndex-1);startHeroAuto();}},{passive:true});})();
-
-/* SEE ALL + FILTER */
-function openSeeAll(type){
-  seeAllBaseType=type;seeAllPage=1;
-  activeFilters={type:'all',industry:'all',genre:'all',year:'all',rating:'all'};
-  seeAllFilterOpen=false;
-  document.getElementById('seeall-title').innerText=({recent:'Recent Uploads',movies:'Movies',series:'Web Series'})[type]||'Browse';
-  document.getElementById('seeall-filter-shutter').classList.remove('open');
-  renderSeeAllFilterChips();
-  document.getElementById('seeall-view').classList.add('open');
-  document.body.classList.add('locked');
-  document.getElementById('seeall-scroll').scrollTop=0;
-  fetchSeeAll(true);
-}
-function closeSeeAll(){document.getElementById('seeall-view').classList.remove('open');document.body.classList.remove('locked');}
-function toggleSeeAllFilters(){seeAllFilterOpen=!seeAllFilterOpen;document.getElementById('seeall-filter-shutter').classList.toggle('open',seeAllFilterOpen);}
-
-function renderSeeAllFilterChips(){
-  document.getElementById('filter-type-row').innerHTML=FILTER_TYPES.map(t=>`<div class="fchip ${activeFilters.type===t.key?'active':''}" onclick="setSeeAllFilter('type','${t.key}')">${t.name}</div>`).join('');
-  document.getElementById('filter-industry-row').innerHTML=FILTER_INDUSTRIES.map(x=>`<div class="fchip ${activeFilters.industry===x.key?'active':''}" onclick="setSeeAllFilter('industry','${x.key}')">${x.name}</div>`).join('');
-  document.getElementById('filter-genre-row').innerHTML=FILTER_GENRES.map(x=>`<div class="fchip ${activeFilters.genre===x.key?'active':''}" onclick="setSeeAllFilter('genre','${x.key}')">${x.name}</div>`).join('');
-  document.getElementById('filter-year-row').innerHTML=FILTER_YEARS.map(x=>`<div class="fchip ${activeFilters.year===x.key?'active':''}" onclick="setSeeAllFilter('year','${x.key}')">${x.name}</div>`).join('');
-  document.getElementById('filter-rating-row').innerHTML=FILTER_RATINGS.map(x=>`<div class="fchip ${activeFilters.rating===x.key?'active':''}" onclick="setSeeAllFilter('rating','${x.key}')">${x.name}</div>`).join('');
-}
-function setSeeAllFilter(g,k){if(activeFilters[g]===k)return;activeFilters[g]=k;seeAllPage=1;renderSeeAllFilterChips();fetchSeeAll(true);}
-
-function resolveSeeAllMediaType(){
-  if(activeFilters.type==='movies')return 'movie';
-  if(activeFilters.type==='series'||activeFilters.type==='reality'||activeFilters.type==='anime')return 'tv';
-  const g=FILTER_GENRES.find(x=>x.key===activeFilters.genre);
-  if(g&&g.movie===null&&g.tv!==null)return 'tv';
-  return seeAllBaseType==='series'?'tv':'movie';
-}
-
-function buildSeeAllUrl(page){
-  const isTV=resolveSeeAllMediaType()==='tv',today=getTodayStr(),cb=Date.now();
-  const params=[`api_key=${TMDB_API_KEY}`,`page=${page}`,`t=${cb}`];
-  const base=`${TMDB_BASE}/discover/${isTV?'tv':'movie'}`;
-  if(activeFilters.type==='reality'||activeFilters.genre==='reality'){params.push('with_genres=10764','sort_by=popularity.desc');}
-  else if(activeFilters.type==='anime'){params.push('with_genres=16','with_original_language=ja','sort_by=popularity.desc');}
-  else{
-    if(seeAllBaseType==='recent'&&activeFilters.type==='all'&&activeFilters.year==='all'){
-      params.push(isTV?'sort_by=first_air_date.desc':'sort_by=primary_release_date.desc');
-      params.push(isTV?`first_air_date.lte=${today}`:`primary_release_date.lte=${today}`);
-    }else params.push('sort_by=popularity.desc');
-    const g=FILTER_GENRES.find(x=>x.key===activeFilters.genre);
-    if(g&&activeFilters.genre!=='all'&&activeFilters.genre!=='reality'&&activeFilters.genre!=='talk'){
-      const gid=isTV?g.tv:g.movie;if(gid)params.push(`with_genres=${gid}`);
-    }
-  }
-  const ind=FILTER_INDUSTRIES.find(x=>x.key===activeFilters.industry);
-  if(ind&&ind.lang)params.push(`with_original_language=${ind.lang}`);
-  if(activeFilters.year!=='all'){
-    const y=activeFilters.year;
-    if(y==='2010s'){params.push(isTV?'first_air_date.gte=2010-01-01':'primary_release_date.gte=2010-01-01');params.push(isTV?'first_air_date.lte=2019-12-31':'primary_release_date.lte=2019-12-31');}
-    else if(y==='2000s'){params.push(isTV?'first_air_date.gte=2000-01-01':'primary_release_date.gte=2000-01-01');params.push(isTV?'first_air_date.lte=2009-12-31':'primary_release_date.lte=2009-12-31');}
-    else params.push(isTV?`first_air_date_year=${y}`:`primary_release_year=${y}`);
-  }
-  const rate=FILTER_RATINGS.find(x=>x.key===activeFilters.rating);
-  if(rate&&rate.val)params.push(`vote_average.gte=${rate.val}`,'vote_count.gte=40');
-  return `${base}?${params.join('&')}`;
-}
-
-function renderSeeAllSkeletons(){
-  const g=document.getElementById('seeall-grid');
-  document.getElementById('seeall-load-more').style.display='none';
-  g.innerHTML=Array(6).fill('<div class="sacard"><div class="saimg" style="background:#14141a"></div><div class="sk-l" style="width:90%;height:12px"></div></div>').join('');
-}
-
-async function fetchSeeAll(reset=false){
-  if(seeAllLoading)return;
-  seeAllLoading=true;
-  const grid=document.getElementById('seeall-grid'),btn=document.getElementById('seeall-load-more');
-  if(reset)renderSeeAllSkeletons();else btn.innerText='Loading...';
-  try{
-    const res=await fetch(buildSeeAllUrl(seeAllPage),{cache:'no-store'});
-    const data=await res.json(),results=data.results||[];
-    if(reset)grid.innerHTML='';
-    if(results.length===0&&seeAllPage===1){
-      grid.innerHTML='<div class="saempty">No results found.<br>Try changing Category or Year.</div>';
-      btn.style.display='none';
-    }else{
-      const html=results.map(raw=>{
-        const i=normalizeItem(raw),st=i.title.replace(/"/g,'&quot;'),p=encodePayload({title:i.title,img:i.img});
-        return `<div class="sacard tap" onclick="openSheet('${p}')"><div class="saimg">${i.rating?`<span class="sabadge">★ ${i.rating}</span>`:''}<img src="${i.img}" loading="lazy" onerror="this.src='https://via.placeholder.com/300x450/15151a/fff?text=No+Image'"></div><p title="${st}">${i.title}</p>${i.year?`<small>${i.year}</small>`:''}</div>`;
-      }).join('');
-      if(reset)grid.innerHTML=html;else grid.insertAdjacentHTML('beforeend',html);
-      const tp=Math.min(data.total_pages||1,20);
-      btn.style.display=seeAllPage<tp?'block':'none';
-      btn.innerText='Load More';
-    }
-  }catch(e){
-    if(reset)grid.innerHTML='<div class="saempty">⚠️ Unable to load results.</div>';
-    btn.innerText='Load More';
-  }finally{seeAllLoading=false;}
-}
-function loadMoreSeeAll(){if(seeAllLoading)return;seeAllPage++;fetchSeeAll(false);}
-
-/* BOTTOM SHEET */
-function openHeroSheet(){const t=heroSlides[heroIndex]||currentHeroData;if(t&&t.title)openSheet(encodePayload({title:t.title,img:t.img}));}
-function openSheet(movie){
-  if(typeof movie==='string'){try{currentDetailMovie=JSON.parse(decodeURIComponent(movie));}catch(e){return;}}
-  else currentDetailMovie=movie;
-  if(!currentDetailMovie||!currentDetailMovie.title)return;
-  document.getElementById('det-img').src=currentDetailMovie.img||'';
-  document.getElementById('det-title').innerText=currentDetailMovie.title;
-  document.getElementById('det-meta').innerText=`Search on ${activeSite.name}`;
-  updateWatchButton();
-  document.getElementById('bottom-sheet').classList.add('open');
-  document.getElementById('sheet-overlay').classList.add('active');
-  document.body.classList.add('locked');
-}
-function closeSheet(){document.getElementById('bottom-sheet').classList.remove('open');document.getElementById('sheet-overlay').classList.remove('active');if(!document.getElementById('drawer').classList.contains('open')&&!document.getElementById('seeall-view').classList.contains('open'))document.body.classList.remove('locked');}
-
-function buildSearchUrl(site,query){
-  let base=site.base.replace(/\/+$/,'');
-  if(!site.path||site.path.trim()==='')return base+'/';
-  const isHash=site.path.includes('#');
-  let q;
-  if(site.name.toLowerCase()==='mwsguy'){
-    const c=query.replace(/[:•|/\\?&=#%]+/g,' ').replace(/\s+/g,'-').trim();
-    q=encodeURIComponent(c).replace(/%2D/gi,'-');
-  }else if(isHash){
-    const c=query.replace(/[:•|/\\?&=#%]+/g,' ').replace(/\s+/g,' ').trim();
-    q=encodeURIComponent(c);
-  }else q=encodeURIComponent(query).replace(/%20/g,'+');
-  const path=site.path.startsWith('/')?site.path:'/'+site.path;
-  return base+path+q;
-}
-
-function updateWatchButton(){
-  if(!currentDetailMovie)return;
-  const b=document.getElementById('final-watch-btn');
-  if(activeSite.path&&activeSite.path.trim()!==''){
-    b.href=buildSearchUrl(activeSite,currentDetailMovie.title);
-    b.innerHTML='<div>▶ Get Download Link</div><div>⬇️</div>';b.onclick=null;
-  }else{
-    b.href=activeSite.base;
-    b.innerHTML='<div>📋 Copy Name & Open</div><div>🌐</div>';
-    b.onclick=()=>{navigator.clipboard.writeText(currentDetailMovie.title);showToast('Movie name copied!');};
-  }
-}
-
-function openBrowserDirect(){if(currentDetailMovie)window.open(document.getElementById('final-watch-btn').href,'_blank','noopener,noreferrer');}
-function saveCurrentMovie(){
-  if(!currentDetailMovie)return;
-  let s=JSON.parse(localStorage.getItem('saved_movies')||'[]');
-  if(!s.some(m=>m.title===currentDetailMovie.title)){s.push(currentDetailMovie);localStorage.setItem('saved_movies',JSON.stringify(s));showToast('🔖 Movie Saved!');}
-  else showToast('Already in Saved Library');
-}
-function shareCurrentMovie(){
-  if(!currentDetailMovie)return;
-  const title=currentDetailMovie.title,u=buildSearchUrl(activeSite,title);
-  const d={title:`NK Flix — ${title}`,text:`🎬 Watch "${title}" on NK Flix (${activeSite.name})`,url:u};
-  if(navigator.share)navigator.share(d).catch(()=>{});
-  else if(navigator.clipboard)navigator.clipboard.writeText(`${d.text}\n${d.url}`).then(()=>showToast('🔗 Share link copied!')).catch(()=>{});
-}
-
-/* HISTORY */
-function getSearchHistory(){try{return JSON.parse(localStorage.getItem('search_history')||'[]');}catch(e){return[];}}
-function saveSearchHistory(q){
-  if(!q||q.trim().length<2)return;
-  const c=q.trim();let h=getSearchHistory().filter(x=>x.toLowerCase()!==c.toLowerCase());
-  h.unshift(c);if(h.length>15)h=h.slice(0,15);
-  localStorage.setItem('search_history',JSON.stringify(h));
-  if(historyOpen)renderSearchHistory();
-}
-function clearSearchHistory(){localStorage.removeItem('search_history');renderSearchHistory();showToast('Search history cleared');}
-function deleteSingleHistory(q){
-  let h=getSearchHistory().filter(x=>x.toLowerCase()!==q.toLowerCase());
-  localStorage.setItem('search_history',JSON.stringify(h));
-  renderSearchHistory();showToast(`🗑️ "${q}" removed`);
-}
-function toggleHistory(){
-  historyOpen=!historyOpen;
-  document.getElementById('history-toggle').classList.toggle('open',historyOpen);
-  document.getElementById('history-panel').classList.toggle('open',historyOpen);
-  if(historyOpen)renderSearchHistory();
-}
-function handleSearchInput(){if(historyOpen)renderSearchHistory();}
-
-function renderSearchHistory(){
-  const el=document.getElementById('history-list');if(!el)return;
-  const h=getSearchHistory(),f=(document.getElementById('search-input').value||'').trim().toLowerCase();
-  const list=f?h.filter(x=>x.toLowerCase().includes(f)):h;
-  if(!list.length){el.innerHTML=`<div class="hempty">${h.length?'No matching history':'No search history yet'}</div>`;return;}
-  el.innerHTML=list.map(q=>`<div class="hchip" data-q="${q.replace(/"/g,'&quot;')}" onclick="handleHistoryClick('${encodePayload({q})}')"><span class="h-q">🕘 ${q}</span><span class="h-go">Hold to delete</span></div>`).join('');
-  bindHistoryLongPress();
-}
-function handleHistoryClick(payload){
-  if(suppressHistoryClick)return;
-  try{
-    const d=JSON.parse(decodeURIComponent(payload));
-    document.getElementById('search-input').value=d.q;
-    historyOpen=false;
-    document.getElementById('history-toggle').classList.remove('open');
-    document.getElementById('history-panel').classList.remove('open');
-    executeSearch();
-  }catch(e){}
-}
-function bindHistoryLongPress(){
-  document.querySelectorAll('.hchip').forEach(el=>{
-    let t=null,sx=0,sy=0;
-    const start=(x,y)=>{sx=x;sy=y;el.classList.add('holding');t=setTimeout(()=>{suppressHistoryClick=true;el.classList.remove('holding');if(navigator.vibrate)navigator.vibrate(35);deleteSingleHistory(el.dataset.q||'');setTimeout(()=>{suppressHistoryClick=false;},350);},650);};
-    const cancel=()=>{clearTimeout(t);el.classList.remove('holding');};
-    el.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;start(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
-    el.addEventListener('touchmove',e=>{if(!e.touches.length)return;const dx=Math.abs(e.touches[0].clientX-sx),dy=Math.abs(e.touches[0].clientY-sy);if(dx>10||dy>10)cancel();},{passive:true});
-    el.addEventListener('touchend',()=>cancel(),{passive:true});
-    el.addEventListener('touchcancel',()=>cancel(),{passive:true});
-    el.addEventListener('mousedown',e=>{if(e.button!==0)return;start(e.clientX,e.clientY);});
-    el.addEventListener('mousemove',e=>{const dx=Math.abs(e.clientX-sx),dy=Math.abs(e.clientY-sy);if(dx>10||dy>10)cancel();});
-    el.addEventListener('mouseup',()=>cancel());el.addEventListener('mouseleave',()=>cancel());
-    el.addEventListener('contextmenu',e=>e.preventDefault());
-  });
-}
-
-/* NAV */
-const navOrder=['home','search','saved','settings'];
-function updateNavBlob(v,anim=true){
-  const idx=navOrder.indexOf(v),pos=document.getElementById('nav-blob-pos'),lens=document.getElementById('nav-blob-lens');
-  if(!pos||!lens||idx<0)return;
-  pos.style.transform=`translateX(${idx*100}%)`;
-  if(!anim){pos.classList.remove('lifted','dragging');lens.classList.remove('squish');return;}
-  pos.classList.add('lifted');lens.classList.remove('squish');void lens.offsetWidth;lens.classList.add('squish');
-  clearTimeout(squishTimer);squishTimer=setTimeout(()=>lens.classList.remove('squish'),620);
-}
-function navClick(v){const n=document.getElementById('bottom-nav');if(n&&n.dataset.justDragged)return;switchView(v,true);}
-
-function initNavSlider(){
-  const nav=document.getElementById('bottom-nav'),pos=document.getElementById('nav-blob-pos'),lens=document.getElementById('nav-blob-lens');
-  if(!nav||!pos)return;
-  let drag=false,moved=false,sx=0,base=0,cur=0,w=0,startIdx=0,raf=null;
-  const getIdx=()=>{const a=document.querySelector('.nitem.active');return a?Math.max(0,navOrder.indexOf(a.id.replace('nav-',''))):0;};
-  const apply=()=>{pos.style.transform=`translateX(${cur}%)`;raf=null;};
-  const start=cx=>{
-    delete nav.dataset.justDragged;clearTimeout(nav._dct);
-    drag=true;moved=false;sx=cx;startIdx=getIdx();base=startIdx*100;cur=base;
-    w=(pos.parentElement.clientWidth-16)/navOrder.length;
-    pos.style.transition='none';pos.classList.remove('lifted');if(lens)lens.classList.remove('squish');pos.classList.add('dragging');
-  };
-  const move=cx=>{
-    if(!drag)return;
-    const dx=cx-sx;if(Math.abs(dx)>8)moved=true;
-    cur=Math.max(0,Math.min((navOrder.length-1)*100,base+(dx/w)*100));
-    if(!raf)raf=requestAnimationFrame(apply);
-  };
-  const end=cx=>{
-    if(!drag)return;
-    drag=false;if(raf){cancelAnimationFrame(raf);raf=null;}
-    pos.style.transition='';pos.classList.remove('dragging');
-    if(moved){
-      const ti=Math.max(0,Math.min(navOrder.length-1,Math.round(cur/100)));
-      switchView(navOrder[ti],true);
-      nav.dataset.justDragged='1';clearTimeout(nav._dct);
-      nav._dct=setTimeout(()=>{delete nav.dataset.justDragged;},300);
-    }else updateNavBlob(navOrder[startIdx],false);
-  };
-  nav.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;start(e.touches[0].clientX);},{passive:true});
-  nav.addEventListener('touchmove',e=>{if(!drag||e.touches.length!==1)return;move(e.touches[0].clientX);},{passive:true});
-  nav.addEventListener('touchend',e=>{const x=e.changedTouches[0]?e.changedTouches[0].clientX:sx;end(x);},{passive:true});
-  nav.addEventListener('touchcancel',()=>end(sx),{passive:true});
-  nav.addEventListener('mousedown',e=>{
-    if(e.button!==0)return;start(e.clientX);
-    const mm=ev=>move(ev.clientX),mu=ev=>{window.removeEventListener('mousemove',mm);window.removeEventListener('mouseup',mu);end(ev.clientX);};
-    window.addEventListener('mousemove',mm);window.addEventListener('mouseup',mu);
-  });
-}
-
-function switchView(v,anim=true){
-  if(document.getElementById('view-home').classList.contains('active'))homeScrollY=window.scrollY;
-  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
-  document.querySelectorAll('.nitem').forEach(x=>x.classList.remove('active'));
-  document.getElementById('view-'+v).classList.add('active');
-  const ne=document.getElementById('nav-'+v);if(ne)ne.classList.add('active');
-  updateNavBlob(v,anim);
-  if(v==='saved')loadSaved();
-  if(v==='search')renderSearchHistory();
-  if(v==='settings'){updateLastUpdatedText();renderThemeGrids();applyGlassSettings();}
-  if(v==='home')setTimeout(()=>window.scrollTo({top:homeScrollY,behavior:'instant'}),10);
-  else window.scrollTo(0,0);
-}
-
-function loadSaved(){
-  const saved=JSON.parse(localStorage.getItem('saved_movies')||'[]'),box=document.getElementById('saved-items'),fi=document.getElementById('saved-search-input');
-  const q=(fi?fi.value:'').trim().toLowerCase();
-  const list=q?saved.filter(m=>m.title.toLowerCase().includes(q)):saved;
-  if(!saved.length){box.innerHTML='<p style="color:var(--muted);text-align:center;margin-top:40px;">No saved movies yet.</p>';return;}
-  if(!list.length){box.innerHTML='<p style="color:var(--muted);text-align:center;margin-top:40px;">No matching saved movie.</p>';return;}
-  box.innerHTML=list.map(m=>{
-    const ri=saved.findIndex(x=>x.title===m.title),p=encodePayload(m),st=m.title.replace(/"/g,'&quot;'),th=m.img||'https://via.placeholder.com/100x140/15151a/fff?text=🎬';
-    return `<div class="sitem tap" data-idx="${ri}" onclick="handleSavedClick('${p}')"><img class="sthumb" src="${th}" onerror="this.style.display='none'"><div class="sinfo"><strong>${st}</strong><span>Tap to open • Hold to delete</span></div></div>`;
-  }).join('');
-  bindSavedLongPress();
-}
-function handleSavedClick(p){if(suppressSavedClick)return;openSheet(p);}
-function bindSavedLongPress(){
-  document.querySelectorAll('.sitem').forEach(el=>{
-    let t=null,sx=0,sy=0;
-    const start=(x,y)=>{sx=x;sy=y;el.classList.add('holding');t=setTimeout(()=>{suppressSavedClick=true;el.classList.remove('holding');if(navigator.vibrate)navigator.vibrate(35);deleteSavedMovie(parseInt(el.dataset.idx));setTimeout(()=>{suppressSavedClick=false;},350);},650);};
-    const cancel=()=>{clearTimeout(t);el.classList.remove('holding');};
-    el.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;start(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
-    el.addEventListener('touchmove',e=>{if(!e.touches.length)return;const dx=Math.abs(e.touches[0].clientX-sx),dy=Math.abs(e.touches[0].clientY-sy);if(dx>10||dy>10)cancel();},{passive:true});
-    el.addEventListener('touchend',()=>cancel(),{passive:true});
-    el.addEventListener('touchcancel',()=>cancel(),{passive:true});
-    el.addEventListener('mousedown',e=>{if(e.button!==0)return;start(e.clientX,e.clientY);});
-    el.addEventListener('mousemove',e=>{const dx=Math.abs(e.clientX-sx),dy=Math.abs(e.clientY-sy);if(dx>10||dy>10)cancel();});
-    el.addEventListener('mouseup',()=>cancel());el.addEventListener('mouseleave',()=>cancel());
-    el.addEventListener('contextmenu',e=>e.preventDefault());
-  });
-}
-function deleteSavedMovie(idx){
-  let s=JSON.parse(localStorage.getItem('saved_movies')||'[]');if(!s[idx])return;
-  const r=s[idx];s.splice(idx,1);localStorage.setItem('saved_movies',JSON.stringify(s));loadSaved();showToast(`🗑️ "${r.title}" deleted`);
-}
-
-/* SEARCH */
-function handleEnterSearch(e){if(e.key==='Enter')executeSearch();}
-function isGibberish(str){
-  const s=str.toLowerCase().replace(/[^a-z0-9\s]/g,'').trim();
-  return s.length<2||/(.)\1{3,}/.test(s)||(!/[aeiouy0-9]/.test(s)&&s.length>3)||/[bcdfghjklmnpqrstvwxz]{5,}/.test(s);
-}
-function buildThemedResultHTML(site,idx,url,q,isManual,delay){
-  const t=siteThemes[idx%siteThemes.length],b=site.name.substring(0,2).toUpperCase();
-  const vars=`--c1:${t.c1};--c2:${t.c2};--c1-glow:${t.glow};--c2-glow:${t.glow};--c-border:${t.border};--c-shadow:${t.shadow};--c-text:${t.text};animation-delay:${delay}ms;`;
-  const icon=isManual?'📋':'🎬';
-  const sub=isManual?`"${q}" copied • Tap to open site & paste`:`Direct search for "${q}"`;
-  const sq=q.replace(/'/g,"\\'");
-  const clk=isManual?`onclick="navigator.clipboard.writeText('${sq}');showToast('Name copied!');"`:'';
-  return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="ritem themed reveal tap" data-type="${isManual?'manual':'direct'}" style="${vars}" ${clk}><div class="rhead"><span class="rbadge" style="background:linear-gradient(135deg,${t.c1},${t.c2})">${b}</span><strong>${icon} ${site.name}</strong></div><span>${sub}</span></a>`;
-}
-function setSearchFilter(f){currentSearchFilter=f;document.querySelectorAll('#search-filter-pills .pill').forEach(p=>p.classList.toggle('active',p.dataset.filter===f));applySearchFilterVisibility();}
-function applySearchFilterVisibility(){
-  const dw=document.getElementById('res-direct'),cw=document.getElementById('res-copy'),dv=document.getElementById('search-divider');
-  document.querySelectorAll('#res-direct .ritem').forEach(e=>e.style.display=(currentSearchFilter==='all'||currentSearchFilter==='direct')?'block':'none');
-  document.querySelectorAll('#res-copy .ritem').forEach(e=>e.style.display=(currentSearchFilter==='all'||currentSearchFilter==='manual')?'block':'none');
-  const a=currentSearchFilter==='all'||currentSearchFilter==='direct',b=currentSearchFilter==='all'||currentSearchFilter==='manual';
-  dv.style.display=(a&&b&&dw.children.length&&cw.children.length)?'block':'none';
-}
-function executeSearch(){
-  const q=document.getElementById('search-input').value.trim();if(!q)return;
-  if(isGibberish(q)){
-    document.getElementById('search-status').innerText=`❌ "${q}" is not a valid movie name.`;
-    document.getElementById('res-direct').innerHTML='';document.getElementById('res-copy').innerHTML='';
-    document.getElementById('search-divider').style.display='none';document.getElementById('search-filter-pills').style.display='none';return;
-  }
-  saveSearchHistory(q);
-  const rd=document.getElementById('res-direct'),rc=document.getElementById('res-copy'),dv=document.getElementById('search-divider'),pl=document.getElementById('search-filter-pills');
-  rd.innerHTML='';rc.innerHTML='';dv.style.display='none';
-  document.getElementById('search-status').innerText=`Scanning ${sites.length} sites...`;
-  let dc=0,cc=0;
-  sites.forEach((s,i)=>{
-    const u=buildSearchUrl(s,q);
-    if(s.path&&s.path.trim()!==''){dc++;rd.innerHTML+=buildThemedResultHTML(s,i,u,q,false,Math.min(dc*35,350));}
-    else{cc++;rc.innerHTML+=buildThemedResultHTML(s,i,u,q,true,Math.min(cc*35,350));}
-  });
-  if(dc>0&&cc>0){pl.style.display='flex';dv.style.display='block';}else pl.style.display='none';
-  applySearchFilterVisibility();
-  document.getElementById('search-status').innerText=`Found on ${dc+cc} sites.`;
-}
-function searchFromDetail(){
-  if(!currentDetailMovie)return;
-  closeSheet();switchView('search',true);
-  document.getElementById('search-input').value=currentDetailMovie.title;
-  executeSearch();
-}
-</script>
 </body>
 </html>
