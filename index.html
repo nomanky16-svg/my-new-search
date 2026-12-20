@@ -75,91 +75,56 @@
     }
     .update-banner.show { top: 16px; }
 
-    /* ================= 10-DAY UPDATE REMINDER MODAL (v7.0) ================= */
-    .update-reminder-overlay {
+    /* 10-DAY UPDATE BANNER */
+    .update-banner-10day {
       position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      z-index: 970;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      top: -160px;
+      left: 16px;
+      right: 16px;
+      z-index: 460;
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(18, 16, 28, 0.94);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid rgba(255, 42, 85, 0.45);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.75), 0 0 24px rgba(122,0,255,0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: top 0.5s cubic-bezier(0.22, 1.2, 0.36, 1);
     }
-    .update-reminder-overlay.active { display: flex; }
-    .update-reminder-card {
-      width: 100%;
-      max-width: 380px;
-      background: linear-gradient(180deg, #1a1024 0%, #0a0a10 100%);
-      border-radius: 28px;
-      padding: 28px 22px 22px;
-      border: 1px solid rgba(196,181,253,0.28);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.9), 0 0 32px rgba(122,0,255,0.35), inset 0 1px 0 rgba(255,255,255,0.14);
-      text-align: center;
-      animation: reminderPop 0.42s cubic-bezier(0.22, 1.25, 0.36, 1);
-    }
-    @keyframes reminderPop {
-      from { opacity: 0; transform: scale(0.86) translateY(22px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .update-reminder-icon {
-      font-size: 46px;
-      display: block;
-      margin-bottom: 12px;
-      animation: reminderBounce 1.8s infinite;
-    }
-    @keyframes reminderBounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-    .update-reminder-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 23px;
-      font-weight: 800;
-      margin-bottom: 6px;
-      color: #fff;
-      letter-spacing: 0.3px;
-    }
-    .update-reminder-version {
-      font-size: 11.5px;
+    .update-banner-10day.show { top: 70px; }
+    .update-content { display: flex; align-items: center; gap: 12px; }
+    .update-icon { font-size: 26px; animation: ptrSpin 2.2s linear infinite; }
+    .update-text { display: flex; flex-direction: column; }
+    .update-text strong { font-family: 'Syne', sans-serif; font-size: 15px; color: #fff; }
+    .update-text span { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+    .update-actions { display: flex; gap: 10px; justify-content: flex-end; }
+    .btn-close-update {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #cfcfdd;
+      padding: 10px 14px;
+      border-radius: 14px;
       font-weight: 700;
-      color: #c4b5fd;
-      margin-bottom: 16px;
-      text-transform: uppercase;
-      letter-spacing: 1.1px;
-    }
-    .update-reminder-desc {
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: #a1a1b5;
-      margin-bottom: 22px;
-    }
-    .update-reminder-btn {
-      width: 100%;
-      padding: 16px 18px;
-      border-radius: 16px;
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 15px;
-      border: none;
+      font-size: 13px;
       cursor: pointer;
-      margin-bottom: 10px;
-      transition: transform 0.15s;
+      font-family: 'Syne', sans-serif;
     }
-    .update-reminder-btn:active { transform: scale(0.96); }
-    .update-reminder-btn.primary {
+    .btn-do-update {
       background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
       color: #fff;
-      box-shadow: 0 10px 26px rgba(122, 0, 255, 0.45);
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(122,0,255,0.45);
     }
-    .update-reminder-btn.secondary {
-      background: rgba(255,255,255,0.06);
-      color: #a1a1b5;
-      border: 1px solid rgba(255,255,255,0.14);
-      margin-bottom: 0;
-    }
+    .btn-do-update:active { transform: scale(0.94); }
 
     /* PULL TO REFRESH */
     .ptr-indicator {
@@ -285,7 +250,7 @@
     .sk-line { width: 80%; height: 13px; border-radius: 6px; background: linear-gradient(90deg, #14141a 25%, #22222c 50%, #14141a 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-    /* LIQUID GLASS BOTTOM NAV */
+    /* ================= LIQUID GLASS BOTTOM NAV ================= */
     .bottom-nav {
       position: fixed;
       bottom: 22px;
@@ -440,6 +405,7 @@
     .bottom-sheet { position: fixed; bottom: 0; left: 0; right: 0; height: 88vh; background: linear-gradient(180deg, #121218 0%, #07070a 100%); border-radius: 35px 35px 0 0; z-index: 350; transition: transform 0.4s cubic-bezier(0.2, 0.85, 0.2, 1); display: flex; flex-direction: column; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.16); transform: translateY(100%); box-shadow: 0 -20px 50px rgba(0,0,0,0.8); }
     .bottom-sheet.open { transform: translateY(0); }
 
+    /* SLEEK LIQUID BACK BUTTON */
     .sheet-back-btn {
       position: absolute;
       top: 18px;
@@ -516,7 +482,7 @@
       box-shadow: 0 6px 16px rgba(122,0,255,0.3);
     }
 
-    /* SEARCH HISTORY TOGGLE */
+    /* SEARCH HISTORY MANUAL TOGGLE BAR */
     .history-toggle {
       margin-top: 12px;
       height: 46px;
@@ -605,7 +571,7 @@
     .history-chip .h-go { color: var(--text-muted); font-size: 11.5px; flex-shrink: 0; }
     .history-empty { text-align: center; padding: 14px 8px; font-size: 12.5px; color: var(--text-muted); }
 
-    /* SEARCH RESULT CARDS */
+    /* COLORFUL LIQUID GLASS SEARCH RESULT CARDS */
     .result-item {
       position: relative;
       background: rgba(255,255,255,0.055);
@@ -623,9 +589,11 @@
       overflow: hidden;
     }
     .result-item:active { transform: scale(0.98); }
+
     .result-item.reveal {
       animation: cardReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+
     .result-item.themed {
       background:
         radial-gradient(circle at 14% 22%, var(--c1-glow) 0%, transparent 56%),
@@ -755,6 +723,7 @@
     }
     .setting-btn:active { transform: scale(0.94); }
 
+    /* THEME SWATCHES + COMPACT MORE SHUTTER */
     .theme-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -786,6 +755,7 @@
     }
     .theme-name { font-size: 11.5px; font-weight: 700; color: #e2e2ea; line-height: 1.15; }
 
+    /* COMPACT RIGHT-ALIGNED SHUTTER FOR 12 EXTRA THEMES */
     .theme-more-shutter-wrap {
       display: flex;
       justify-content: flex-end;
@@ -857,7 +827,7 @@
       font-size: 11px;
     }
 
-    /* SEE ALL FILTER VIEW */
+    /* ================= SEE ALL FILTER VIEW ================= */
     .seeall-view {
       position: fixed;
       inset: 0;
@@ -994,6 +964,7 @@
       box-shadow: 0 5px 14px rgba(122,0,255,0.32);
     }
 
+    /* PURE VERTICAL SCROLLING 2-COLUMN GRID */
     .seeall-scroll {
       flex: 1;
       overflow-y: auto;
@@ -1091,22 +1062,25 @@
     <div class="blob blob-2"></div>
   </div>
 
+  <!-- 10-DAY AUTO UPDATE BANNER -->
+  <div class="update-banner-10day" id="update-banner-10day">
+    <div class="update-content">
+      <div class="update-icon">🔄</div>
+      <div class="update-text">
+        <strong>10-Day Update Ready!</strong>
+        <span>NK Flix ko latest sites, fixes & features ke liye update karein.</span>
+      </div>
+    </div>
+    <div class="update-actions">
+      <button class="btn-close-update" onclick="close10DayUpdate()">✕ Baad mein</button>
+      <button class="btn-do-update tap" onclick="trigger10DayUpdate()">⚡ Update Now</button>
+    </div>
+  </div>
+
   <!-- UPDATE BANNER -->
   <div class="update-banner" id="update-banner" onclick="applyAppUpdate()">
     <span>✨ New Update Available — Tap to Reload</span>
     <span>↻</span>
-  </div>
-
-  <!-- 10-DAY UPDATE REMINDER MODAL -->
-  <div class="update-reminder-overlay" id="update-reminder-overlay">
-    <div class="update-reminder-card">
-      <span class="update-reminder-icon">🚀</span>
-      <h2 class="update-reminder-title">Update Available!</h2>
-      <div class="update-reminder-version">Version 7.0 • 10 din ho gaye</div>
-      <p class="update-reminder-desc">Aapka app 10 din se update nahi hua. Tap "Update Now" — DeepSeek AI khulega, prompt auto-copy hoga, bas Paste karke Send dabana!</p>
-      <button class="update-reminder-btn primary tap" onclick="handleUpdateTap()">✨ Update Now</button>
-      <button class="update-reminder-btn secondary tap" onclick="closeUpdateReminder()">Later</button>
-    </div>
   </div>
 
   <!-- PULL TO REFRESH -->
@@ -1183,6 +1157,7 @@
       <input type="text" class="search-box" id="search-input" placeholder="Movie or Series name..." oninput="handleSearchInput()" onkeypress="handleEnterSearch(event)" autocomplete="off">
       <button class="search-btn tap" onclick="executeSearch()">Search All Sites</button>
 
+      <!-- MANUAL HISTORY TOGGLE BAR -->
       <div class="history-toggle" id="history-toggle" onclick="toggleHistory()">
         <span class="history-chev" id="history-chev">⌄</span>
       </div>
@@ -1196,6 +1171,7 @@
         </div>
       </div>
 
+      <!-- SEARCH RESULT FILTER PILLS -->
       <div class="filter-pills" id="search-filter-pills" style="display:none;">
         <div class="filter-pill active" data-filter="all" onclick="setSearchFilter('all')">All Sites</div>
         <div class="filter-pill" data-filter="direct" onclick="setSearchFilter('direct')">Direct Search</div>
@@ -1235,6 +1211,7 @@
         </div>
       </div>
 
+      <!-- ACCENT THEME + 12 EXTRA SHUTTER + LIQUID GLASS CUSTOMIZER -->
       <div class="result-item">
         <strong>Accent Theme & Liquid Glass</strong>
         <span>Top 4 + 12 Extra Combos + Glass Tuning</span>
@@ -1271,7 +1248,7 @@
 
       <div class="result-item">
         <strong>App Version</strong>
-        <span>v7.0 (10-Day DeepSeek Update Reminder)</span>
+        <span>v6.9 (10-Day Auto Update System)</span>
         <div style="margin-top:10px;">
           <button class="setting-btn tap" onclick="manualCheckUpdate()">✨ Check App Update</button>
         </div>
@@ -1288,6 +1265,7 @@
       <div class="seeall-title" id="seeall-title">Movies</div>
     </div>
 
+    <!-- COLLAPSIBLE CATEGORY / FILTER SHUTTER -->
     <div class="seeall-filter-shutter" id="seeall-filter-shutter">
       <div class="seeall-shutter-bar" onclick="toggleSeeAllFilters()">
         <span>🎯 Category & Filters</span>
@@ -1370,7 +1348,7 @@
     const TMDB_BASE = 'https://api.themoviedb.org/3';
     const IMG_BASE = 'https://image.tmdb.org/t/p/w500';
     const BG_BASE = 'https://image.tmdb.org/t/p/original';
-    const APP_VERSION = '7.0';
+    const APP_VERSION = '6.9';
 
     const defaultSites = [
       { name: "MovieLinkBD", base: "https://jqke4b.movielinkbd.cx", path: "/search?q=", type: "wp", cat: "bengali" },
@@ -1416,6 +1394,7 @@
       { c1: '#56ab2f', c2: '#a8e063', glow: 'rgba(86,171,47,0.42)', border: 'rgba(160,230,120,0.45)', shadow: 'rgba(86,171,47,0.35)', text: '#d4ffbe' }
     ];
 
+    /* TOP 4 MAIN THEMES + 12 EXTRA THEMES IN SHUTTER */
     const MAIN_THEMES = {
       violet: { name: 'Crimson Violet', a1: '#ff2a55', a2: '#7a00ff', b1: '#7a00ff', b2: '#ff2a55' },
       cyan:   { name: 'Cyber Cyan',     a1: '#00d2ff', a2: '#0066ff', b1: '#0066ff', b2: '#00d2ff' },
@@ -1542,89 +1521,6 @@
       rating: 'all'
     };
 
-    /* ================= 10-DAY UPDATE REMINDER + DEEPSEEK ================= */
-    const LAST_UPDATE_KEY = 'nk_last_update_ts';
-    const REMINDER_DAYS = 10;
-    const DEEPSEEK_PROMPT = `Hi, mujhe NK Flix app update karna hai.
-
-Current setup:
-- GitHub Pages PWA: NK Flix (Liquid Glass UI, v7.0)
-- 19 streaming websites (search engine + TMDB daily feed)
-- Files: index.html, domains.json, manifest.json, sw.js, icon.svg
-- Features: Liquid Glass UI, 19 sites search, TMDB daily feed, See All with advanced filters (type/industry/genre/year/rating), 16 themes, custom glass slider, bottom-sheet detail page, 10-day DeepSeek update reminder
-
-What I need:
-1. Latest working domains verify/update karo (domains.json format)
-2. Naye version ke liye updated index.html ka PURA code do (koi bhi section cut nahi karna)
-3. Bug fixes + naye features suggest karo jo add karke de sakte ho
-4. Version number bump karo
-
-Bas pura code dene ka — main GitHub par paste karunga. Baaki sab kuch same rakhna, koi breaking change nahi.`;
-
-    function checkUpdateReminder() {
-      let lastTs = parseInt(localStorage.getItem(LAST_UPDATE_KEY) || '0', 10);
-      if (!lastTs) {
-        localStorage.setItem(LAST_UPDATE_KEY, String(Date.now()));
-        return;
-      }
-      const tenDays = REMINDER_DAYS * 24 * 60 * 60 * 1000;
-      if (Date.now() - lastTs >= tenDays) {
-        const overlay = document.getElementById('update-reminder-overlay');
-        if (overlay) overlay.classList.add('active');
-      }
-    }
-
-    function closeUpdateReminder() {
-      const overlay = document.getElementById('update-reminder-overlay');
-      if (overlay) overlay.classList.remove('active');
-      // NOTE: kuch bhi localStorage me save nahi — reload par wapas aayega
-      // jab tak user Update Now na dabaye
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.top = '0';
-      ta.style.left = '0';
-      ta.style.opacity = '0';
-      ta.style.pointerEvents = 'none';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      try { document.execCommand('copy'); } catch(e) {}
-      ta.remove();
-    }
-
-    function copyPromptToClipboard(text) {
-      return new Promise((resolve) => {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text)
-            .then(() => resolve(true))
-            .catch(() => { fallbackCopy(text); resolve(true); });
-        } else {
-          fallbackCopy(text);
-          resolve(true);
-        }
-      });
-    }
-
-    function handleUpdateTap() {
-      // 1. Open DeepSeek FIRST (must be inside user gesture)
-      window.open('https://chat.deepseek.com/', '_blank', 'noopener,noreferrer');
-
-      // 2. Copy prompt
-      copyPromptToClipboard(DEEPSEEK_PROMPT).then(() => {
-        showToast('✅ Prompt copied! DeepSeek me Paste karke Send dabao');
-      });
-
-      // 3. Reset 10-day timer
-      localStorage.setItem(LAST_UPDATE_KEY, String(Date.now()));
-
-      // 4. Close modal
-      closeUpdateReminder();
-    }
-
     function encodePayload(obj) {
       return encodeURIComponent(JSON.stringify(obj)).replace(/'/g, '%27');
     }
@@ -1640,6 +1536,7 @@ Bas pura code dene ka — main GitHub par paste karunga. Baaki sab kuch same rak
       }, 2500);
     }
 
+    /* THEME + LIQUID GLASS CUSTOMIZATION */
     function applyTheme(themeKey) {
       const t = ALL_THEMES[themeKey] || MAIN_THEMES.violet;
       currentTheme = themeKey;
@@ -1727,6 +1624,59 @@ Bas pura code dene ka — main GitHub par paste karunga. Baaki sab kuch same rak
       showToast('Quality set to ' + val);
     }
 
+    /* ================= 10-DAY AUTO UPDATE SYSTEM ================= */
+    const UPDATE_INTERVAL_DAYS = 10;
+    const AI_CHAT_URL = 'https://chat.qwen.ai/';
+    const UPDATE_PROMPT_TEXT = `Hello! Mere NK Flix PWA ko 10 din pure ho gaye hain. Please mujhe iska UPDATED code do. Update mein ye cheezein include karna:
+1. domains.json ke liye latest working streaming sites ka list (dead domains hatao, naye add karo).
+2. index.html mein koi bug fix ya UI/UX improvement ho to wo.
+3. sw.js ka CACHE_VERSION bump karo taaki purana cache clear ho.
+4. TMDB API key valid hai ya nahi check karo.
+Mujhe poora ready-to-use code blocks mein do jo main seedha GitHub par paste kar sakun.`;
+
+    function getUpdateCycleStart() {
+      const stored = parseInt(localStorage.getItem('nk_update_cycle_start') || '0', 10);
+      if (!stored) {
+        localStorage.setItem('nk_update_cycle_start', Date.now().toString());
+        return Date.now();
+      }
+      return stored;
+    }
+
+    function check10DayUpdate() {
+      const start = getUpdateCycleStart();
+      const due = start + UPDATE_INTERVAL_DAYS * 24 * 60 * 60 * 1000;
+      if (Date.now() >= due) {
+        document.getElementById('update-banner-10day').classList.add('show');
+      }
+    }
+
+    function close10DayUpdate() {
+      document.getElementById('update-banner-10day').classList.remove('show');
+      showToast('🕒 Baad mein dikhaunga. Reload par fir aayega.');
+    }
+
+    function trigger10DayUpdate() {
+      const banner = document.getElementById('update-banner-10day');
+      const copyPromise = navigator.clipboard && navigator.clipboard.writeText
+        ? navigator.clipboard.writeText(UPDATE_PROMPT_TEXT)
+        : Promise.reject();
+
+      copyPromise.then(() => {
+        showToast('✅ Update Prompt Copied! Ab chat mein Paste (Ctrl+V) karo.');
+      }).catch(() => {
+        showToast('⚠️ Auto-copy fail hua. Prompt neeche console mein hai.');
+        console.log('%c[UPDATE PROMPT]%c\n' + UPDATE_PROMPT_TEXT, 'color:#ff2a55;font-weight:bold', 'color:inherit');
+      });
+
+      localStorage.setItem('nk_update_cycle_start', Date.now().toString());
+      banner.classList.remove('show');
+
+      setTimeout(() => {
+        window.open(AI_CHAT_URL, '_blank', 'noopener,noreferrer');
+      }, 800);
+    }
+
     function checkVersionBanner() {
       const savedVer = localStorage.getItem('nk_flix_ver');
       if (savedVer && savedVer !== APP_VERSION) {
@@ -1785,7 +1735,7 @@ Bas pura code dene ka — main GitHub par paste karunga. Baaki sab kuch same rak
       initPullToRefresh();
       renderProviders();
       checkVersionBanner();
-      checkUpdateReminder();
+      check10DayUpdate();
       renderSearchHistory();
       startAutoUpdateTimer();
       updateBackTopVisibility();
@@ -2155,7 +2105,7 @@ Bas pura code dene ka — main GitHub par paste karunga. Baaki sab kuch same rak
       }, { passive: true });
     })();
 
-    /* SEE ALL + COLLAPSIBLE ADVANCED FILTER */
+    /* ================= SEE ALL + COLLAPSIBLE ADVANCED FILTER ================= */
     function openSeeAll(type) {
       seeAllBaseType = type;
       seeAllPage = 1;
@@ -2394,6 +2344,7 @@ Bas pura code dene ka — main GitHub par paste karunga. Baaki sab kuch same rak
       }
     }
 
+    /* FIXED SEARCH URL BUILDER (MwsGuy hyphen fix + CinoTV %20 fix) */
     function buildSearchUrl(site, query) {
       let base = site.base.replace(/\/+$/, '');
       if (!site.path || site.path.trim() === '') return base + '/';
@@ -2401,6 +2352,7 @@ Bas pura code dene ka — main GitHub par paste karunga. Baaki sab kuch same rak
       const isHashSite = site.path.includes('#');
       let encodedQ;
       if (site.name.toLowerCase() === 'mwsguy') {
+        // Avoid %20 -> 20 glitch & Blogger default black screen
         const cleaned = query.replace(/[:•|/\\?&=#%]+/g, ' ').replace(/\s+/g, '-').trim();
         encodedQ = encodeURIComponent(cleaned).replace(/%2D/gi, '-');
       } else if (isHashSite) {
@@ -2426,555 +2378,4 @@ Bas pura code dene ka — main GitHub par paste karunga. Baaki sab kuch same rak
         btn.href = activeSite.base;
         btn.innerHTML = '<div>📋 Copy Name & Open</div><div>🌐</div>';
         btn.onclick = () => {
-          navigator.clipboard.writeText(currentDetailMovie.title);
-          showToast('Movie name copied!');
-        };
-      }
-    }
-
-    function openBrowserDirect() {
-      if (currentDetailMovie) {
-        const url = document.getElementById('final-watch-btn').href;
-        window.open(url, '_blank', 'noopener,noreferrer');
-      }
-    }
-
-    function saveCurrentMovie() {
-      if (!currentDetailMovie) return;
-      let saved = JSON.parse(localStorage.getItem('saved_movies') || '[]');
-      if (!saved.some(m => m.title === currentDetailMovie.title)) {
-        saved.push(currentDetailMovie);
-        localStorage.setItem('saved_movies', JSON.stringify(saved));
-        showToast('🔖 Movie Saved!');
-      } else {
-        showToast('Already in Saved Library');
-      }
-    }
-
-    function shareCurrentMovie() {
-      if (!currentDetailMovie) return;
-      const title = currentDetailMovie.title;
-      const shareUrl = buildSearchUrl(activeSite, title);
-      const shareData = {
-        title: `NK Flix — ${title}`,
-        text: `🎬 Watch "${title}" on NK Flix (${activeSite.name})`,
-        url: shareUrl
-      };
-
-      if (navigator.share) {
-        navigator.share(shareData).catch(() => {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(`${shareData.text}\n${shareData.url}`)
-          .then(() => showToast('🔗 Share link copied!'))
-          .catch(() => showToast('Could not copy link'));
-      }
-    }
-
-    function getSearchHistory() {
-      try {
-        return JSON.parse(localStorage.getItem('search_history') || '[]');
-      } catch (e) { return []; }
-    }
-
-    function saveSearchHistory(q) {
-      if (!q || q.trim().length < 2) return;
-      const clean = q.trim();
-      let hist = getSearchHistory().filter(x => x.toLowerCase() !== clean.toLowerCase());
-      hist.unshift(clean);
-      if (hist.length > 15) hist = hist.slice(0, 15);
-      localStorage.setItem('search_history', JSON.stringify(hist));
-      if (historyOpen) renderSearchHistory();
-    }
-
-    function clearSearchHistory() {
-      localStorage.removeItem('search_history');
-      renderSearchHistory();
-      showToast('Search history cleared');
-    }
-
-    function deleteSingleHistory(q) {
-      let hist = getSearchHistory().filter(x => x.toLowerCase() !== q.toLowerCase());
-      localStorage.setItem('search_history', JSON.stringify(hist));
-      renderSearchHistory();
-      showToast(`🗑️ "${q}" removed`);
-    }
-
-    function toggleHistory() {
-      historyOpen = !historyOpen;
-      const toggle = document.getElementById('history-toggle');
-      const panel = document.getElementById('history-panel');
-      toggle.classList.toggle('open', historyOpen);
-      panel.classList.toggle('open', historyOpen);
-      if (historyOpen) renderSearchHistory();
-    }
-
-    function handleSearchInput() {
-      if (historyOpen) renderSearchHistory();
-    }
-
-    function renderSearchHistory() {
-      const listEl = document.getElementById('history-list');
-      if (!listEl) return;
-      const hist = getSearchHistory();
-      const filter = (document.getElementById('search-input').value || '').trim().toLowerCase();
-      const filtered = filter ? hist.filter(x => x.toLowerCase().includes(filter)) : hist;
-
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="history-empty">${hist.length ? 'No matching history' : 'No search history yet'}</div>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map((q) => {
-        const safeQ = q.replace(/"/g, '&quot;');
-        const encQ = encodePayload({ q });
-        return `
-          <div class="history-chip" data-q="${safeQ}" onclick="handleHistoryClick('${encQ}')">
-            <span class="h-q">🕘 ${safeQ}</span>
-            <span class="h-go">Hold to delete</span>
-          </div>`;
-      }).join('');
-
-      bindHistoryLongPress();
-    }
-
-    function handleHistoryClick(payload) {
-      if (suppressHistoryClick) return;
-      try {
-        const data = JSON.parse(decodeURIComponent(payload));
-        document.getElementById('search-input').value = data.q;
-        historyOpen = false;
-        document.getElementById('history-toggle').classList.remove('open');
-        document.getElementById('history-panel').classList.remove('open');
-        executeSearch();
-      } catch (e) {}
-    }
-
-    function bindHistoryLongPress() {
-      const chips = document.querySelectorAll('.history-chip');
-      chips.forEach(el => {
-        let timer = null;
-        let startX = 0, startY = 0;
-
-        const startHold = (x, y) => {
-          startX = x; startY = y;
-          el.classList.add('holding');
-          timer = setTimeout(() => {
-            suppressHistoryClick = true;
-            el.classList.remove('holding');
-            if (navigator.vibrate) navigator.vibrate(35);
-            deleteSingleHistory(el.dataset.q || '');
-            setTimeout(() => { suppressHistoryClick = false; }, 350);
-          }, 650);
-        };
-
-        const cancelHold = () => {
-          clearTimeout(timer);
-          el.classList.remove('holding');
-        };
-
-        el.addEventListener('touchstart', e => {
-          if (e.touches.length !== 1) return;
-          startHold(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
-
-        el.addEventListener('touchmove', e => {
-          if (!e.touches.length) return;
-          const dx = Math.abs(e.touches[0].clientX - startX);
-          const dy = Math.abs(e.touches[0].clientY - startY);
-          if (dx > 10 || dy > 10) cancelHold();
-        }, { passive: true });
-
-        el.addEventListener('touchend', () => cancelHold(), { passive: true });
-        el.addEventListener('touchcancel', () => cancelHold(), { passive: true });
-
-        el.addEventListener('mousedown', e => {
-          if (e.button !== 0) return;
-          startHold(e.clientX, e.clientY);
-        });
-        el.addEventListener('mousemove', e => {
-          const dx = Math.abs(e.clientX - startX);
-          const dy = Math.abs(e.clientY - startY);
-          if (dx > 10 || dy > 10) cancelHold();
-        });
-        el.addEventListener('mouseup', () => cancelHold());
-        el.addEventListener('mouseleave', () => cancelHold());
-        el.addEventListener('contextmenu', e => e.preventDefault());
-      });
-    }
-
-    /* NAV */
-    const navOrder = ['home', 'search', 'saved', 'settings'];
-
-    function updateNavBlob(viewName, animate = true) {
-      const idx = navOrder.indexOf(viewName);
-      const pos = document.getElementById('nav-blob-pos');
-      const lens = document.getElementById('nav-blob-lens');
-      if (!pos || !lens || idx < 0) return;
-
-      pos.style.transform = `translateX(${idx * 100}%)`;
-
-      if (!animate) {
-        pos.classList.remove('lifted', 'dragging');
-        lens.classList.remove('squish');
-        return;
-      }
-
-      pos.classList.add('lifted');
-      lens.classList.remove('squish');
-      void lens.offsetWidth;
-      lens.classList.add('squish');
-      clearTimeout(squishTimer);
-      squishTimer = setTimeout(() => {
-        lens.classList.remove('squish');
-      }, 620);
-    }
-
-    function navClick(viewName) {
-      const nav = document.getElementById('bottom-nav');
-      if (nav && nav.dataset.justDragged) return;
-      switchView(viewName, true);
-    }
-
-    function initNavSlider() {
-      const nav = document.getElementById('bottom-nav');
-      const pos = document.getElementById('nav-blob-pos');
-      const lens = document.getElementById('nav-blob-lens');
-      if (!nav || !pos) return;
-
-      let dragging = false;
-      let moved = false;
-      let startX = 0;
-      let basePercent = 0;
-      let currentPercent = 0;
-      let itemWidth = 0;
-      let startIndex = 0;
-      let rafId = null;
-
-      function getActiveIndex() {
-        const active = document.querySelector('.nav-item.active');
-        if (!active) return 0;
-        return Math.max(0, navOrder.indexOf(active.id.replace('nav-', '')));
-      }
-
-      function applyTransform() {
-        pos.style.transform = `translateX(${currentPercent}%)`;
-        rafId = null;
-      }
-
-      function onStart(clientX) {
-        delete nav.dataset.justDragged;
-        clearTimeout(nav._dragClickTimer);
-
-        dragging = true;
-        moved = false;
-        startX = clientX;
-        startIndex = getActiveIndex();
-        basePercent = startIndex * 100;
-        currentPercent = basePercent;
-        const innerWidth = pos.parentElement.clientWidth - 16;
-        itemWidth = innerWidth / navOrder.length;
-        pos.style.transition = 'none';
-        pos.classList.remove('lifted');
-        if (lens) lens.classList.remove('squish');
-        pos.classList.add('dragging');
-      }
-
-      function onMove(clientX) {
-        if (!dragging) return;
-        const dx = clientX - startX;
-        if (Math.abs(dx) > 8) moved = true;
-        const deltaPercent = (dx / itemWidth) * 100;
-        currentPercent = Math.max(0, Math.min((navOrder.length - 1) * 100, basePercent + deltaPercent));
-        if (!rafId) rafId = requestAnimationFrame(applyTransform);
-      }
-
-      function onEnd(clientX) {
-        if (!dragging) return;
-        dragging = false;
-        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-        pos.style.transition = '';
-        pos.classList.remove('dragging');
-
-        if (moved) {
-          const targetIndex = Math.max(0, Math.min(navOrder.length - 1, Math.round(currentPercent / 100)));
-          switchView(navOrder[targetIndex], true);
-          nav.dataset.justDragged = '1';
-          clearTimeout(nav._dragClickTimer);
-          nav._dragClickTimer = setTimeout(() => { delete nav.dataset.justDragged; }, 300);
-        } else {
-          updateNavBlob(navOrder[startIndex], false);
-        }
-      }
-
-      nav.addEventListener('touchstart', e => {
-        if (e.touches.length !== 1) return;
-        onStart(e.touches[0].clientX);
-      }, { passive: true });
-
-      nav.addEventListener('touchmove', e => {
-        if (!dragging || e.touches.length !== 1) return;
-        onMove(e.touches[0].clientX);
-      }, { passive: true });
-
-      nav.addEventListener('touchend', e => {
-        const x = e.changedTouches[0] ? e.changedTouches[0].clientX : startX;
-        onEnd(x);
-      }, { passive: true });
-
-      nav.addEventListener('touchcancel', () => onEnd(startX), { passive: true });
-
-      nav.addEventListener('mousedown', e => {
-        if (e.button !== 0) return;
-        onStart(e.clientX);
-        const mm = ev => onMove(ev.clientX);
-        const mu = ev => {
-          window.removeEventListener('mousemove', mm);
-          window.removeEventListener('mouseup', mu);
-          onEnd(ev.clientX);
-        };
-        window.addEventListener('mousemove', mm);
-        window.addEventListener('mouseup', mu);
-      });
-    }
-
-    function switchView(viewName, animateNav = true) {
-      if (document.getElementById('view-home').classList.contains('active')) {
-        homeScrollY = window.scrollY;
-      }
-      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
-      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-      document.getElementById('view-' + viewName).classList.add('active');
-      const navEl = document.getElementById('nav-' + viewName);
-      if (navEl) navEl.classList.add('active');
-
-      updateNavBlob(viewName, animateNav);
-
-      if (viewName === 'saved') loadSaved();
-      if (viewName === 'search') renderSearchHistory();
-      if (viewName === 'settings') {
-        updateLastUpdatedText();
-        renderThemeGrids();
-        applyGlassSettings();
-      }
-      if (viewName === 'home') {
-        setTimeout(() => window.scrollTo({ top: homeScrollY, behavior: 'instant' }), 10);
-      } else {
-        window.scrollTo(0, 0);
-      }
-    }
-
-    function loadSaved() {
-      const saved = JSON.parse(localStorage.getItem('saved_movies') || '[]');
-      const box = document.getElementById('saved-items');
-      const filterInput = document.getElementById('saved-search-input');
-      const q = (filterInput ? filterInput.value : '').trim().toLowerCase();
-
-      const filtered = q ? saved.filter(m => m.title.toLowerCase().includes(q)) : saved;
-
-      if (saved.length === 0) {
-        box.innerHTML = '<p style="color:var(--text-muted); text-align:center; margin-top:40px;">No saved movies yet.</p>';
-        return;
-      }
-
-      if (filtered.length === 0) {
-        box.innerHTML = '<p style="color:var(--text-muted); text-align:center; margin-top:40px;">No matching saved movie.</p>';
-        return;
-      }
-
-      box.innerHTML = filtered.map((m) => {
-        const realIdx = saved.findIndex(x => x.title === m.title);
-        const payload = encodePayload(m);
-        const safeTitle = m.title.replace(/"/g, '&quot;');
-        const thumb = m.img || 'https://via.placeholder.com/100x140/15151a/fff?text=🎬';
-        return `
-          <div class="saved-item tap" data-idx="${realIdx}" onclick="handleSavedClick('${payload}')">
-            <img class="saved-thumb" src="${thumb}" onerror="this.style.display='none'">
-            <div class="saved-info">
-              <strong>${safeTitle}</strong>
-              <span>Tap to open • Hold to delete</span>
-            </div>
-          </div>`;
-      }).join('');
-
-      bindSavedLongPress();
-    }
-
-    function handleSavedClick(payload) {
-      if (suppressSavedClick) return;
-      openSheet(payload);
-    }
-
-    function bindSavedLongPress() {
-      const items = document.querySelectorAll('.saved-item');
-      items.forEach(el => {
-        let timer = null;
-        let startX = 0, startY = 0;
-
-        const startHold = (x, y) => {
-          startX = x; startY = y;
-          el.classList.add('holding');
-          timer = setTimeout(() => {
-            suppressSavedClick = true;
-            el.classList.remove('holding');
-            if (navigator.vibrate) navigator.vibrate(35);
-            deleteSavedMovie(parseInt(el.dataset.idx));
-            setTimeout(() => { suppressSavedClick = false; }, 350);
-          }, 650);
-        };
-
-        const cancelHold = () => {
-          clearTimeout(timer);
-          el.classList.remove('holding');
-        };
-
-        el.addEventListener('touchstart', e => {
-          if (e.touches.length !== 1) return;
-          startHold(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
-
-        el.addEventListener('touchmove', e => {
-          if (!e.touches.length) return;
-          const dx = Math.abs(e.touches[0].clientX - startX);
-          const dy = Math.abs(e.touches[0].clientY - startY);
-          if (dx > 10 || dy > 10) cancelHold();
-        }, { passive: true });
-
-        el.addEventListener('touchend', () => cancelHold(), { passive: true });
-        el.addEventListener('touchcancel', () => cancelHold(), { passive: true });
-
-        el.addEventListener('mousedown', e => {
-          if (e.button !== 0) return;
-          startHold(e.clientX, e.clientY);
-        });
-        el.addEventListener('mousemove', e => {
-          const dx = Math.abs(e.clientX - startX);
-          const dy = Math.abs(e.clientY - startY);
-          if (dx > 10 || dy > 10) cancelHold();
-        });
-        el.addEventListener('mouseup', () => cancelHold());
-        el.addEventListener('mouseleave', () => cancelHold());
-        el.addEventListener('contextmenu', e => e.preventDefault());
-      });
-    }
-
-    function deleteSavedMovie(idx) {
-      let saved = JSON.parse(localStorage.getItem('saved_movies') || '[]');
-      if (!saved[idx]) return;
-      const removed = saved[idx];
-      saved.splice(idx, 1);
-      localStorage.setItem('saved_movies', JSON.stringify(saved));
-      loadSaved();
-      showToast(`🗑️ "${removed.title}" deleted`);
-    }
-
-    /* SEARCH & FILTER PILLS */
-    function handleEnterSearch(e) { if (e.key === 'Enter') executeSearch(); }
-
-    function isGibberish(str) {
-      const s = str.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
-      return s.length < 2 || /(.)\1{3,}/.test(s) || (!/[aeiouy0-9]/.test(s) && s.length > 3) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(s);
-    }
-
-    function buildThemedResultHTML(site, siteIdx, searchUrl, query, isManual, delayMs) {
-      const t = siteThemes[siteIdx % siteThemes.length];
-      const badge = site.name.substring(0, 2).toUpperCase();
-      const styleVars = `--c1:${t.c1}; --c2:${t.c2}; --c1-glow:${t.glow}; --c2-glow:${t.glow}; --c-border:${t.border}; --c-shadow:${t.shadow}; --c-text:${t.text}; animation-delay:${delayMs}ms;`;
-      const icon = isManual ? '📋' : '🎬';
-      const subText = isManual
-        ? `"${query}" copied • Tap to open site & paste`
-        : `Direct search for "${query}"`;
-      const safeQ = query.replace(/'/g, "\\'");
-      const clickAttr = isManual ? `onclick="navigator.clipboard.writeText('${safeQ}'); showToast('Name copied!');"` : '';
-
-      return `
-        <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" class="result-item themed reveal tap" data-type="${isManual ? 'manual' : 'direct'}" style="${styleVars}" ${clickAttr}>
-          <div class="result-head">
-            <span class="site-badge" style="background: linear-gradient(135deg, ${t.c1}, ${t.c2});">${badge}</span>
-            <strong>${icon} ${site.name}</strong>
-          </div>
-          <span>${subText}</span>
-        </a>`;
-    }
-
-    function setSearchFilter(filter) {
-      currentSearchFilter = filter;
-      document.querySelectorAll('#search-filter-pills .filter-pill').forEach(p => {
-        p.classList.toggle('active', p.dataset.filter === filter);
-      });
-      applySearchFilterVisibility();
-    }
-
-    function applySearchFilterVisibility() {
-      const directWrap = document.getElementById('res-direct');
-      const copyWrap = document.getElementById('res-copy');
-      const divider = document.getElementById('search-divider');
-
-      document.querySelectorAll('#res-direct .result-item').forEach(el => {
-        el.style.display = (currentSearchFilter === 'all' || currentSearchFilter === 'direct') ? 'block' : 'none';
-      });
-      document.querySelectorAll('#res-copy .result-item').forEach(el => {
-        el.style.display = (currentSearchFilter === 'all' || currentSearchFilter === 'manual') ? 'block' : 'none';
-      });
-
-      const directVisible = currentSearchFilter === 'all' || currentSearchFilter === 'direct';
-      const copyVisible = currentSearchFilter === 'all' || currentSearchFilter === 'manual';
-      divider.style.display = (directVisible && copyVisible && directWrap.children.length && copyWrap.children.length) ? 'block' : 'none';
-    }
-
-    function executeSearch() {
-      const q = document.getElementById('search-input').value.trim();
-      if (!q) return;
-
-      if (isGibberish(q)) {
-        document.getElementById('search-status').innerText = `❌ "${q}" is not a valid movie name.`;
-        document.getElementById('res-direct').innerHTML = '';
-        document.getElementById('res-copy').innerHTML = '';
-        document.getElementById('search-divider').style.display = 'none';
-        document.getElementById('search-filter-pills').style.display = 'none';
-        return;
-      }
-
-      saveSearchHistory(q);
-
-      const resDirect = document.getElementById('res-direct');
-      const resCopy = document.getElementById('res-copy');
-      const divider = document.getElementById('search-divider');
-      const pills = document.getElementById('search-filter-pills');
-      
-      resDirect.innerHTML = ''; resCopy.innerHTML = ''; divider.style.display = 'none';
-      document.getElementById('search-status').innerText = `Scanning ${sites.length} sites...`;
-      
-      let directCount = 0, copyCount = 0;
-
-      sites.forEach((s, idx) => {
-        const searchUrl = buildSearchUrl(s, q);
-        
-        if (s.path && s.path.trim() !== "") {
-          directCount++;
-          resDirect.innerHTML += buildThemedResultHTML(s, idx, searchUrl, q, false, Math.min(directCount * 35, 350));
-        } else {
-          copyCount++;
-          resCopy.innerHTML += buildThemedResultHTML(s, idx, searchUrl, q, true, Math.min(copyCount * 35, 350));
-        }
-      });
-
-      if (directCount > 0 && copyCount > 0) {
-        pills.style.display = 'flex';
-        divider.style.display = 'block';
-      } else {
-        pills.style.display = 'none';
-      }
-      applySearchFilterVisibility();
-      document.getElementById('search-status').innerText = `Found on ${directCount + copyCount} sites.`;
-    }
-
-    function searchFromDetail() {
-      if (!currentDetailMovie) return;
-      closeSheet();
-      switchView('search', true);
-      document.getElementById('search-input').value = currentDetailMovie.title;
-      executeSearch();
-    }
-  </script>
-</body>
-</html>
+          navigator.clipboard.writeText(currentDetailMovie.titl
