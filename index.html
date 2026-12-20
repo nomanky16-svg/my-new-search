@@ -289,7 +289,22 @@
 .nk-row .nk-dot{margin-left:0}
 .filter-chip.active,.filter-pill.active{box-shadow:0 6px 18px rgba(122,0,255,.4),var(--nk-spec)}
 
-  </style>
+  
+/* search history v7.1 */
+.history-chip{gap:10px;padding:10px 10px 10px 12px;animation:cardReveal .3s both;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);box-shadow:var(--nk-spec)}
+.history-chip.pinned{border-color:rgba(255,210,74,.38)}
+.h-ic{width:30px;height:30px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.09);flex-shrink:0}
+.h-ic svg,.h-btn svg{width:17px;height:17px}
+.history-chip .h-q{flex:1;min-width:0;margin:0;font-weight:600}
+.h-meta{font-size:10.5px;color:var(--text-muted);white-space:nowrap}
+.h-btn{width:30px;height:30px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#c9c9d8;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .15s}
+.h-btn.on{color:#ffd24a;background:rgba(255,210,74,.16);border-color:rgba(255,210,74,.5)}
+.h-btn:active{transform:scale(.86)}
+.history-chip mark{background:none;color:#fff;font-weight:800;text-decoration:underline;text-decoration-color:var(--accent-1);text-underline-offset:3px}
+.history-empty svg{width:26px;height:26px;opacity:.6;display:block;margin:0 auto 6px}
+.history-panel.open{max-height:400px}
+.h-hint{text-align:center;font-size:10.5px;color:var(--text-muted);padding:8px 0 2px}
+</style>
 </head>
 <body>
 
@@ -346,7 +361,7 @@
       <div class="history-toggle" id="history-toggle" onclick="toggleHistory()"><span class="history-chev">⌄</span></div>
       <div class="history-panel" id="history-panel">
         <div class="history-inner">
-          <div class="history-head"><span>Recent Searches (Hold to delete)</span><span class="history-clear" onclick="event.stopPropagation(); clearSearchHistory()">Clear All</span></div>
+          <div class="history-head"><span id="hist-title">Recent Searches</span><span class="history-clear" onclick="event.stopPropagation(); clearSearchHistory()">Clear All</span></div>
           <div id="history-list"></div>
         </div>
       </div>
@@ -401,7 +416,7 @@
       </div>
       <div class="result-item">
         <strong>App Version</strong>
-        <span>v7.0 (Liquid Glass + Smart Quality)</span>
+        <span>v7.1 (Liquid Glass + Smart History)</span>
         <div style="margin-top:10px;"><button class="setting-btn tap" onclick="manualCheckUpdate()">✨ Check App Update</button></div>
       </div>
     </div>
@@ -468,7 +483,7 @@
     const TMDB_BASE = 'https://api.themoviedb.org/3';
     const IMG_BASE = 'https://image.tmdb.org/t/p/w500';
     const BG_BASE = 'https://image.tmdb.org/t/p/w1280';
-    const APP_VERSION = '7.0';
+    const APP_VERSION = '7.1';
     const NO_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='450'><rect width='100%25' height='100%25' fill='%2315151a'/><text x='50%25' y='50%25' fill='%23666' font-size='20' text-anchor='middle' font-family='sans-serif'>No Image</text></svg>";
 
     const defaultSites = [
@@ -1088,45 +1103,103 @@
       else copyText(`${data.text}\n${data.url}`).then(() => showToast('🔗 Share link copied!'));
     }
 
-    /* ---------- SEARCH HISTORY ---------- */
-    function getSearchHistory() { try { return JSON.parse(localStorage.getItem('search_history') || '[]'); } catch (e) { return []; } }
-    function saveSearchHistory(q) {
-      if (!q || q.trim().length < 2) return;
-      const c = q.trim();
-      let h = getSearchHistory().filter(x => x.toLowerCase() !== c.toLowerCase()); h.unshift(c);
-      localStorage.setItem('search_history', JSON.stringify(h.slice(0, 15)));
-      if (historyOpen) renderSearchHistory();
-    }
-    function clearSearchHistory() { localStorage.removeItem('search_history'); renderSearchHistory(); showToast('Search history cleared'); }
-    function deleteSingleHistory(q) {
-      localStorage.setItem('search_history', JSON.stringify(getSearchHistory().filter(x => x.toLowerCase() !== q.toLowerCase())));
-      renderSearchHistory(); showToast(`🗑️ "${q}" removed`);
-    }
-    function toggleHistory() {
-      historyOpen = !historyOpen;
-      $('history-toggle').classList.toggle('open', historyOpen); $('history-panel').classList.toggle('open', historyOpen);
-      if (historyOpen) renderSearchHistory();
-    }
-    function handleSearchInput() { if (historyOpen) renderSearchHistory(); }
-    function renderSearchHistory() {
-      const el = $('history-list'); if (!el) return;
-      const hist = getSearchHistory(), f = ($('search-input').value || '').trim().toLowerCase();
-      const list = f ? hist.filter(x => x.toLowerCase().includes(f)) : hist;
-      if (!list.length) { el.innerHTML = `<div class="history-empty">${hist.length ? 'No matching history' : 'No search history yet'}</div>`; return; }
-      el.innerHTML = list.map(q => `
-        <div class="history-chip" data-q="${escapeHtml(q)}" onclick="handleHistoryClick('${encodePayload({ q })}')">
-          <span class="h-q">🕘 ${escapeHtml(q)}</span><span class="h-go">Hold to delete</span>
-        </div>`).join('');
-      bindHold('.history-chip', el => deleteSingleHistory(el.dataset.q || ''), v => { suppressHistoryClick = v; });
-    }
-    function handleHistoryClick(payload) {
-      if (suppressHistoryClick) return;
-      try {
-        $('search-input').value = JSON.parse(decodeURIComponent(payload)).q;
-        historyOpen = false; $('history-toggle').classList.remove('open'); $('history-panel').classList.remove('open');
-        executeSearch();
-      } catch (e) {}
-    }
+    /* ---------- SEARCH HISTORY (v7.1) ---------- */
+const NKH_KEY = 'nk_hist2';
+const NKH_ICONS = {
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  pin: '<path d="M9 4h6l-1 5 3 3v1.5H7V12l3-3z"/><path d="M12 13.5V20"/>',
+  use: '<path d="M17 17 7 7m0 0h8M7 7v8"/>'
+};
+const nkhSvg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${NKH_ICONS[n]}</svg>`;
+function histLoad() {
+  let h = null;
+  try { h = JSON.parse(localStorage.getItem(NKH_KEY) || 'null'); } catch (e) {}
+  if (!Array.isArray(h)) {
+    let old = [];
+    try { old = JSON.parse(localStorage.getItem('search_history') || '[]'); } catch (e) {}
+    h = old.map((q, i) => ({ q, t: Date.now() - i * 60000, n: 1, p: 0 }));
+  }
+  return h;
+}
+function histSave(h) { try { localStorage.setItem(NKH_KEY, JSON.stringify(h)); } catch (e) {} }
+function getSearchHistory() { return histLoad().map(x => x.q); }
+function saveSearchHistory(q) {
+  if (!q || q.trim().length < 2) return;
+  const c = q.trim(); let h = histLoad();
+  const i = h.findIndex(x => x.q.toLowerCase() === c.toLowerCase()); let e;
+  if (i >= 0) { e = h.splice(i, 1)[0]; e.q = c; e.n = (e.n || 1) + 1; e.t = Date.now(); }
+  else e = { q: c, t: Date.now(), n: 1, p: 0 };
+  h.unshift(e);
+  histSave([...h.filter(x => x.p), ...h.filter(x => !x.p).slice(0, 30)]);
+  if (historyOpen) renderSearchHistory();
+}
+function showUndo(msg, fn) {
+  const el = $('liquid-toast'); if (!el) return;
+  el.innerHTML = `${escapeHtml(msg)} · <u id="undo-btn" style="color:#ffd6e0;font-weight:800;cursor:pointer">Undo</u>`;
+  el.style.pointerEvents = 'auto'; el.classList.add('show');
+  $('undo-btn').onclick = () => { fn(); el.classList.remove('show'); el.style.pointerEvents = ''; };
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.classList.remove('show'); el.style.pointerEvents = ''; }, 4200);
+}
+function clearSearchHistory() {
+  const prev = histLoad(), keep = prev.filter(x => x.p), n = prev.length - keep.length;
+  if (!n) { showToast(prev.length ? 'Pinned searches are kept' : 'Nothing to clear'); return; }
+  histSave(keep); renderSearchHistory();
+  showUndo(`${n} searches cleared`, () => { histSave(prev); renderSearchHistory(); });
+}
+function deleteSingleHistory(q) {
+  const prev = histLoad();
+  histSave(prev.filter(x => x.q.toLowerCase() !== q.toLowerCase())); renderSearchHistory();
+  showUndo(`"${q}" removed`, () => { histSave(prev); renderSearchHistory(); });
+}
+function togglePin(q) {
+  const h = histLoad(), e = h.find(x => x.q.toLowerCase() === q.toLowerCase()); if (!e) return;
+  e.p = e.p ? 0 : 1; histSave(h); renderSearchHistory(); showToast(e.p ? 'Pinned to top' : 'Unpinned');
+}
+function useHistory(q) { const i = $('search-input'); i.value = q; i.focus(); renderSearchHistory(); }
+function toggleHistory() {
+  historyOpen = !historyOpen;
+  $('history-toggle').classList.toggle('open', historyOpen); $('history-panel').classList.toggle('open', historyOpen);
+  if (historyOpen) renderSearchHistory();
+}
+function handleSearchInput() { if (historyOpen) renderSearchHistory(); }
+function nkhAgo(t) {
+  const s = (Date.now() - t) / 1000;
+  if (s < 60) return 'now'; if (s < 3600) return Math.floor(s / 60) + 'm';
+  if (s < 86400) return Math.floor(s / 3600) + 'h'; if (s < 604800) return Math.floor(s / 86400) + 'd';
+  return Math.floor(s / 604800) + 'w';
+}
+function renderSearchHistory() {
+  const el = $('history-list'); if (!el) return;
+  const hist = histLoad().sort((a, b) => (b.p || 0) - (a.p || 0));
+  const f = ($('search-input').value || '').trim().toLowerCase();
+  const list = f ? hist.filter(x => x.q.toLowerCase().includes(f)) : hist;
+  const tt = $('hist-title'); if (tt) tt.textContent = `Recent Searches · ${hist.length}`;
+  if (!list.length) {
+    el.innerHTML = `<div class="history-empty">${nkhSvg('clock')}<div>${hist.length ? 'No matching history' : 'No search history yet'}</div></div>`;
+    return;
+  }
+  el.innerHTML = list.map((x, i) => {
+    const k = f ? x.q.toLowerCase().indexOf(f) : -1;
+    const txt = k >= 0 ? escapeHtml(x.q.slice(0, k)) + '<mark>' + escapeHtml(x.q.slice(k, k + f.length)) + '</mark>' + escapeHtml(x.q.slice(k + f.length)) : escapeHtml(x.q);
+    return `
+      <div class="history-chip ${x.p ? 'pinned' : ''}" data-q="${escapeHtml(x.q)}" style="animation-delay:${Math.min(i * 30, 240)}ms" onclick="handleHistoryClick(this)">
+        <span class="h-ic">${nkhSvg('clock')}</span>
+        <span class="h-q">${txt}</span>
+        <span class="h-meta">${(x.n || 1) > 1 ? '×' + x.n + ' · ' : ''}${nkhAgo(x.t || Date.now())}</span>
+        <button class="h-btn ${x.p ? 'on' : ''}" aria-label="Pin" onclick="event.stopPropagation(); togglePin(this.parentNode.dataset.q)">${nkhSvg('pin')}</button>
+        <button class="h-btn" aria-label="Use" onclick="event.stopPropagation(); useHistory(this.parentNode.dataset.q)">${nkhSvg('use')}</button>
+      </div>`;
+  }).join('') + '<div class="h-hint">Hold to delete • Pin to keep • Arrow to edit</div>';
+  bindHold('.history-chip', c => deleteSingleHistory(c.dataset.q || ''), v => { suppressHistoryClick = v; });
+}
+function handleHistoryClick(el) {
+  if (suppressHistoryClick) return;
+  $('search-input').value = el.dataset.q;
+  historyOpen = false; $('history-toggle').classList.remove('open'); $('history-panel').classList.remove('open');
+  executeSearch();
+}
+$('search-input').addEventListener('focus', () => { if (!historyOpen && histLoad().length) toggleHistory(); });
 
     /* ---------- NAV ---------- */
     const navOrder = ['home', 'search', 'saved', 'settings'];
@@ -1241,4 +1314,167 @@
       applySearchFilterVisibility();
     }
     function applySearchFilterVisibility() {
-      const dOn = curren
+      const dOn = currentSearchFilter === 'all' || currentSearchFilter === 'direct';
+      const cOn = currentSearchFilter === 'all' || currentSearchFilter === 'manual';
+      document.querySelectorAll('#res-direct .result-item').forEach(el => el.style.display = dOn ? 'block' : 'none');
+      document.querySelectorAll('#res-copy .result-item').forEach(el => el.style.display = cOn ? 'block' : 'none');
+      $('search-divider').style.display = (dOn && cOn && $('res-direct').children.length && $('res-copy').children.length) ? 'block' : 'none';
+    }
+    function executeSearch() {
+      const q = $('search-input').value.trim(); if (!q) return;
+      if (isGibberish(q)) {
+        $('search-status').innerText = `❌ "${q}" is not a valid movie name.`;
+        $('res-direct').innerHTML = ''; $('res-copy').innerHTML = '';
+        $('search-divider').style.display = 'none'; $('search-filter-pills').style.display = 'none';
+        return;
+      }
+      saveSearchHistory(q);
+      let dHtml = '', cHtml = '', dN = 0, cN = 0;
+      sites.forEach((s, idx) => {
+        const url = buildSearchUrl(s, q);
+        if (s.path && s.path.trim()) { dN++; dHtml += buildThemedResultHTML(s, idx, url, q, false, Math.min(dN * 35, 350)); }
+        else { cN++; cHtml += buildThemedResultHTML(s, idx, url, q, true, Math.min(cN * 35, 350)); }
+      });
+      $('res-direct').innerHTML = dHtml; $('res-copy').innerHTML = cHtml;
+      $('search-filter-pills').style.display = (dN && cN) ? 'flex' : 'none';
+      applySearchFilterVisibility();
+      $('search-status').innerText = `Found on ${dN + cN} sites.`;
+    }
+    function searchFromDetail() {
+      if (!currentDetailMovie) return;
+      closeSheet(); switchView('search', true);
+      $('search-input').value = currentDetailMovie.title; executeSearch();
+    }
+  </script>
+
+  <script>
+  /* ===== 10-DIN UPDATE REMINDER ===== */
+  (function () {
+    const LAST_UPDATED = "2026-12-20";   // update ke baad Claude nayi date dega
+    const DAYS = 10;
+
+    // Claude har update ke saath ye list badhata rahega
+    const UPDATE_LIST = [
+      "v6.9: 10 din ka update reminder banner + Claude AI button (prompt auto copy + auto type)",
+      "v6.9: sw.js fix (relative paths, safe caching, cache v6.9) aur ab register bhi hota hai",
+      "v6.9: speed: preconnect, auto-refresh 5 min (sirf Home par), async images, home data cache, TMDB cache-bust hataya, search results ek saath render",
+      "v6.9: fixes: dead placeholder image hataya (inline fallback), search/saved text escape (XSS fix), manual copy click fix, Check App Update ab asli version check karta hai",
+      "v7.0: liquid glass UI, SVG icons, site-only search, auto quality badge, domain status red dot, naya movie page, Movy fix",
+      "v7.1: search history upgrade: pin, time ago, search count, highlight, edit arrow, undo, auto suggestions"
+    ];
+
+    const PROMPT =
+`Mera NK Flix search engine app (index.html, GitHub repo, files: index.html, sw.js, manifest.json, domains.json, icon.svg) update karna hai.
+
+Ab tak ke updates:
+${UPDATE_LIST.map((x, i) => (i + 1) + ". " + x).join("\n")}
+
+Is baar karna hai:
+1. Nayi websites add karo (agar mil jayein).
+2. Naye functions add karo, app ko smooth aur advance banao.
+3. App ko fast aur tez banao.
+4. Jo galtiyan main bataunga unhe sahi karo.
+
+Pehle mujhse index.html (aur zaroorat ho to sw.js) maango. Update ke baad poori "Update list" banao ki tumne kya-kya badla, aur LAST_UPDATED ki date aaj ki kar do.
+
+Meri extra requests: `;
+
+    const diff = (Date.now() - new Date(LAST_UPDATED + "T00:00:00").getTime()) / 86400000;
+    if (isNaN(diff) || diff < DAYS) return;
+
+    const bar = document.createElement("div");
+    bar.style.cssText =
+      "position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:450;" +
+      "display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:18px;" +
+      "background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:#fff;" +
+      "font:700 13px 'Syne',sans-serif;border:1px solid rgba(255,255,255,.35);box-shadow:0 12px 30px rgba(0,0,0,.6)";
+    bar.innerHTML = '<span style="flex:1">⏰ App update ka time ho gaya (' + Math.floor(diff) + ' din)</span>';
+
+    const upd = document.createElement("button");
+    upd.textContent = "Claude AI";
+    upd.style.cssText = "background:#fff;color:#000;border:0;border-radius:99px;padding:8px 14px;font:800 12.5px 'Syne',sans-serif";
+    upd.onclick = async function () {
+      try { await navigator.clipboard.writeText(PROMPT); }
+      catch (e) {
+        const t = document.createElement("textarea");
+        t.value = PROMPT; document.body.appendChild(t); t.select();
+        document.execCommand("copy"); t.remove();
+      }
+      if (typeof showToast === "function") showToast("Prompt copy ho gaya");
+      window.open("https://claude.ai/new?q=" + encodeURIComponent(PROMPT), "_blank");
+    };
+
+    const close = document.createElement("button");
+    close.textContent = "✕";
+    close.setAttribute("aria-label", "Close");
+    close.style.cssText = "background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:50%;width:30px;height:30px;font-size:15px";
+    close.onclick = function () { bar.remove(); };   // kuch save nahi hota, reload par wapas aayega
+
+    bar.append(upd, close);
+    document.body.appendChild(bar);
+  })();
+  </script>
+<script>
+/* NK Flix v7.0 upgrade layer: icons, site-only search, auto quality, domain status, movie page */
+(()=>{
+const $=id=>document.getElementById(id),Q=(s,r=document)=>r.querySelector(s),QA=(s,r=document)=>[...r.querySelectorAll(s)];
+const P={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',save:'<path d="M6.5 4h11v16.5L12 16.5l-5.5 4z"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/>',menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/>',down:'<path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/>',play:'<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>',up:'<path d="M12 19V6m0 0-5 5m5-5 5 5"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',film:'<rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 10h16M9 5v14M15 5v14"/>',copy:'<rect x="8" y="8" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/>',trash:'<path d="M5 7h14M9.5 7V4.5h5V7M7 7l1 13h8l1-13"/>',filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',palette:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a3.5 3.5 0 0 0 3.5-3.5C20.5 7 16.8 3.5 12 3.5z"/>',refresh:'<path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M19.5 4.5v4h-4"/>'};
+const ico=n=>`<svg class="nk-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+const M={'☰':'menu','🔍':'search','🏠':'home','🔖':'save','\u2699':'set','🔗':'link','🌐':'globe','\u2B07':'down','🕘':'clock','🎬':'film','📋':'copy','\uD83D\uDDD1':'trash','🎯':'filter','🎨':'palette','↻':'refresh','✨':'refresh','⏰':'clock','▶':'play','↑':'up'};
+const RE=new RegExp('('+Object.keys(M).join('|')+')\\uFE0F?','g'),T=new RegExp(RE.source);
+function walk(n){if(n.nodeType===3){const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|OPTION|SELECT|TITLE)$/.test(p.nodeName)||!T.test(n.nodeValue))return;const sp=document.createElement('span');sp.className='nk-w';sp.innerHTML=n.nodeValue.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(RE,(m,k)=>ico(M[k]));p.replaceChild(sp,n);return}
+if(n.nodeType===1&&!/^(SCRIPT|STYLE|svg|TEXTAREA|SELECT)$/i.test(n.nodeName))[...n.childNodes].forEach(walk)}
+
+/* ---- quality detection (site ke page se, best quality) ---- */
+const C=(()=>{try{return JSON.parse(localStorage.nk_q||'{}')}catch(e){return{}}})();
+const rx=/\b(2160p|4k|uhd|1440p|1080p|720p|480p)\b/gi,norm=v=>/^(2160p|4k|uhd)$/i.test(v)?'4K':v.toLowerCase(),rank=v=>({'4K':5,'1440p':4,'1080p':3,'720p':2,'480p':1})[v]||0;
+async function getQ(title){const s=activeSite,key=s.name+'|'+title.toLowerCase(),c=C[key];if(c&&Date.now()-c.t<864e5)return c.q;
+let best=null,ok=false;
+try{const u=buildSearchUrl(s,title);if(!s.path||u.includes('#'))throw 0;
+const h=await(await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(u),{signal:AbortSignal.timeout(9000)})).text();ok=true;
+const d=new DOMParser().parseFromString(h,'text/html'),k=title.toLowerCase().slice(0,16);let n=0;
+for(const el of d.querySelectorAll('article,li,.post,.item,.card,div')){if(n>=6)break;const x=el.textContent;if(x.length>1200||!x.toLowerCase().includes(k))continue;n++;(x.match(rx)||[]).forEach(m=>{m=norm(m);if(rank(m)>rank(best))best=m})}}catch(e){}
+if(ok||!s.path){C[key]={q:best,t:Date.now()};try{localStorage.nk_q=JSON.stringify(C)}catch(e){}}return best}
+const jobs=[];let run=0;const pump=()=>{while(run<3&&jobs.length){run++;jobs.shift()().finally(()=>{run--;pump()})}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const w=e.target,t=(w.parentNode.querySelector('p')||{}).textContent;if(!t)return;jobs.push(()=>getQ(t).then(v=>{if(v&&w.isConnected&&!Q('.nk-q',w)){const b=document.createElement('span');b.className='nk-q';b.textContent=v;w.appendChild(b)}}));pump()}),{rootMargin:'140px'});
+const scan=()=>QA('.card-img-wrap,.seeall-img-wrap').forEach(w=>{if(!w._nk){w._nk=1;io.observe(w)}});
+
+/* ---- Movy: TMDB id se seedha movie link ---- */
+async function movyUrl(title){try{const r=await(await fetch(`${TMDB_BASE}/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(title)}`)).json();const m=(r.results||[]).find(x=>x.media_type==='movie'||x.media_type==='tv');if(m)return `${activeSite.base.replace(/\/+$/,'')}/${m.media_type}/${m.id}`}catch(e){}return activeSite.base}
+
+/* ---- top-right search: sirf home wali website par ---- */
+const bar=document.createElement('div');bar.id='nk-sbar';bar.innerHTML=`<div class="nk-sb glass"><span class="nk-site" id="nk-ss"></span><input id="nk-sq" placeholder="Search..." autocomplete="off" enterkeyhint="search"><button id="nk-sg" aria-label="Search">${ico('search')}</button></div>`;document.body.appendChild(bar);
+const hb=Q('.header div[style] .icon-btn');if(hb){hb.removeAttribute('onclick');hb.onclick=()=>{const o=bar.classList.toggle('open');if(o){$('nk-ss').textContent=activeSite.name;$('nk-sq').placeholder='Search on '+activeSite.name+'...';setTimeout(()=>$('nk-sq').focus(),120)}else $('nk-sq').blur()}}
+async function goSite(){const q=$('nk-sq').value.trim();if(!q)return;saveSearchHistory(q);bar.classList.remove('open');$('nk-sq').blur();
+if(activeSite.path&&activeSite.path.trim())window.open(buildSearchUrl(activeSite,q),'_blank','noopener');
+else{copyText(q);showToast('Name copied');window.open(activeSite.name==='Movy'?await movyUrl(q):activeSite.base,'_blank','noopener')}}
+$('nk-sg').onclick=goSite;$('nk-sq').onkeydown=e=>{if(e.key==='Enter')goSite()};
+
+/* ---- movie page: blurred poster bg + auto best quality + save pop ---- */
+const _os=window.openSheet;window.openSheet=function(m){_os(m);try{const t=currentDetailMovie.title,sh=Q('.bottom-sheet'),sel=$('quality-select');
+sh.style.setProperty('--nk-bg',`url("${currentDetailMovie.img}")`);let n=$('nk-qnote');if(!n){n=document.createElement('div');n.id='nk-qnote';sel.parentNode.insertBefore(n,sel)}n.textContent='';
+getQ(t).then(q=>{if(q&&currentDetailMovie.title===t&&[...sel.options].some(o=>o.value===q)){sel.value=q;n.textContent='Auto-selected best quality found: '+q}});
+if(activeSite.name==='Movy')movyUrl(t).then(u=>{if(currentDetailMovie.title===t)$('final-watch-btn').href=u})}catch(e){}};
+const _sv=window.saveCurrentMovie;window.saveCurrentMovie=function(){_sv();const e=QA('.action-icon')[1];if(e){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}};
+
+/* ---- domain status (settings + drawer red dot) ---- */
+const st={};async function ping(u){const c=new AbortController,t=setTimeout(()=>c.abort(),7000);try{await fetch(u,{mode:'no-cors',signal:c.signal,cache:'no-store'});return 1}catch(e){return 0}finally{clearTimeout(t)}}
+const card=document.createElement('div');card.className='result-item';card.innerHTML='<strong>Website Status (Auto-Domain)</strong><span id="nk-dsum">Checking...</span><div id="nk-dl" style="margin-top:8px"></div><div style="margin-top:10px"><button class="setting-btn tap" id="nk-dchk">↻ Check all domains now</button></div>';
+const f=Q('#view-settings .result-item');if(f)f.after(card);
+function render(){const ok=sites.filter(s=>st[s.name]).length,done=Object.keys(st).length;
+$('nk-dsum').textContent=done?`${ok}/${sites.length} working${ok<sites.length?' - red dot = not working':''}`:'Checking...';
+$('nk-dl').innerHTML=sites.map(s=>{const v=st[s.name],bad=v===0;return `<div class="nk-row"><i class="nk-dot ${v===undefined?'wait':bad?'bad':'ok'}"></i><b class="${bad?'bad':''}">${escapeHtml(s.name)}</b><em>${v===undefined?'checking...':bad?'This is not working':'Working'}</em></div>`}).join('');
+const e=$('setting-domains');if(e&&done)e.textContent=`${ok}/${sites.length} sites working (Auto)`;renderProviders()}
+async function checkAll(){sites.forEach(s=>delete st[s.name]);render();await Promise.all(sites.map(async s=>{st[s.name]=await ping(s.base);render()}))}
+$('nk-dchk').onclick=()=>{showToast('Checking all domains...');checkAll()};
+const _rp=window.renderProviders;window.renderProviders=function(){_rp();QA('#provider-list .prov-item').forEach((el,i)=>{if(sites[i]&&st[sites[i].name]===0){el.classList.add('nk-bad');el.insertAdjacentHTML('beforeend','<i class="nk-dot bad"></i>')}})};
+setTimeout(checkAll,3000);setInterval(checkAll,6e5);
+
+/* ---- icons + badges har naye element par ---- */
+let raf=0;new MutationObserver(ms=>{ms.forEach(m=>{m.addedNodes.forEach(walk);if(m.type==='characterData')walk(m.target)});if(!raf)raf=requestAnimationFrame(()=>{raf=0;scan()})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+walk(document.body);scan();
+})();
+
+</script>
+</body>
+</html>
