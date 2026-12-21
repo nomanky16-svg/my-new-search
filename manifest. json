@@ -1,31 +1,16 @@
 {
-  "background_color": "#030305",
-  "dir": "ltr",
-  "display": "standalone",
-  "name": "NK Flix",
-  "orientation": "portrait",
-  "scope": "/",
+  "name": "NK Flix — Prism Movies & Series",
   "short_name": "NK Flix",
-  "start_url": "/",
-  "theme_color": "#030305",
-  "id": "com.nkflix.app",
-  "description": "NK Flix Movies & Web Series",
-  "lang": "en",
-  "categories": [
-    "entertainment"
-  ],
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#040912",
+  "theme_color": "#00c6ff",
+  "orientation": "portrait",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon.svg",
+      "src": "https://cdn-icons-png.flaticon.com/512/2504/2504914.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png"
     }
   ]
 }
