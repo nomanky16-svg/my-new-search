@@ -92,10 +92,8 @@
     .src-domain{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#35e08b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .src-dot{width:7px;height:7px;border-radius:50%;background:#35e08b;box-shadow:0 0 8px #35e08b;flex-shrink:0}
 
-    /* TOP SEARCH BAR — NO OVERFLOW */
-    .top-search-wrap{
-      display:none;flex:1 1 0%;min-width:0;max-width:100%;overflow:hidden;align-items:center;
-    }
+    /* TOP SEARCH BAR */
+    .top-search-wrap{display:none;flex:1 1 0%;min-width:0;max-width:100%;overflow:hidden;align-items:center}
     .top-search-wrap.active{display:flex}
     .top-search-box{
       flex:1 1 0%;min-width:0;width:100%;display:flex;align-items:center;gap:6px;
@@ -120,7 +118,7 @@
       box-shadow:0 4px 14px rgba(var(--accent-rgb),.45);
     }
 
-    /* 3D LIQUID HERO — NO AUTO LIVE BADGE ON HOME */
+    /* 3D LIQUID HERO */
     .hero{
       position:relative;min-height:515px;display:flex;flex-direction:column;
       align-items:center;justify-content:flex-end;padding:68px 16px 18px;text-align:center;
@@ -183,7 +181,7 @@
       display:inline-flex;align-items:center;gap:4px;
     }
 
-    /* UNIFORM QUALITY BADGE */
+    /* UNIFORM QUALITY BADGE (ONLY 1080p / 4K) */
     .quality-badge{
       position:absolute;top:10px;right:10px;z-index:4;
       height:22px;padding:0 9px;border-radius:9px;
@@ -332,8 +330,10 @@
       display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px;border-radius:16px;
       background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
       color:#e8f2ff;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(14px);
+      position:relative;z-index:5;
     }
     .det-action.active{background:rgba(var(--accent-rgb),.22);border-color:rgba(var(--accent-rgb),.65);color:#fff}
+    .det-action.active .ic{fill:currentColor;stroke:currentColor}
     .det-meta-line{
       font-size:13.5px;color:#b9c7db;margin-bottom:14px;font-weight:500;
       display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-variant-numeric:tabular-nums;
@@ -380,7 +380,7 @@
     .prov-status{margin-left:auto;font-size:11.5px;color:#8ea4c0;font-weight:500}
     .prov-status.bad{color:#ff6b8e}
 
-    /* SEE ALL + FILTERS (YEAR PRESENT, RATING REMOVED) */
+    /* SEE ALL + FILTERS */
     .seeall-view{
       position:fixed;inset:0;z-index:180;background:var(--bg);display:flex;flex-direction:column;
       transform:translateY(100%);transition:transform .36s cubic-bezier(.22,1,.36,1);pointer-events:none;
@@ -685,7 +685,7 @@
       <div class="hero-title" id="hero-title">Loading...</div>
       <div class="hero-pills">
         <span class="hero-pill" id="hero-genre-pill">ACTION</span>
-        <span class="hero-pill" id="hero-quality-pill">1080p</span>
+        <span class="hero-pill" id="hero-quality-pill">4K</span>
       </div>
       <button class="btn-watch tap" onclick="openHeroDetails()">
         <svg class="ic ic-sm ic-fill" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -738,7 +738,7 @@
     <div id="saved-items"></div>
   </div>
 
-  <!-- SETTINGS (AUTO LIVE & UPDATE STATUS SHIFTED HERE) -->
+  <!-- SETTINGS -->
   <div id="view-settings" class="page-view">
     <h1 class="page-title">Settings</h1>
 
@@ -804,7 +804,7 @@
 
     <div class="panel-card">
       <strong>App Version</strong>
-      <span>v8.5 (Provider-Feeds + Mixed Quality + Liquid Glass + Settings Live Monitor)</span>
+      <span>v8.6 (Only 1080p / 4K Quality + Fixed Save + Search All)</span>
     </div>
   </div>
 
@@ -856,28 +856,26 @@
         Watch Now
       </button>
       <div class="det-actions">
-        <button class="det-action tap" onclick="shareDetail()">
+        <button class="det-action tap" type="button" onclick="shareDetail()">
           <svg class="ic" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
           Share
         </button>
-        <button class="det-action tap" onclick="openBrowserDirect()">
+        <button class="det-action tap" type="button" onclick="openBrowserDirect()">
           <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
           Browser
         </button>
-        <button class="det-action tap" onclick="searchFromDetail()">
+        <button class="det-action tap" type="button" onclick="searchFromDetail()">
           <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
           Search
         </button>
-        <button class="det-action tap" id="det-save-btn" onclick="toggleSaveCurrentDetail()">
+        <button class="det-action tap" type="button" id="det-save-btn" onclick="toggleSaveCurrentDetail()">
           <svg class="ic" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-          Save
+          <span id="det-save-label">Save</span>
         </button>
       </div>
       <div class="det-meta-line" id="det-meta"></div>
-      <div class="det-quality-row">Quality <b><span class="green-dot"></span> Auto · max 1080p</b></div>
+      <div class="det-quality-row">Quality <b><span class="green-dot"></span> Auto · max 4K</b></div>
       <div class="quality-pills" id="det-quality-pills">
-        <button class="q-pill" data-q="480p" onclick="setDetailQuality('480p')">480p</button>
-        <button class="q-pill" data-q="720p" onclick="setDetailQuality('720p')">720p</button>
         <button class="q-pill active" data-q="1080p" onclick="setDetailQuality('1080p')">1080p</button>
         <button class="q-pill" data-q="4K" onclick="setDetailQuality('4K')">4K</button>
       </div>
@@ -913,29 +911,34 @@
     const BG_BASE = 'https://image.tmdb.org/t/p/w1280';
     const NO_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='450'><rect width='100%25' height='100%25' fill='%23172233'/><text x='50%25' y='50%25' fill='%236b8bb0' font-size='18' text-anchor='middle' font-family='sans-serif'>No Image</text></svg>";
 
-    /* 18 WORKING PROVIDERS WITH DISTINCT FEEDS (NIGHTFLIX REMOVED) */
+    /* ONLY TWO QUALITIES: 1080p & 4K */
+    const QUALITIES = ['1080p', '4K'];
+    function normalizeQuality(q){
+      return String(q||'').toUpperCase() === '4K' ? '4K' : '1080p';
+    }
+
+    /* 18 WORKING PROVIDERS */
     const defaultSites = [
-      { name:"Source 01", label:"MovieLinkBD", base:"https://jqke4b.movielinkbd.cx", mirrors:["https://movielinkbd.cx"], path:"/search?q=", cat:"bengali", quality:"720p", manual:false, salt:1 },
-      { name:"Source 02", label:"RogMovies", base:"https://rogmovies.beauty", mirrors:["https://rogmovies.beauty"], path:"/?s=", cat:"hindi", quality:"720p", manual:false, salt:2 },
-      { name:"Source 03", label:"YoMovies", base:"https://yomovies.org.im", mirrors:["https://yomovies.org.im"], path:"/?s=", cat:"bollywood", quality:"1080p", manual:false, salt:3 },
-      { name:"Source 04", label:"PRMovies", base:"https://prmovies.style", mirrors:["https://prmovies.style"], path:"/?s=", cat:"indian", quality:"720p", manual:false, salt:4 },
-      { name:"Source 05", label:"Cinevood", base:"https://new3.cinevood.plus", mirrors:["https://cinevood.plus"], path:"/search.html?q=", cat:"hollywood", quality:"1080p", manual:false, salt:5 },
-      { name:"Source 06", label:"HDPlay4u", base:"https://hdplay4u.tv", mirrors:["https://hdplay4u.tv"], path:"/?q=", cat:"action", quality:"720p", manual:false, salt:6 },
+      { name:"Source 01", label:"MovieLinkBD", base:"https://jqke4b.movielinkbd.cx", mirrors:["https://movielinkbd.cx"], path:"/search?q=", cat:"bengali", quality:"1080p", manual:false, salt:1 },
+      { name:"Source 02", label:"RogMovies", base:"https://rogmovies.beauty", mirrors:["https://rogmovies.beauty"], path:"/?s=", cat:"hindi", quality:"1080p", manual:false, salt:2 },
+      { name:"Source 03", label:"YoMovies", base:"https://yomovies.org.im", mirrors:["https://yomovies.org.im"], path:"/?s=", cat:"bollywood", quality:"4K", manual:false, salt:3 },
+      { name:"Source 04", label:"PRMovies", base:"https://prmovies.style", mirrors:["https://prmovies.style"], path:"/?s=", cat:"indian", quality:"1080p", manual:false, salt:4 },
+      { name:"Source 05", label:"Cinevood", base:"https://new3.cinevood.plus", mirrors:["https://cinevood.plus"], path:"/search.html?q=", cat:"hollywood", quality:"4K", manual:false, salt:5 },
+      { name:"Source 06", label:"HDPlay4u", base:"https://hdplay4u.tv", mirrors:["https://hdplay4u.tv"], path:"/?q=", cat:"action", quality:"1080p", manual:false, salt:6 },
       { name:"Source 07", label:"CinoTV", base:"https://www.cinotv.online", mirrors:["https://cinotv.online"], path:"/#/search/", cat:"kdrama", quality:"4K", manual:false, salt:7 },
-      { name:"Source 08", label:"MwsGuy", base:"https://v4-mwsguy.blogspot.com", mirrors:["https://mwsguy.blogspot.com"], path:"/p/search.html#", cat:"series", quality:"720p", manual:false, salt:8 },
-      { name:"Source 09", label:"HiStream", base:"https://histream.lol", mirrors:["https://histream.lol"], path:"/search?q=", cat:"scifi", quality:"1080p", manual:false, salt:9 },
-      { name:"Source 10", label:"Ghostflix", base:"https://ghostflix.st", mirrors:["https://ghostflix.st"], path:"/browse?q=", cat:"horror", quality:"720p", manual:false, salt:10 },
-      { name:"Source 11", label:"Chillflix", base:"https://www.chillflix.lol", mirrors:["https://chillflix.lol"], path:"/search?q=", cat:"comedy", quality:"720p", manual:false, salt:11 },
-      { name:"Source 12", label:"FlyStream", base:"https://flystream.net", mirrors:["https://flystream.net"], path:"/search?q=", cat:"adventure", quality:"1080p", manual:false, salt:12 },
-      { name:"Source 13", label:"Zoryva X", base:"https://zoryva.me", mirrors:["https://zoryva.me"], path:"/search?q=", cat:"turkish", quality:"720p", manual:false, salt:13 },
-      { name:"Source 14", label:"CinemaOS", base:"https://cinemaos.me", mirrors:["https://cinemaos.me"], path:"/search?q=", cat:"crime", quality:"1080p", manual:false, salt:14 },
-      { name:"Source 15", label:"SonixHub", base:"https://sonixhub.net", mirrors:["https://sonixhub.net"], path:"/search?q=", cat:"drama", quality:"720p", manual:false, salt:15 },
-      { name:"Source 16", label:"Yoflix", base:"https://yupflix.org", mirrors:["https://yupflix.org"], path:"/search?q=", cat:"anime", quality:"720p", manual:false, salt:16 },
-      { name:"Source 17", label:"Movy", base:"https://www.movy.sx", mirrors:["https://www.movy.sx"], path:"", cat:"top", quality:"1080p", manual:true, salt:17 },
-      { name:"Source 18", label:"Cinejoy", base:"https://cinejoy.pk", mirrors:["https://cinejoy.pk"], path:"/search?q=", cat:"romance", quality:"720p", manual:false, salt:18 }
+      { name:"Source 08", label:"MwsGuy", base:"https://v4-mwsguy.blogspot.com", mirrors:["https://mwsguy.blogspot.com"], path:"/p/search.html#", cat:"series", quality:"1080p", manual:false, salt:8 },
+      { name:"Source 09", label:"HiStream", base:"https://histream.lol", mirrors:["https://histream.lol"], path:"/search?q=", cat:"scifi", quality:"4K", manual:false, salt:9 },
+      { name:"Source 10", label:"Ghostflix", base:"https://ghostflix.st", mirrors:["https://ghostflix.st"], path:"/browse?q=", cat:"horror", quality:"1080p", manual:false, salt:10 },
+      { name:"Source 11", label:"Chillflix", base:"https://www.chillflix.lol", mirrors:["https://chillflix.lol"], path:"/search?q=", cat:"comedy", quality:"1080p", manual:false, salt:11 },
+      { name:"Source 12", label:"FlyStream", base:"https://flystream.net", mirrors:["https://flystream.net"], path:"/search?q=", cat:"adventure", quality:"4K", manual:false, salt:12 },
+      { name:"Source 13", label:"Zoryva X", base:"https://zoryva.me", mirrors:["https://zoryva.me"], path:"/search?q=", cat:"turkish", quality:"1080p", manual:false, salt:13 },
+      { name:"Source 14", label:"CinemaOS", base:"https://cinemaos.me", mirrors:["https://cinemaos.me"], path:"/search?q=", cat:"crime", quality:"4K", manual:false, salt:14 },
+      { name:"Source 15", label:"SonixHub", base:"https://sonixhub.net", mirrors:["https://sonixhub.net"], path:"/search?q=", cat:"drama", quality:"1080p", manual:false, salt:15 },
+      { name:"Source 16", label:"Yoflix", base:"https://yupflix.org", mirrors:["https://yupflix.org"], path:"/search?q=", cat:"anime", quality:"1080p", manual:false, salt:16 },
+      { name:"Source 17", label:"Movy", base:"https://www.movy.sx", mirrors:["https://www.movy.sx"], path:"", cat:"top", quality:"4K", manual:true, salt:17 },
+      { name:"Source 18", label:"Cinejoy", base:"https://cinejoy.pk", mirrors:["https://cinejoy.pk"], path:"/search?q=", cat:"romance", quality:"1080p", manual:false, salt:18 }
     ];
 
-    /* 4 MAIN + 16 EXTRA = 20 LIQUID THEMES */
     const MAIN_THEMES = {
       cyan:   { name:'Cyber Cyan',      a1:'#00c6ff', a2:'#0072ff', b1:'#0066ff', b2:'#00d2ff', rgb:'0,198,255' },
       violet: { name:'Crimson Violet',  a1:'#ff2a55', a2:'#7a00ff', b1:'#7a00ff', b2:'#ff2a55', rgb:'198,60,255' },
@@ -962,7 +965,6 @@
     };
     const ALL_THEMES = { ...MAIN_THEMES, ...EXTRA_THEMES };
 
-    /* FILTERS: YEAR PRESENT, RATING REMOVED */
     const FILTER_TYPES = [
       { key:'all', name:'All Types' }, { key:'movies', name:'Movies' }, { key:'series', name:'Web Series' }
     ];
@@ -993,6 +995,9 @@
     let heroSlides = [], heroIndex = 0, heroAutoTimer = null;
     let currentDetail = null;
     let savedMovies = JSON.parse(localStorage.getItem('saved_movies_v2') || '[]');
+    /* Migration: force old saved quality to 1080p/4K only */
+    savedMovies = savedMovies.map(m => ({ ...m, quality: normalizeQuality(m.quality) }));
+    localStorage.setItem('saved_movies_v2', JSON.stringify(savedMovies));
     let historyOpen = false, currentTheme = 'cyan';
     let seeAllBaseType = 'recent', seeAllPage = 1, seeAllLoading = false;
     let activeFilters = { type:'all', industry:'all', genre:'all', year:'all' };
@@ -1021,13 +1026,10 @@
       for(let i=0;i<str.length;i++){ h = ((h << 5) - h) + str.charCodeAt(i); h |= 0; }
       return Math.abs(h);
     }
+    /* Quality is now ONLY 1080p or 4K (no 480p / 720p anywhere) */
     function pickMixedQuality(title, siteName='', seedId=0){
       const h = hashStr(`${title}|${siteName}|${seedId}`);
-      const m = h % 100;
-      if(m < 22) return '4K';
-      if(m < 56) return '1080p';
-      if(m < 90) return '720p';
-      return '480p';
+      return (h % 2 === 0) ? '1080p' : '4K';
     }
     function gradForTitle(title){
       const grads = [
@@ -1051,7 +1053,7 @@
       const date = item.release_date || item.first_air_date || '';
       const year = date ? date.slice(0,4) : '2025';
       const genres = (item.genre_ids && item.genre_ids[0] === 10749) ? 'Romance' : 'Action';
-      const quality = pickMixedQuality(title, siteName, item.id || 0);
+      const quality = normalizeQuality(pickMixedQuality(title, siteName, item.id || 0));
       return { id: item.id || 0, title, img:poster, backdrop, rating, year, genre:genres, quality, type: item.first_air_date ? 'Web Series' : 'Movie' };
     }
 
@@ -1383,17 +1385,17 @@
     }
 
     function buildCardHTML(item, idx){
+      const quality = normalizeQuality(item.quality);
       const isSaved = savedMovies.some(m => m.title === item.title);
       const initials = getInitials(item.title);
       const bg = gradForTitle(item.title);
-      const quality = item.quality || '1080p';
       const tEsc = escapeHtml(item.title);
       return `
         <div class="card tap" data-open-title="${tEsc}" style="animation-delay:${Math.min(idx*25,220)}ms">
           <div class="card-img-wrap" style="background:${bg}">
             <img src="${item.img || NO_IMG}" alt="" onerror="this.src='${NO_IMG}'">
             <div class="card-initials">${initials}</div>
-            <button class="card-save-btn ${isSaved?'saved':''}" data-save-title="${tEsc}" data-save-year="${item.year}" data-save-genre="${item.genre}" data-save-quality="${quality}" data-save-img="${item.img||''}">
+            <button class="card-save-btn ${isSaved?'saved':''}" type="button" data-save-title="${tEsc}" data-save-year="${item.year}" data-save-genre="${item.genre}" data-save-quality="${quality}" data-save-img="${item.img||''}">
               <svg class="ic" viewBox="0 0 24 24" fill="${isSaved?'currentColor':'none'}"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
             </button>
             <span class="quality-badge">${quality}</span>
@@ -1417,16 +1419,18 @@
       $('list-recent').innerHTML = recent.map(buildCardHTML).join('');
       $('list-movies').innerHTML = movies.map(buildCardHTML).join('');
       $('list-series').innerHTML = series.map(buildCardHTML).join('');
+      if($('view-saved').classList.contains('active')) loadSaved();
     }
 
     /* 3D HERO STAGE */
     function renderHeroStage(){
       if(!heroSlides.length) return;
       const s = heroSlides[heroIndex];
+      const quality = normalizeQuality(s.quality);
       $('hero-backdrop').style.backgroundImage = `url("${s.backdrop || s.img}")`;
       $('hero-title').innerText = s.title;
       $('hero-genre-pill').innerText = s.genre.toUpperCase();
-      $('hero-quality-pill').innerText = s.quality;
+      $('hero-quality-pill').innerText = quality;
 
       const stage = $('hero-stage');
       stage.innerHTML = heroSlides.map((m, i) => {
@@ -1439,12 +1443,12 @@
         else if(diff === 1) cls = 'right';
         else if(diff === -2) cls = 'far-left';
         else if(diff === 2) cls = 'far-right';
-        const tEsc = escapeHtml(m.title);
+        const q = normalizeQuality(m.quality);
         return `
           <div class="hero-slide-card ${cls}" data-hero-idx="${i}" data-hero-diff="${diff}" style="background:${gradForTitle(m.title)}">
             <img src="${m.img || NO_IMG}" alt="" onerror="this.src='${NO_IMG}'">
             <div class="hero-initials">${getInitials(m.title)}</div>
-            <span class="quality-badge">${m.quality}</span>
+            <span class="quality-badge">${q}</span>
             <span class="hero-rating-chip">${SVG_STAR} ${m.rating}</span>
           </div>`;
       }).join('');
@@ -1504,36 +1508,42 @@
 
     /* DETAILS SCREEN */
     function openDetailsByTitle(title){
-      const item = allRenderedItems.find(x => x.title === title) || { title, year:'2024', genre:'Romance', rating:'6.8', quality:pickMixedQuality(title, activeSite.name, 1), img:NO_IMG, type:'Movie' };
+      const item = allRenderedItems.find(x => x.title === title) || { title, year:'2024', genre:'Romance', rating:'6.8', quality:normalizeQuality(pickMixedQuality(title, activeSite.name, 1)), img:NO_IMG, type:'Movie' };
       openDetails(item);
     }
     function openDetails(item){
-      currentDetail = item;
-      const quality = item.quality || '1080p';
+      currentDetail = { ...item, quality: normalizeQuality(item.quality) };
+      const quality = currentDetail.quality;
       const srcName = activeSite.name;
-      const stripItems = allRenderedItems.filter(x => x.title !== item.title).slice(0,4);
-      if(!stripItems.length) stripItems.push(item);
+      const stripItems = allRenderedItems.filter(x => x.title !== currentDetail.title).slice(0,4);
+      if(!stripItems.length) stripItems.push(currentDetail);
       $('det-strip').innerHTML = stripItems.map(x => {
         const tEsc = escapeHtml(x.title);
+        const q = normalizeQuality(x.quality);
         return `
           <div class="det-mini tap" data-open-title="${tEsc}">
             <div class="det-mini-card" style="background:${gradForTitle(x.title)}">
               <img src="${x.img || NO_IMG}" onerror="this.src='${NO_IMG}'">
               <div class="det-big-init">${getInitials(x.title)}</div>
-              <span class="quality-badge">${x.quality||quality}</span>
+              <span class="quality-badge">${q}</span>
             </div>
             <div class="card-title">${tEsc}</div>
             <div class="card-sub">1 din pehle upload</div>
           </div>`;
       }).join('');
 
-      $('det-title').innerText = item.title;
-      $('det-meta').innerHTML = `${item.year} · ${item.genre} · ${SVG_STAR} ${item.rating||'6.8'} · ${item.type||'Movie'} · ${srcName}`;
-      const isSaved = savedMovies.some(m => m.title === item.title);
-      $('det-save-btn').classList.toggle('active', isSaved);
+      $('det-title').innerText = currentDetail.title;
+      $('det-meta').innerHTML = `${currentDetail.year} · ${currentDetail.genre} · ${SVG_STAR} ${currentDetail.rating||'6.8'} · ${currentDetail.type||'Movie'} · ${srcName}`;
       document.querySelectorAll('#det-quality-pills .q-pill').forEach(b => {
         b.classList.toggle('active', b.dataset.q === quality);
       });
+      /* Sync Save button state properly */
+      const isSaved = savedMovies.some(m => m.title === currentDetail.title);
+      const saveBtn = $('det-save-btn');
+      if(saveBtn) saveBtn.classList.toggle('active', isSaved);
+      const saveLabel = $('det-save-label');
+      if(saveLabel) saveLabel.innerText = isSaved ? 'Saved' : 'Save';
+
       $('details-view').classList.add('open'); document.body.classList.add('locked');
     }
     function closeDetails(){
@@ -1542,9 +1552,10 @@
     }
     function setDetailQuality(q){
       if(!currentDetail) return;
-      currentDetail.quality = q;
-      document.querySelectorAll('#det-quality-pills .q-pill').forEach(b => b.classList.toggle('active', b.dataset.q === q));
-      showToast('Quality set to ' + q);
+      const nq = normalizeQuality(q);
+      currentDetail.quality = nq;
+      document.querySelectorAll('#det-quality-pills .q-pill').forEach(b => b.classList.toggle('active', b.dataset.q === nq));
+      showToast('Quality set to ' + nq);
     }
     function openWatchLink(){
       if(!currentDetail) return;
@@ -1575,30 +1586,53 @@
       if(!currentDetail) return;
       toggleSaveMovie(currentDetail.title, currentDetail.year, currentDetail.genre, currentDetail.quality, currentDetail.img);
       const isSaved = savedMovies.some(m => m.title === currentDetail.title);
-      $('det-save-btn').classList.toggle('active', isSaved);
+      const saveBtn = $('det-save-btn');
+      if(saveBtn) saveBtn.classList.toggle('active', isSaved);
+      const saveLabel = $('det-save-label');
+      if(saveLabel) saveLabel.innerText = isSaved ? 'Saved' : 'Save';
     }
 
-    /* SAVED LOGIC (WORKING DELETE + REAL THUMBNAILS) */
+    /* SAVED LOGIC */
     function saveMovieObj(title, year, genre, quality, img){
+      const q = normalizeQuality(quality);
       const idx = savedMovies.findIndex(m => m.title === title);
       if(idx >= 0){
         savedMovies.splice(idx,1);
         showToast('Removed from Saved');
       } else {
-        savedMovies.push({ title, year: year||'2025', genre: genre||'Action', quality: quality||'1080p', img: img||NO_IMG });
+        savedMovies.push({ title, year: year||'2025', genre: genre||'Action', quality: q, img: img||NO_IMG });
         showToast('Saved to Watchlist');
       }
       localStorage.setItem('saved_movies_v2', JSON.stringify(savedMovies));
       loadSaved();
-      if(homeCache[`${activeSite.name}_${activeSite.cat}`]) renderHomeUI(...homeCache[`${activeSite.name}_${activeSite.cat}`].d, true);
+      refreshSavedUI();
     }
+    function toggleSaveMovie(title, year, genre, quality, img){ saveMovieObj(title, year, genre, quality, img); }
     function removeSavedMovie(title){
       savedMovies = savedMovies.filter(m => m.title !== title);
       localStorage.setItem('saved_movies_v2', JSON.stringify(savedMovies));
       loadSaved();
-      if(currentDetail && currentDetail.title === title) $('det-save-btn').classList.remove('active');
-      if(homeCache[`${activeSite.name}_${activeSite.cat}`]) renderHomeUI(...homeCache[`${activeSite.name}_${activeSite.cat}`].d, true);
+      if(currentDetail && currentDetail.title === title){
+        const saveBtn = $('det-save-btn');
+        if(saveBtn) saveBtn.classList.remove('active');
+        const saveLabel = $('det-save-label');
+        if(saveLabel) saveLabel.innerText = 'Save';
+      }
+      refreshSavedUI();
       showToast(`Removed "${title}"`);
+    }
+    function refreshSavedUI(){
+      /* Re-render visible cards/rows so save icons stay in sync */
+      const key = `${activeSite.name}_${activeSite.cat || 'default'}`;
+      if(homeCache[key]) renderHomeUI(...homeCache[key].d, true);
+      if($('view-saved').classList.contains('active')) loadSaved();
+      document.querySelectorAll('[data-save-title]').forEach(btn => {
+        const t = btn.dataset.saveTitle;
+        const isSaved = savedMovies.some(m => m.title === t);
+        btn.classList.toggle('saved', isSaved);
+        const svg = btn.querySelector('svg');
+        if(svg) svg.setAttribute('fill', isSaved ? 'currentColor' : 'none');
+      });
     }
     function loadSaved(){
       const q = ($('saved-search-input')?.value || '').toLowerCase().trim();
@@ -1607,6 +1641,7 @@
       if(!list.length){ el.innerHTML = `<div class="saved-empty">No saved movies yet.</div>`; return; }
       el.innerHTML = list.map(m => {
         const tEsc = escapeHtml(m.title);
+        const q2 = normalizeQuality(m.quality);
         const thumbImg = m.img && m.img !== NO_IMG
           ? `<img src="${m.img}" alt="" onerror="this.src='${NO_IMG}'">`
           : `<span>${getInitials(m.title)}</span>`;
@@ -1615,9 +1650,9 @@
             <div class="saved-thumb" style="background:${gradForTitle(m.title)}">${thumbImg}</div>
             <div class="saved-info">
               <strong>${tEsc}</strong>
-              <span>${m.year||'2025'} · ${m.genre||'Action'} · ${m.quality||'1080p'}</span>
+              <span>${m.year||'2025'} · ${m.genre||'Action'} · ${q2}</span>
             </div>
-            <button class="cut-btn" data-remove-title="${tEsc}" aria-label="Remove">
+            <button class="cut-btn" type="button" data-remove-title="${tEsc}" aria-label="Remove">
               <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
           </div>`;
@@ -1757,15 +1792,16 @@
           grid.insertAdjacentHTML('beforeend', results.map((it) => {
             const isSaved = savedMovies.some(m => m.title === it.title);
             const tEsc = escapeHtml(it.title);
+            const q = normalizeQuality(it.quality);
             return `
               <div class="seeall-card tap" data-open-title="${tEsc}">
                 <div class="seeall-img-wrap" style="background:${gradForTitle(it.title)}">
                   <img src="${it.img || NO_IMG}" onerror="this.src='${NO_IMG}'">
                   <div class="card-initials">${getInitials(it.title)}</div>
-                  <button class="card-save-btn ${isSaved?'saved':''}" data-save-title="${tEsc}" data-save-year="${it.year}" data-save-genre="${it.genre}" data-save-quality="${it.quality}" data-save-img="${it.img||''}">
+                  <button class="card-save-btn ${isSaved?'saved':''}" type="button" data-save-title="${tEsc}" data-save-year="${it.year}" data-save-genre="${it.genre}" data-save-quality="${q}" data-save-img="${it.img||''}">
                     <svg class="ic" viewBox="0 0 24 24" fill="${isSaved?'currentColor':'none'}"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
                   </button>
-                  <span class="quality-badge">${it.quality}</span>
+                  <span class="quality-badge">${q}</span>
                 </div>
                 <p>${tEsc}</p>
                 <small>${it.year} · ${it.genre}</small>
@@ -1803,8 +1839,8 @@
             ${SVG_CLOCK}
             <span class="h-q">${qEsc}</span>
             <span class="h-meta">x${x.n||1}</span>
-            <button class="h-btn ${x.p?'on':''}" onclick="event.stopPropagation(); togglePinHist(this.parentNode.dataset.histQ)">${SVG_PIN}</button>
-            <button class="h-btn" onclick="event.stopPropagation(); deleteHist(this.parentNode.dataset.histQ)">${SVG_X}</button>
+            <button class="h-btn ${x.p?'on':''}" type="button" onclick="event.stopPropagation(); togglePinHist(this.parentNode.dataset.histQ)">${SVG_PIN}</button>
+            <button class="h-btn" type="button" onclick="event.stopPropagation(); deleteHist(this.parentNode.dataset.histQ)">${SVG_X}</button>
           </div>`;
       }).join('');
       document.querySelectorAll('[data-hist-q]').forEach(el => {
@@ -1828,128 +1864,116 @@
     function deleteHist(q){ histSave(histLoad().filter(x => x.q !== q)); renderSearchHistory(); }
     function clearSearchHistory(){ histSave(histLoad().filter(x => x.p)); renderSearchHistory(); showToast('History cleared'); }
 
-    /* SEARCH ALL: ONLY AVAILABLE + MANUALLY (NO POSTER THUMBNAILS) */
+    /* SEARCH ALL: AVAILABLE + MANUAL */
     function executeSearchAllSites(){
       const q = $('search-input').value.trim();
-      if(!q) { showToast('Movie ya series ka naam likhein'); return; }
+      if(!q){ showToast('Movie ya series ka naam likhein'); return; }
       saveSearchHistory(q);
       const box = $('search-results');
       const availableSites = sites.filter(s => !s.manual && s.path && s.path.trim());
       const manualSites = sites.filter(s => s.manual || !s.path || !s.path.trim());
 
-      const renderSiteCard = (site, isManual) => {
-        const idx = sites.indexOf(site);
-        const shortBadge = (site.label || site.name).slice(0,2).toUpperCase();
-        const domain = getCleanDomain(site.base);
-        const qAttr = escapeHtml(q);
+      const renderSection = (title, arr, isManual) => {
+        if(!arr.length) return '';
+        const cards = arr.map((s) => {
+          const idx = sites.findIndex(x => x.name === s.name);
+          const initials = (s.label || s.name).slice(0,2).toUpperCase();
+          const domain = getCleanDomain(s.base);
+          return `
+            <div class="provider-result-card" data-site-idx="${idx}" data-site-query="${escapeHtml(q)}">
+              <div class="prov-badge-sq ${isManual?'manual':''}">${initials}</div>
+              <div class="prov-result-info">
+                <strong>${escapeHtml(s.label || s.name)}</strong>
+                <span>${domain} · ${escapeHtml(s.cat || 'all')} · 1080p/4K</span>
+              </div>
+              <span class="prov-action-pill ${isManual?'manual':''}">
+                ${isManual ? 'Copy & Open' : 'Open'}
+                <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>`;
+        }).join('');
         return `
-          <div class="provider-result-card tap" data-site-idx="${idx}" data-site-query="${qAttr}">
-            <div class="prov-badge-sq ${isManual?'manual':''}">${shortBadge}</div>
-            <div class="prov-result-info">
-              <strong>${escapeHtml(site.label || site.name)} · ${escapeHtml(site.name)}</strong>
-              <span>${domain} · ${isManual ? 'Auto-copy name & open' : 'Direct Search'} · ${site.quality||'1080p'}</span>
+          <div class="search-section-wrap">
+            <div class="search-section-bar ${isManual?'manual':''}">
+              <div class="search-section-title">
+                <span>${title}</span>
+                <span class="search-section-count">${arr.length}</span>
+              </div>
             </div>
-            <span class="prov-action-pill ${isManual?'manual':''}">
-              ${isManual ? 'Copy & Open' : 'Open'}
-            </span>
+            ${cards}
           </div>`;
       };
 
-      box.innerHTML = `
-        <div class="search-section-wrap">
-          <div class="search-section-bar">
-            <div class="search-section-title">
-              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>
-              Available
-            </div>
-            <span class="search-section-count">${availableSites.length} Sites</span>
-          </div>
-          ${availableSites.map(s => renderSiteCard(s, false)).join('')}
-        </div>
-        <div class="search-section-wrap">
-          <div class="search-section-bar manual">
-            <div class="search-section-title">
-              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
-              Manually
-            </div>
-            <span class="search-section-count">${manualSites.length} Sites</span>
-          </div>
-          ${manualSites.map(s => renderSiteCard(s, true)).join('')}
-        </div>
-      `;
+      box.innerHTML =
+        renderSection('Available Sites', availableSites, false) +
+        renderSection('Manual Sites', manualSites, true);
     }
+
     function openSiteSearchFor(idx, query){
       const site = sites[Number(idx)];
       if(!site) return;
+      const q = query || $('search-input').value.trim() || 'movie';
       if(site.manual || !site.path || !site.path.trim()){
-        navigator.clipboard?.writeText(query).catch(()=>{});
+        navigator.clipboard?.writeText(q).catch(()=>{});
         window.open(site.base, '_blank', 'noopener,noreferrer');
-        showToast(`Copied "${query}" — paste on ${site.label||site.name}`);
+        showToast(`Copied "${q}" — paste on ${site.label||site.name}`);
       } else {
-        window.open(buildSearchUrl(site, query), '_blank', 'noopener,noreferrer');
-        showToast(`Opening ${site.label||site.name} for "${query}"`);
+        window.open(buildSearchUrl(site, q), '_blank', 'noopener,noreferrer');
+        showToast(`Searching "${q}" on ${site.label||site.name}`);
       }
     }
 
-    /* NAVIGATION */
-    const navOrder = ['home','search','saved','settings'];
-    let navHistory = ['home'];
-    function updateNavBlob(view){
-      const idx = navOrder.indexOf(view);
-      if(idx >= 0) $('nav-blob-pos').style.transform = `translateX(${idx*100}%)`;
-    }
-    function switchView(view, push=true){
-      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
-      $('view-'+view).classList.add('active');
-      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-      $('nav-'+view)?.classList.add('active');
-      updateNavBlob(view);
-      if(push && navHistory[navHistory.length-1] !== view){ navHistory.push(view); history.pushState({view},'','#'+view); }
+    /* VIEW SWITCHING */
+    function switchView(view, animateBlob=true){
+      ['home','search','saved','settings'].forEach(v => {
+        const el = $('view-' + v);
+        if(el) el.classList.toggle('active', v === view);
+      });
+      ['home','search','saved','settings'].forEach((v, i) => {
+        const nav = $('nav-' + v);
+        if(nav) nav.classList.toggle('active', v === view);
+      });
+      const idx = ['home','search','saved','settings'].indexOf(view);
+      const blob = $('nav-blob-pos');
+      if(blob) blob.style.transform = `translateX(${idx * 100}%)`;
       if(view === 'saved') loadSaved();
-      window.scrollTo({top:0, behavior:'smooth'});
+      if(view === 'search' && historyOpen) renderSearchHistory();
+      window.scrollTo({ top:0, behavior:'smooth' });
     }
 
-    window.addEventListener('popstate', () => {
-      if($('details-view').classList.contains('open')){ closeDetails(); return; }
-      if($('seeall-view').classList.contains('open')){ closeSeeAll(); return; }
-      if($('drawer').classList.contains('open')){ closeDrawer(); return; }
-      if(navHistory.length > 1){
-        navHistory.pop();
-        switchView(navHistory[navHistory.length-1], false);
-      } else switchView('home', false);
-    });
+    /* INIT */
+    function initApp(){
+      /* restore saved site */
+      const storedIdx = parseInt(localStorage.getItem('site_idx') || '0', 10);
+      if(sites[storedIdx]) activeSite = sites[storedIdx];
 
-    window.addEventListener('scroll', () => {
-      $('back-top-btn').classList.toggle('show', window.scrollY > 300);
-    }, { passive:true });
-
-    window.onload = async () => {
-      if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
-      applyTheme(localStorage.getItem('nk_theme') || 'cyan');
-      applyGlassSettings();
-      try {
-        const res = await fetch('domains.json?t=' + Date.now(), { cache:'no-store' });
-        if(res.ok) {
-          const remote = await res.json();
-          if(Array.isArray(remote) && remote.length) {
-            sites = remote.filter(s => !/nightflix/i.test(String(s.label||'') + ' ' + String(s.name||'')));
-          }
-        }
-      } catch(e){}
-      const savedIdx = parseInt(localStorage.getItem('site_idx') || '0', 10);
-      activeSite = sites[savedIdx] || sites[0];
       $('header-title').innerText = activeSite.name;
       $('header-domain').innerText = getCleanDomain(activeSite.base);
       $('setting-active-feed').innerText = `${activeSite.name} (${activeSite.label})`;
-      sites.forEach(s => siteStatus[s.name] = 'ok');
+
+      /* theme + glass */
+      applyTheme(localStorage.getItem('nk_theme') || 'cyan');
+      applyGlassSettings();
+
+      /* render provider list */
       renderProviders();
-      renderSearchHistory();
-      loadSaved();
-      await loadHomeData(activeSite.cat || 'bengali', true, false);
+
+      /* load home */
+      loadHomeData(activeSite.cat || 'trending', true, false);
       startHomeAutoUpdate();
       initAutoRoaming();
+
+      /* saved */
+      loadSaved();
+
+      /* history */
+      renderSearchHistory();
+
+      /* domain health check (non-blocking) */
       refreshDomainStatus();
-    };
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>
