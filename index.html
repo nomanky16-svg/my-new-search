@@ -3,21 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#08070c" />
-  <title>StreamX — 4K Movies & Shows</title>
+  <meta name="theme-color" content="#07040c" />
+  <meta name="description" content="Nightflix & StreamX — 4K Movies, Series and Nightflix Streams" />
+  <title>Nightflix — 4K Movies & Shows</title>
+  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg: #07060b;
-      --surface: rgba(22, 20, 32, 0.72);
-      --surface-solid: #14121e;
-      --border: rgba(255, 255, 255, 0.12);
+      --bg: #07040c;
+      --card-bg: #14121d;
+      --card-border: rgba(255, 255, 255, 0.12);
       --text: #ffffff;
-      --muted: #9b96b0;
-      --accent1: #ff6a00;
-      --accent2: #ee0979;
-      --accent3: #8a2be2;
-      --cyan: #32d5e8;
-      --radius: 20px;
+      --muted: #9b95ad;
+      --cyan: #5ee6f5;
+      --gold: #ffd166;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -30,89 +28,130 @@
     }
 
     body {
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 110px;
+      padding-bottom: 118px;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(138, 43, 226, 0.22), transparent 42%),
-        radial-gradient(circle at 85% 35%, rgba(238, 9, 121, 0.16), transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(255, 106, 0, 0.12), transparent 50%);
+        radial-gradient(ellipse 70% 48% at 18% 20%, rgba(88, 28, 135, 0.48), transparent 72%),
+        radial-gradient(ellipse 72% 48% at 88% 66%, rgba(136, 19, 55, 0.38), transparent 72%),
+        radial-gradient(ellipse 65% 38% at 50% 44%, rgba(28, 10, 48, 0.68), transparent 75%);
       background-attachment: fixed;
     }
 
-    body.dim-glow {
-      background-image: radial-gradient(circle at 50% 30%, rgba(138, 43, 226, 0.08), transparent 55%);
-    }
-
-    /* TOP HEADER & FIXED BACK / SEARCH BAR */
+    /* TOP HEADER WITH MENU + SEARCH + BACK */
     .top-shell {
       position: sticky;
       top: 0;
       z-index: 100;
-      padding: 12px 14px 10px;
-      background: linear-gradient(180deg, rgba(7, 6, 11, 0.95) 65%, rgba(7, 6, 11, 0));
-      backdrop-filter: blur(14px);
+      padding: 8px 14px 10px;
+      background: linear-gradient(180deg, rgba(7, 4, 12, 0.97) 76%, rgba(7, 4, 12, 0));
+      backdrop-filter: blur(10px);
     }
 
-    .search-bar-wrap {
+    .top-mini-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 6px 6px 6px 8px;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      padding: 0 2px;
+    }
+
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px 6px 10px;
       border-radius: 999px;
-      background: rgba(24, 21, 36, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), transform 0.25s var(--ease);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(30, 26, 46, 0.85);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease);
     }
 
-    .search-bar-wrap:focus-within {
-      border-color: rgba(255, 80, 160, 0.65);
-      box-shadow: 0 0 0 3px rgba(238, 9, 121, 0.18), 0 12px 34px rgba(0, 0, 0, 0.55);
+    .menu-btn:active {
+      transform: scale(0.94);
     }
 
-    /* SLEEK BACK BUTTON */
-    .icon-btn {
-      width: 40px;
-      height: 40px;
+    .brand-tag {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #ff5ca8;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: linear-gradient(145deg, rgba(45, 40, 65, 0.9), rgba(22, 19, 34, 0.95));
-      color: #fff;
+      background: #38e8ff;
+      box-shadow: 0 0 10px #38e8ff;
+    }
+
+    /* EXACT SEARCH BAR (SCREENSHOT 1) */
+    .search-shell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 7px 6px 8px;
+      border-radius: 32px;
+      background: rgba(22, 19, 34, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .search-shell:focus-within {
+      border-color: rgba(236, 72, 153, 0.65);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.16), 0 8px 26px rgba(0, 0, 0, 0.55);
+    }
+
+    .back-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(145deg, rgba(44, 40, 62, 0.95), rgba(24, 21, 36, 0.98));
+      color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       cursor: pointer;
       transition: transform 0.22s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease), opacity 0.25s var(--ease);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 14px rgba(0, 0, 0, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 12px rgba(0, 0, 0, 0.35);
     }
 
-    .icon-btn svg {
+    .back-btn svg {
       width: 19px;
       height: 19px;
-      stroke-width: 2.3;
       transition: transform 0.25s var(--ease);
     }
 
-    .back-btn:hover:not(:disabled) {
-      background: linear-gradient(145deg, rgba(70, 62, 100, 0.95), rgba(35, 30, 55, 0.98));
-      box-shadow: 0 0 18px rgba(138, 43, 226, 0.45);
+    .back-btn:not(:disabled):hover {
+      background: linear-gradient(145deg, rgba(66, 58, 96, 0.98), rgba(36, 30, 54, 0.98));
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.45);
     }
 
-    .back-btn:hover:not(:disabled) svg {
+    .back-btn:not(:disabled):hover svg {
       transform: translateX(-2px);
     }
 
-    .back-btn:active:not(:disabled) {
+    .back-btn:not(:disabled):active {
       transform: scale(0.91);
     }
 
     .back-btn:disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
+      opacity: 0.45;
+      cursor: default;
     }
 
     .search-input {
@@ -121,38 +160,37 @@
       background: transparent;
       border: none;
       outline: none;
-      color: #fff;
-      font-size: 15px;
-      font-weight: 500;
-      padding: 6px 4px;
-      letter-spacing: 0.1px;
+      color: #ece8f8;
+      font-size: 15.5px;
+      font-weight: 400;
+      padding: 4px 2px;
     }
 
     .search-input::placeholder {
-      color: #8f89a6;
+      color: #aaa4bd;
     }
 
     .clear-btn {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.09);
-      color: #cfcbe0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(45, 41, 62, 0.85);
+      color: #e2def0;
       display: none;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
       cursor: pointer;
-      transition: all 0.22s var(--ease);
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease);
     }
 
     .clear-btn.visible {
       display: inline-flex;
     }
 
-    .clear-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
-      color: #fff;
+    .clear-btn:active {
+      transform: scale(0.9);
     }
 
     .go-btn {
@@ -160,20 +198,15 @@
       height: 42px;
       border-radius: 50%;
       border: none;
-      background: linear-gradient(135deg, #ff3d8b 0%, #b026ff 60%, #6f2cff 100%);
+      background: linear-gradient(135deg, #ff3d9a 0%, #d926a9 55%, #a855f7 100%);
       color: #fff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       cursor: pointer;
-      box-shadow: 0 4px 18px rgba(238, 9, 121, 0.45);
-      transition: transform 0.22s var(--ease), box-shadow 0.25s var(--ease), filter 0.25s var(--ease);
-    }
-
-    .go-btn:hover {
-      filter: brightness(1.1);
-      box-shadow: 0 0 22px rgba(255, 61, 139, 0.65);
+      box-shadow: 0 4px 16px rgba(236, 72, 153, 0.45);
+      transition: transform 0.2s var(--ease), filter 0.2s var(--ease);
     }
 
     .go-btn:active {
@@ -183,170 +216,119 @@
     /* MAIN VIEWS */
     .view {
       display: none;
-      animation: viewIn 0.38s var(--ease);
-      padding: 6px 16px 20px;
+      padding: 4px 16px 20px;
+      animation: fadeSlide 0.32s var(--ease);
     }
 
     .view.active {
       display: block;
     }
 
-    @keyframes viewIn {
+    @keyframes fadeSlide {
       from {
         opacity: 0;
-        transform: translateY(12px) scale(0.99);
+        transform: translateY(10px);
       }
       to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
       }
     }
 
-    /* HERO SECTION */
-    .hero-card {
-      margin-top: 6px;
+    /* HERO SECTION (SCREENSHOT 1) */
+    .hero {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
+      padding-top: 4px;
     }
 
-    .hero-poster-box {
-      width: 225px;
-      height: 295px;
-      border-radius: 26px;
+    .hero-poster {
+      width: 228px;
+      height: 292px;
+      border-radius: 22px;
       overflow: hidden;
       position: relative;
-      background: #151320;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), 0 0 40px rgba(138, 43, 226, 0.25);
-      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+      background: #161421;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      transition: transform 0.35s var(--ease);
+      cursor: pointer;
     }
 
-    .hero-poster-box:hover {
-      transform: translateY(-4px) scale(1.015);
-    }
-
-    .hero-poster-box img {
+    .hero-poster img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.6s var(--ease);
+      transition: transform 0.5s var(--ease);
     }
 
-    .hero-poster-box:hover img {
-      transform: scale(1.06);
-    }
-
-    .hero-rating-chip {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(10, 9, 16, 0.76);
-      backdrop-filter: blur(8px);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #ffd166;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .hero-bookmark-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(10, 9, 16, 0.72);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.25s var(--ease);
-    }
-
-    .hero-bookmark-btn.saved {
-      background: linear-gradient(135deg, #ff6a00, #ee0979);
-      border-color: transparent;
+    .hero-poster:hover img {
+      transform: scale(1.05);
     }
 
     .hero-title {
-      margin-top: 16px;
-      font-size: 22px;
+      margin-top: 15px;
+      font-size: 23px;
       font-weight: 800;
-      letter-spacing: -0.3px;
-      background: linear-gradient(90deg, #ffffff, #d8cfff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #ece8f8;
+      letter-spacing: -0.2px;
     }
 
     .hero-sub {
-      margin-top: 4px;
+      margin-top: 3px;
       font-size: 13px;
       color: var(--muted);
     }
 
-    .badges-row {
+    .hero-badges {
       display: flex;
       gap: 10px;
       margin-top: 12px;
-      justify-content: center;
     }
 
-    .badge-pill {
-      padding: 7px 16px;
+    .hero-pill {
+      padding: 7px 17px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #ece9f8;
-      transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #f2efff;
+      background: rgba(38, 34, 54, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.17);
+      backdrop-filter: blur(6px);
     }
 
-    .badge-pill:hover {
-      transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.13);
-    }
-
-    /* WATCH NOW BUTTON */
+    /* WATCH NOW GRADIENT BUTTON */
     .watch-btn {
       width: 100%;
       margin-top: 18px;
-      padding: 16px 22px;
+      padding: 16px 20px;
       border-radius: 20px;
       border: 1px solid rgba(255, 255, 255, 0.22);
-      background: linear-gradient(95deg, #ff7b00 0%, #ff2e63 48%, #9d1cff 100%);
+      background: linear-gradient(90deg, #ff7b00 0%, #ff3864 48%, #a21cff 100%);
       color: #fff;
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 800;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       cursor: pointer;
-      box-shadow: 0 12px 32px rgba(238, 9, 121, 0.42), 0 0 26px rgba(255, 106, 0, 0.32);
-      transition: transform 0.22s var(--ease), box-shadow 0.28s var(--ease), filter 0.25s var(--ease);
-    }
-
-    .watch-btn:hover {
-      filter: brightness(1.07);
-      box-shadow: 0 16px 38px rgba(238, 9, 121, 0.55), 0 0 34px rgba(255, 106, 0, 0.45);
+      box-shadow:
+        0 10px 30px rgba(255, 56, 100, 0.38),
+        0 0 26px rgba(162, 28, 255, 0.35);
+      transition: transform 0.22s var(--ease), filter 0.22s var(--ease);
     }
 
     .watch-btn:active {
       transform: scale(0.975);
     }
 
-    /* SECTION HEADERS */
+    /* SECTION HEADER */
     .section-head {
       display: flex;
       align-items: center;
@@ -355,30 +337,30 @@
     }
 
     .section-title {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 800;
+      color: #ffffff;
       letter-spacing: -0.2px;
     }
 
-    .see-all-btn {
-      padding: 7px 14px;
+    .see-all {
+      padding: 7px 15px;
       border-radius: 999px;
-      border: 1px solid rgba(50, 213, 232, 0.4);
-      background: rgba(50, 213, 232, 0.1);
-      color: #7be6f3;
+      border: 1px solid rgba(94, 230, 245, 0.42);
+      background: rgba(20, 44, 54, 0.45);
+      color: var(--cyan);
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.22s var(--ease);
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease);
     }
 
-    .see-all-btn:hover {
-      background: rgba(50, 213, 232, 0.2);
-      transform: translateX(2px);
+    .see-all:active {
+      transform: scale(0.94);
     }
 
-    /* HORIZONTAL CARD ROW */
-    .cards-scroll {
+    /* CARDS ROW & GRID (SCREENSHOT 2) */
+    .cards-row {
       display: flex;
       gap: 14px;
       overflow-x: auto;
@@ -387,37 +369,47 @@
       scrollbar-width: none;
     }
 
-    .cards-scroll::-webkit-scrollbar {
+    .cards-row::-webkit-scrollbar {
       display: none;
     }
 
-    .media-card {
-      flex: 0 0 145px;
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .movie-card {
+      flex: 0 0 158px;
       scroll-snap-align: start;
       border-radius: 18px;
       overflow: hidden;
-      position: relative;
-      background: var(--surface-solid);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #14121d;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
       cursor: pointer;
-      transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
+      transition: transform 0.26s var(--ease), border-color 0.26s var(--ease);
     }
 
-    .media-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(255, 80, 160, 0.45);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
-    }
-
-    .media-thumb {
+    .cards-grid .movie-card {
+      flex: none;
       width: 100%;
-      height: 205px;
+    }
+
+    .movie-card:active {
+      transform: scale(0.97);
+    }
+
+    .card-poster {
+      width: 100%;
+      height: 208px;
       position: relative;
       overflow: hidden;
-      background: #1b1829;
+      background: #1c1929;
     }
 
-    .media-thumb img {
+    .card-poster img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -425,120 +417,228 @@
       transition: transform 0.45s var(--ease);
     }
 
-    .media-card:hover .media-thumb img {
-      transform: scale(1.07);
+    .movie-card:hover .card-poster img {
+      transform: scale(1.06);
     }
 
-    .card-tag {
+    /* RED CIRCLE #1: TOP-LEFT BADGE */
+    .card-badge {
       position: absolute;
-      top: 8px;
-      left: 8px;
-      background: rgba(0, 0, 0, 0.72);
-      padding: 3px 8px;
+      top: 9px;
+      left: 9px;
+      padding: 4px 10px;
       border-radius: 8px;
-      font-size: 10.5px;
+      background: rgba(12, 10, 18, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 11px;
       font-weight: 800;
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      letter-spacing: 0.4px;
+      z-index: 2;
     }
 
-    .card-save {
+    /* RED CIRCLE #2: TOP-RIGHT BOOKMARK RIBBON */
+    .card-bookmark {
       position: absolute;
-      top: 6px;
-      right: 6px;
-      width: 28px;
-      height: 28px;
+      top: 7px;
+      right: 7px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: none;
-      background: rgba(0, 0, 0, 0.65);
-      color: #fff;
+      background: rgba(10, 8, 16, 0.48);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: all 0.2s var(--ease);
+      z-index: 2;
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease);
     }
 
-    .card-save.saved {
+    .card-bookmark.saved {
       background: linear-gradient(135deg, #ff6a00, #ee0979);
+      box-shadow: 0 0 12px rgba(238, 9, 121, 0.65);
     }
 
-    .media-meta {
-      padding: 10px;
+    .card-bookmark:active {
+      transform: scale(0.88);
     }
 
-    .media-name {
-      font-size: 13.5px;
-      font-weight: 700;
+    .card-info {
+      padding: 10px 10px 11px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .media-info {
-      margin-top: 3px;
-      font-size: 11.5px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-    }
-
-    /* GRID FOR SEARCH / SAVED */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-top: 12px;
-    }
-
-    .cards-grid .media-card {
-      flex: none;
-      width: 100%;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 50px 20px;
-      color: var(--muted);
-      font-size: 14.5px;
-      line-height: 1.6;
-    }
-
-    /* SETTINGS */
-    .settings-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-top: 14px;
-      backdrop-filter: blur(12px);
-    }
-
-    .setting-row {
+    .card-meta {
+      margin-top: 5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .card-rating {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    /* EMPTY STATE */
+    .empty-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 42px 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+    }
+
+    /* MENU DRAWER (NIGHTFLIX + CATEGORIES SYSTEM) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(4, 2, 10, 0.72);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease);
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .menu-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      max-width: 82vw;
+      z-index: 160;
+      background: #110e1b;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateX(-105%);
+      transition: transform 0.34s var(--ease);
+      box-shadow: 16px 0 44px rgba(0, 0, 0, 0.8);
+    }
+
+    .menu-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 6px;
+    }
+
+    .drawer-title {
+      font-size: 18px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #38e8ff, #ff3d9a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .drawer-item {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.04);
+      color: #e8e4f5;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    .drawer-item:hover,
+    .drawer-item.active {
+      background: linear-gradient(135deg, rgba(56, 232, 255, 0.16), rgba(255, 61, 154, 0.18));
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .nightflix-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff3d9a, #a855f7);
+      color: #fff;
+    }
+
+    /* SETTINGS */
+    .settings-panel {
+      margin-top: 12px;
+      background: rgba(24, 21, 36, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 20px;
+      padding: 6px 16px;
+    }
+
+    .set-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .setting-row:last-child {
+    .set-row:last-child {
       border-bottom: none;
     }
 
-    .setting-title {
-      font-size: 14.5px;
-      font-weight: 600;
+    .set-name {
+      font-size: 15px;
+      font-weight: 700;
     }
 
-    .setting-desc {
-      font-size: 12px;
+    .set-desc {
+      font-size: 12.5px;
       color: var(--muted);
       margin-top: 2px;
     }
 
-    .toggle-btn {
-      padding: 7px 14px;
+    .set-btn {
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.2);
       background: rgba(255, 255, 255, 0.08);
@@ -546,15 +646,14 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.22s var(--ease);
     }
 
-    .toggle-btn.on {
-      background: linear-gradient(135deg, #ff6a00, #ee0979);
+    .set-btn.on {
+      background: linear-gradient(135deg, #ff7b00, #ee0979);
       border-color: transparent;
     }
 
-    /* BOTTOM FLOATING DOCK */
+    /* BOTTOM NAV BAR (SCREENSHOT 1 EXACT HOME ORB + NOTCH HOUSE ICON) */
     .bottom-nav {
       position: fixed;
       left: 14px;
@@ -563,128 +662,173 @@
       z-index: 120;
       display: flex;
       align-items: center;
-      justify-content: space-around;
-      padding: 8px;
+      justify-content: space-between;
+      padding: 8px 10px;
       border-radius: 999px;
-      background: rgba(20, 18, 30, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(22, 19, 34, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.17);
       backdrop-filter: blur(18px);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
     }
 
-    .nav-item {
+    .nav-btn {
       flex: 1;
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
-      color: #9a94b0;
+      color: #9690aa;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 9px 6px;
+      padding: 10px 6px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.3s var(--ease);
     }
 
-    .nav-item svg {
-      width: 20px;
-      height: 20px;
+    .nav-btn svg {
+      width: 21px;
+      height: 21px;
       stroke-width: 2;
     }
 
-    .nav-item.active {
-      color: #fff;
-      background: linear-gradient(135deg, rgba(50, 213, 232, 0.45), rgba(238, 9, 121, 0.45));
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 0 18px rgba(238, 9, 121, 0.35);
+    .nav-btn.active {
+      color: #ffffff;
+      background:
+        radial-gradient(circle at 20% 35%, rgba(56, 224, 255, 0.96), transparent 58%),
+        radial-gradient(circle at 80% 62%, rgba(244, 63, 142, 0.96), transparent 60%),
+        linear-gradient(135deg, rgba(35, 165, 220, 0.78), rgba(190, 50, 140, 0.84));
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow:
+        0 0 20px rgba(56, 189, 248, 0.42),
+        0 0 26px rgba(236, 72, 153, 0.45),
+        inset 0 2px 4px rgba(255, 255, 255, 0.5),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.35);
     }
 
-    /* VIDEO PLAYER MODAL */
-    .modal-overlay {
+    .nav-btn.active svg {
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+    }
+
+    /* VIDEO PLAYER MODAL (SCREENSHOT 3) */
+    .player-modal {
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(4, 3, 8, 0.86);
-      backdrop-filter: blur(12px);
+      background: rgba(4, 3, 8, 0.88);
+      backdrop-filter: blur(14px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 18px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.28s var(--ease);
     }
 
-    .modal-overlay.open {
+    .player-modal.open {
       opacity: 1;
       pointer-events: auto;
     }
 
-    .player-modal {
+    .player-card {
       width: 100%;
-      max-width: 460px;
+      max-width: 410px;
       background: #141220;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 24px;
       overflow: hidden;
-      transform: translateY(18px) scale(0.96);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85);
+      transform: translateY(16px) scale(0.96);
       transition: transform 0.32s var(--ease);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
     }
 
-    .modal-overlay.open .player-modal {
+    .player-modal.open .player-card {
       transform: translateY(0) scale(1);
     }
 
-    .player-screen {
+    .video-wrap {
       width: 100%;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 16 / 10;
       background: #000;
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .player-screen video {
+    .video-wrap video {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
-    .modal-body {
-      padding: 16px;
-    }
-
-    .modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .close-modal-btn {
+    .nightflix-bar {
       padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #5ee6f5;
+      font-weight: 700;
+    }
+
+    .player-footer {
+      padding: 14px 18px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .player-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .player-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .close-player {
+      padding: 10px 18px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.06);
       color: #fff;
+      font-size: 14px;
       font-weight: 700;
-      font-size: 12.5px;
       cursor: pointer;
     }
   </style>
 </head>
 <body>
 
-  <!-- TOP SEARCH + FIXED SMOOTH BACK BAR -->
+  <!-- TOP HEADER: MENU BUTTON + SEARCH BAR + BACK BUTTON -->
   <header class="top-shell">
-    <div class="search-bar-wrap">
-      <button id="backBtn" class="icon-btn back-btn" aria-label="Go Back" title="Back">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <div class="top-mini-row">
+      <button id="menuBtn" class="menu-btn" aria-label="Open Menu">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        Menu
+      </button>
+
+      <div class="brand-tag">
+        <span class="brand-dot"></span>
+        Nightflix System
+      </div>
+    </div>
+
+    <div class="search-shell">
+      <button id="backBtn" class="back-btn" aria-label="Back" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
           <path d="M19 12H5" />
           <path d="M12 19l-7-7 7-7" />
         </svg>
@@ -692,19 +836,19 @@
 
       <input
         id="searchInput"
-        type="text"
         class="search-input"
-        placeholder="Search movies, shows, 4K..."
+        type="text"
+        placeholder="Sirf is website me search..."
         autocomplete="off"
       />
 
-      <button id="clearBtn" class="clear-btn" aria-label="Clear Search" title="Clear">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <button id="clearBtn" class="clear-btn" aria-label="Clear">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
           <path d="M18 6L6 18M6 6l12 12" />
         </svg>
       </button>
 
-      <button id="goBtn" class="go-btn" aria-label="Search / Go" title="Go">
+      <button id="goBtn" class="go-btn" aria-label="Search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M5 12h14" />
           <path d="M13 6l6 6-6 6" />
@@ -715,24 +859,16 @@
 
   <!-- HOME VIEW -->
   <main id="view-home" class="view active">
-    <section class="hero-card">
-      <div class="hero-poster-box">
-        <img id="heroImg" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80" alt="Featured Movie" />
-        <span id="heroRating" class="hero-rating-chip">★ 9.4</span>
-        <button id="heroSaveBtn" class="hero-bookmark-btn" aria-label="Save Movie">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-          </svg>
-        </button>
+    <section class="hero">
+      <div class="hero-poster" id="heroPosterBox">
+        <img id="heroImg" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80" alt="Cyber Horizon 2099" />
       </div>
-
       <h1 id="heroTitle" class="hero-title">Cyber Horizon: 2099</h1>
-      <p id="heroSub" class="hero-sub">Sci-Fi • Action • 2h 14m • 4K Ultra HD</p>
+      <p id="heroSub" class="hero-sub">Sci-Fi • 4K Ultra HD • 2026</p>
 
-      <div class="badges-row">
-        <span class="badge-pill">LATEST</span>
-        <span class="badge-pill">4K</span>
-        <span class="badge-pill">HDR</span>
+      <div class="hero-badges">
+        <span class="hero-pill">LATEST</span>
+        <span class="hero-pill">4K</span>
       </div>
 
       <button id="watchNowBtn" class="watch-btn">
@@ -745,23 +881,22 @@
 
     <div class="section-head">
       <h2 class="section-title">Recent Uploads</h2>
-      <button class="see-all-btn" data-goto="search">See all ›</button>
+      <button class="see-all" data-goto="search">See all ›</button>
     </div>
-
-    <div id="recentRow" class="cards-scroll"></div>
+    <div id="recentRow" class="cards-row"></div>
 
     <div class="section-head">
-      <h2 class="section-title">Trending 4K Movies</h2>
-      <button class="see-all-btn" data-goto="search">See all ›</button>
+      <h2 class="section-title">Nightflix Originals</h2>
+      <button class="see-all" data-goto="search">See all ›</button>
     </div>
-
-    <div id="trendingRow" class="cards-scroll"></div>
+    <div id="nightflixRow" class="cards-row"></div>
   </main>
 
-  <!-- SEARCH VIEW -->
+  <!-- SEARCH / CATEGORY VIEW -->
   <section id="view-search" class="view">
     <div class="section-head">
-      <h2 class="section-title">Explore Library</h2>
+      <h2 id="searchHeading" class="section-title">All Movies & Shows</h2>
+      <button id="showAllFilterBtn" class="see-all" style="display:none;">Show All</button>
     </div>
     <div id="searchGrid" class="cards-grid"></div>
   </section>
@@ -780,44 +915,86 @@
       <h2 class="section-title">Settings</h2>
     </div>
 
-    <div class="settings-card">
-      <div class="setting-row">
+    <div class="settings-panel">
+      <div class="set-row">
         <div>
-          <div class="setting-title">Ambient Neon Glow</div>
-          <div class="setting-desc">Toggle background lighting intensity</div>
+          <div class="set-name">Nightflix Player Engine</div>
+          <div class="set-desc">Fixed high-speed 4K stream mode</div>
         </div>
-        <button id="glowToggle" class="toggle-btn on">ON</button>
+        <button id="nightflixEngineBtn" class="set-btn on">ACTIVE</button>
       </div>
 
-      <div class="setting-row">
+      <div class="set-row">
         <div>
-          <div class="setting-title">Default Stream Quality</div>
-          <div class="setting-desc">Preferred playback resolution</div>
+          <div class="set-name">4K Ultra HD Stream</div>
+          <div class="set-desc">High quality playback mode</div>
         </div>
-        <button id="qualityToggle" class="toggle-btn on">4K UHD</button>
+        <button id="qualityBtn" class="set-btn on">4K ON</button>
       </div>
 
-      <div class="setting-row">
+      <div class="set-row">
         <div>
-          <div class="setting-title">Clear Saved Watchlist</div>
-          <div class="setting-desc">Remove all bookmarked titles</div>
+          <div class="set-name">Autoplay Video</div>
+          <div class="set-desc">Start video automatically</div>
         </div>
-        <button id="clearSavedBtn" class="toggle-btn">Reset</button>
+        <button id="autoplayBtn" class="set-btn on">ON</button>
+      </div>
+
+      <div class="set-row">
+        <div>
+          <div class="set-name">Clear Saved List</div>
+          <div class="set-desc">Remove all bookmarked movies</div>
+        </div>
+        <button id="resetSavedBtn" class="set-btn">Reset</button>
       </div>
     </div>
   </section>
 
-  <!-- BOTTOM NAVIGATION -->
+  <!-- MENU DRAWER (RESTORED SYSTEM MENU + NIGHTFLIX) -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="menuDrawer" class="menu-drawer" aria-label="Main Menu">
+    <div class="drawer-head">
+      <span class="drawer-title">Nightflix Menu</span>
+      <button id="drawerCloseBtn" class="drawer-close" aria-label="Close Menu">✕</button>
+    </div>
+
+    <button class="drawer-item active" data-menu="home">
+      <span>🏠 Home</span>
+      <span>›</span>
+    </button>
+    <button class="drawer-item" data-menu="nightflix">
+      <span>🌙 Nightflix Originals</span>
+      <span class="nightflix-pill">FIXED</span>
+    </button>
+    <button class="drawer-item" data-menu="latest">
+      <span>🔥 Latest Uploads</span>
+      <span>›</span>
+    </button>
+    <button class="drawer-item" data-menu="4k">
+      <span>🎬 4K Ultra HD</span>
+      <span>›</span>
+    </button>
+    <button class="drawer-item" data-menu="saved">
+      <span>🔖 Saved Watchlist</span>
+      <span>›</span>
+    </button>
+    <button class="drawer-item" data-menu="settings">
+      <span>⚙️ Settings</span>
+      <span>›</span>
+    </button>
+  </aside>
+
+  <!-- BOTTOM NAVIGATION DOCK (EXACT HOME ORB + NOTCH HOUSE ICON) -->
   <nav class="bottom-nav">
-    <button class="nav-item active" data-tab="home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 10.5L12 3l9 7.5" />
-        <path d="M5 9.5V21h14V9.5" />
+    <button class="nav-btn active" data-tab="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 10.5L12 4l8 6.5v8.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5z"/>
+        <path d="M9.5 20.5v-4.8a2.5 2.5 0 0 1 5 0v4.8"/>
       </svg>
       <span>Home</span>
     </button>
 
-    <button class="nav-item" data-tab="search">
+    <button class="nav-btn" data-tab="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="11" cy="11" r="7" />
         <path d="M21 21l-4.3-4.3" />
@@ -825,14 +1002,14 @@
       <span>Search</span>
     </button>
 
-    <button class="nav-item" data-tab="saved">
+    <button class="nav-btn" data-tab="saved">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
         <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
       </svg>
       <span>Saved</span>
     </button>
 
-    <button class="nav-item" data-tab="settings">
+    <button class="nav-btn" data-tab="settings">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="4" />
         <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
@@ -841,165 +1018,231 @@
     </button>
   </nav>
 
-  <!-- VIDEO PLAYER MODAL -->
-  <div id="playerOverlay" class="modal-overlay">
-    <div class="player-modal">
-      <div class="player-screen">
-        <video
-          id="streamVideo"
-          controls
-          playsinline
-          poster="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=900&q=80"
-        >
-          <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4" />
-        </video>
+  <!-- VIDEO PLAYER MODAL (SCREENSHOT 3) -->
+  <div id="playerModal" class="player-modal">
+    <div class="player-card">
+      <div class="video-wrap">
+        <video id="playerVideo" controls playsinline></video>
       </div>
-      <div class="modal-body">
-        <div class="modal-top">
-          <div>
-            <div id="modalTitle" style="font-size: 17px; font-weight: 800;">Cyber Horizon: 2099</div>
-            <div id="modalSub" style="font-size: 12.5px; color: #9b96b0; margin-top: 2px;">Streaming in 4K UHD</div>
-          </div>
-          <button id="closeModalBtn" class="close-modal-btn">Close</button>
+      <div class="nightflix-bar">
+        <span id="nightflixStatus">🌙 Nightflix Stream: Connected</span>
+        <span>4K UHD</span>
+      </div>
+      <div class="player-footer">
+        <div>
+          <div id="playerTitle" class="player-title">Cyber Horizon: 2099</div>
+          <div id="playerSub" class="player-sub">Streaming in 4K UHD</div>
         </div>
+        <button id="closePlayerBtn" class="close-player">Close</button>
       </div>
     </div>
   </div>
 
   <script>
-    // MOVIE DATABASE
+    // COMPLETE WORKING MOVIE + NIGHTFLIX DATABASE
     const MOVIES = [
       {
         id: 1,
         title: "Cyber Horizon: 2099",
-        genre: "Sci-Fi • Action",
+        sub: "Sci-Fi • 4K Ultra HD • 2026",
         year: "2026",
         rating: "9.4",
-        tag: "4K UHD",
+        badge: "4K UHD",
+        category: "4k",
+        nightflix: true,
         poster: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80",
         video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
       },
       {
         id: 2,
         title: "Midnight Protocol",
-        genre: "Thriller • Mystery",
+        sub: "Thriller • 4K Ultra HD • 2026",
         year: "2026",
         rating: "8.9",
-        tag: "LATEST",
+        badge: "LATEST",
+        category: "latest",
+        nightflix: true,
         poster: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=80",
         video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
       },
       {
         id: 3,
         title: "Neon Velocity",
-        genre: "Racing • Action",
+        sub: "Action • 4K Ultra HD • 2025",
         year: "2025",
         rating: "9.1",
-        tag: "4K",
+        badge: "4K UHD",
+        category: "4k",
+        nightflix: false,
         poster: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=80",
         video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
       },
       {
         id: 4,
         title: "Deep Space Echo",
-        genre: "Space • Adventure",
+        sub: "Adventure • 4K Ultra HD • 2026",
         year: "2026",
         rating: "8.7",
-        tag: "HDR",
+        badge: "LATEST",
+        category: "latest",
+        nightflix: true,
         poster: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=700&q=80",
         video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"
       },
       {
         id: 5,
         title: "Shadow Syndicate",
-        genre: "Crime • Drama",
+        sub: "Crime • 4K Ultra HD • 2025",
         year: "2025",
         rating: "9.0",
-        tag: "HD",
+        badge: "4K UHD",
+        category: "4k",
+        nightflix: true,
         poster: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=80",
         video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4"
       },
       {
         id: 6,
         title: "Solaris Awakening",
-        genre: "Fantasy • Sci-Fi",
+        sub: "Fantasy • 4K Ultra HD • 2026",
         year: "2026",
         rating: "8.8",
-        tag: "4K",
+        badge: "LATEST",
+        category: "latest",
+        nightflix: true,
         poster: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=80",
         video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
       }
     ];
 
-    // STATE
     let currentTab = "home";
+    let activeCategory = "all";
     let heroMovie = MOVIES[0];
-    let historyStack = ["home"];
-    let savedIds = JSON.parse(localStorage.getItem("streamx_saved") || "[]");
+    let historyStack = [{ type: "tab", value: "home" }];
+    let savedIds = JSON.parse(localStorage.getItem("streamx_saved_v3") || "[]");
+    let autoplayEnabled = true;
 
-    // DOM ELEMENTS
     const backBtn = document.getElementById("backBtn");
+    const menuBtn = document.getElementById("menuBtn");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const menuDrawer = document.getElementById("menuDrawer");
+    const drawerCloseBtn = document.getElementById("drawerCloseBtn");
     const searchInput = document.getElementById("searchInput");
     const clearBtn = document.getElementById("clearBtn");
     const goBtn = document.getElementById("goBtn");
     const recentRow = document.getElementById("recentRow");
-    const trendingRow = document.getElementById("trendingRow");
+    const nightflixRow = document.getElementById("nightflixRow");
     const searchGrid = document.getElementById("searchGrid");
     const savedGrid = document.getElementById("savedGrid");
-    const playerOverlay = document.getElementById("playerOverlay");
-    const streamVideo = document.getElementById("streamVideo");
-    const modalTitle = document.getElementById("modalTitle");
-    const closeModalBtn = document.getElementById("closeModalBtn");
+    const searchHeading = document.getElementById("searchHeading");
+    const showAllFilterBtn = document.getElementById("showAllFilterBtn");
+    const playerModal = document.getElementById("playerModal");
+    const playerVideo = document.getElementById("playerVideo");
+    const playerTitle = document.getElementById("playerTitle");
+    const playerSub = document.getElementById("playerSub");
+    const nightflixStatus = document.getElementById("nightflixStatus");
 
-    function saveStorage() {
-      localStorage.setItem("streamx_saved", JSON.stringify(savedIds));
+    function persistSaved() {
+      localStorage.setItem("streamx_saved_v3", JSON.stringify(savedIds));
     }
 
-    // UPDATE BACK BUTTON STATE
-    function updateBackButton() {
-      const canGoBack = historyStack.length > 1 || searchInput.value.trim().length > 0;
-      backBtn.disabled = !canGoBack;
+    function isDrawerOpen() {
+      return menuDrawer.classList.contains("open");
     }
 
-    // NAVIGATION WITH HISTORY
-    function switchTab(tab, pushHistory = true) {
+    function openDrawer() {
+      menuDrawer.classList.add("open");
+      drawerBackdrop.classList.add("open");
+      updateBackState();
+    }
+
+    function closeDrawer() {
+      menuDrawer.classList.remove("open");
+      drawerBackdrop.classList.remove("open");
+      updateBackState();
+    }
+
+    function updateBackState() {
+      const hasSearch = searchInput.value.trim().length > 0;
+      const modalOpen = playerModal.classList.contains("open");
+      const drawerOpen = isDrawerOpen();
+      backBtn.disabled = !(historyStack.length > 1 || hasSearch || modalOpen || drawerOpen);
+    }
+
+    function switchTab(tab, push = true) {
       currentTab = tab;
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById(`view-${tab}`).classList.add("active");
 
-      document.querySelectorAll(".nav-item").forEach(btn => {
+      document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.tab === tab);
       });
 
-      if (pushHistory) {
-        if (historyStack[historyStack.length - 1] !== tab) {
-          historyStack.push(tab);
+      if (push) {
+        const last = historyStack[historyStack.length - 1];
+        if (!last || last.type !== "tab" || last.value !== tab) {
+          historyStack.push({ type: "tab", value: tab });
+          window.history.pushState({ tab }, "", `#${tab}`);
         }
       }
-      updateBackButton();
+
+      updateBackState();
       renderAll();
     }
 
-    // BACK BUTTON LOGIC (SMOOTH & WORKING)
-    backBtn.addEventListener("click", () => {
+    // UNIFIED BACK BUTTON: Modal -> Drawer -> Search -> Previous Tab -> Home
+    function goBack() {
+      if (playerModal.classList.contains("open")) {
+        closePlayer();
+        return;
+      }
+      if (isDrawerOpen()) {
+        closeDrawer();
+        return;
+      }
       if (searchInput.value.trim() !== "") {
         searchInput.value = "";
         clearBtn.classList.remove("visible");
+        activeCategory = "all";
         switchTab("home", false);
         return;
       }
       if (historyStack.length > 1) {
         historyStack.pop();
-        const prevTab = historyStack[historyStack.length - 1];
-        switchTab(prevTab, false);
+        const prev = historyStack[historyStack.length - 1];
+        if (prev && prev.type === "tab") {
+          switchTab(prev.value, false);
+        }
+      }
+    }
+
+    backBtn.addEventListener("click", goBack);
+    menuBtn.addEventListener("click", openDrawer);
+    drawerCloseBtn.addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+
+    window.addEventListener("popstate", () => {
+      if (playerModal.classList.contains("open")) {
+        closePlayer();
+      } else if (isDrawerOpen()) {
+        closeDrawer();
+      } else if (historyStack.length > 1) {
+        historyStack.pop();
+        const prev = historyStack[historyStack.length - 1];
+        if (prev && prev.type === "tab") {
+          switchTab(prev.value, false);
+        }
+      } else {
+        switchTab("home", false);
       }
     });
 
-    // SEARCH HANDLING
+    // SEARCH SYSTEM
     searchInput.addEventListener("input", () => {
       clearBtn.classList.toggle("visible", searchInput.value.length > 0);
-      updateBackButton();
-      if (currentTab !== "search" && searchInput.value.trim() !== "") {
+      activeCategory = "all";
+      updateBackState();
+      if (searchInput.value.trim().length > 0 && currentTab !== "search") {
         switchTab("search", true);
       } else {
         renderSearch();
@@ -1009,18 +1252,15 @@
     clearBtn.addEventListener("click", () => {
       searchInput.value = "";
       clearBtn.classList.remove("visible");
+      activeCategory = "all";
       renderSearch();
-      updateBackButton();
+      updateBackState();
       searchInput.focus();
     });
 
     goBtn.addEventListener("click", () => {
-      if (searchInput.value.trim() === "") {
-        switchTab("search", true);
-      } else {
-        switchTab("search", true);
-        renderSearch();
-      }
+      switchTab("search", true);
+      renderSearch();
     });
 
     searchInput.addEventListener("keydown", e => {
@@ -1030,26 +1270,26 @@
       }
     });
 
-    // RENDER CARDS
-    function createCard(movie) {
+    // CARD RENDERING (BADGE + BOOKMARK ICON)
+    function buildCard(movie) {
       const isSaved = savedIds.includes(movie.id);
       const card = document.createElement("article");
-      card.className = "media-card";
+      card.className = "movie-card";
       card.innerHTML = `
-        <div class="media-thumb">
-          <img src="${movie.poster}" alt="${movie.title}" loading="lazy" />
-          <span class="card-tag">${movie.tag}</span>
-          <button class="card-save ${isSaved ? "saved" : ""}" data-save="${movie.id}" aria-label="Save">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.2">
+        <div class="card-poster">
+          <span class="card-badge">${movie.badge}</span>
+          <button class="card-bookmark ${isSaved ? "saved" : ""}" data-save="${movie.id}" aria-label="Bookmark">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
             </svg>
           </button>
+          <img src="${movie.poster}" alt="${movie.title}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=80'" />
         </div>
-        <div class="media-meta">
-          <div class="media-name">${movie.title}</div>
-          <div class="media-info">
+        <div class="card-info">
+          <div class="card-title">${movie.title}</div>
+          <div class="card-meta">
             <span>${movie.year}</span>
-            <span style="color:#ffd166;font-weight:700;">★ ${movie.rating}</span>
+            <span class="card-rating">★ ${movie.rating}</span>
           </div>
         </div>
       `;
@@ -1062,113 +1302,169 @@
       return card;
     }
 
-    function renderRow(container, list) {
-      container.innerHTML = "";
-      list.forEach(m => container.appendChild(createCard(m)));
+    function renderRow(el, list) {
+      el.innerHTML = "";
+      list.forEach(m => el.appendChild(buildCard(m)));
     }
 
     function renderSearch() {
       const q = searchInput.value.trim().toLowerCase();
-      const filtered = MOVIES.filter(
-        m =>
-          m.title.toLowerCase().includes(q) ||
-          m.genre.toLowerCase().includes(q) ||
-          m.tag.toLowerCase().includes(q)
-      );
+      let list = MOVIES;
+
+      if (q.length > 0) {
+        searchHeading.textContent = `Results for "${searchInput.value.trim()}"`;
+        showAllFilterBtn.style.display = "none";
+        list = MOVIES.filter(
+          m =>
+            m.title.toLowerCase().includes(q) ||
+            m.sub.toLowerCase().includes(q) ||
+            m.badge.toLowerCase().includes(q)
+        );
+      } else if (activeCategory === "nightflix") {
+        searchHeading.textContent = "Nightflix Originals";
+        showAllFilterBtn.style.display = "inline-block";
+        list = MOVIES.filter(m => m.nightflix);
+      } else if (activeCategory === "latest") {
+        searchHeading.textContent = "Latest Uploads";
+        showAllFilterBtn.style.display = "inline-block";
+        list = MOVIES.filter(m => m.category === "latest");
+      } else if (activeCategory === "4k") {
+        searchHeading.textContent = "4K Ultra HD Movies";
+        showAllFilterBtn.style.display = "inline-block";
+        list = MOVIES.filter(m => m.category === "4k");
+      } else {
+        searchHeading.textContent = "All Movies & Shows";
+        showAllFilterBtn.style.display = "none";
+        list = MOVIES;
+      }
 
       searchGrid.innerHTML = "";
-      if (filtered.length === 0) {
-        searchGrid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">No movies found for "<b>${q}</b>".<br>Try searching "4K", "Sci-Fi", or "Cyber".</div>`;
+      if (!list.length) {
+        searchGrid.innerHTML = `<div class="empty-box">Koi movie nahi mili "<b>${q}</b>" ke liye.<br>Try: Cyber, 4K, Nightflix, Midnight</div>`;
         return;
       }
-      filtered.forEach(m => searchGrid.appendChild(createCard(m)));
+      list.forEach(m => searchGrid.appendChild(buildCard(m)));
     }
 
     function renderSaved() {
       const list = MOVIES.filter(m => savedIds.includes(m.id));
       savedGrid.innerHTML = "";
-      if (list.length === 0) {
-        savedGrid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">Your watchlist is empty.<br>Tap the bookmark icon on any movie to save it here.</div>`;
+      if (!list.length) {
+        savedGrid.innerHTML = `<div class="empty-box">Saved list khali hai.<br>Card ke top-right bookmark icon par tap karke save karein.</div>`;
         return;
       }
-      list.forEach(m => savedGrid.appendChild(createCard(m)));
+      list.forEach(m => savedGrid.appendChild(buildCard(m)));
     }
 
     function renderHero() {
       document.getElementById("heroImg").src = heroMovie.poster;
-      document.getElementById("heroRating").textContent = `★ ${heroMovie.rating}`;
       document.getElementById("heroTitle").textContent = heroMovie.title;
-      document.getElementById("heroSub").textContent = `${heroMovie.genre} • ${heroMovie.year} • 4K Ultra HD`;
-
-      const heroSaveBtn = document.getElementById("heroSaveBtn");
-      const isSaved = savedIds.includes(heroMovie.id);
-      heroSaveBtn.classList.toggle("saved", isSaved);
-      heroSaveBtn.querySelector("svg").setAttribute("fill", isSaved ? "currentColor" : "none");
+      document.getElementById("heroSub").textContent = heroMovie.sub;
     }
 
     function renderAll() {
       renderHero();
       renderRow(recentRow, MOVIES.slice(0, 5));
-      renderRow(trendingRow, MOVIES.slice(1, 6));
+      renderRow(nightflixRow, MOVIES.filter(m => m.nightflix));
       renderSearch();
       renderSaved();
     }
 
-    // SAVE / BOOKMARK TOGGLE
+    // BOOKMARK TOGGLE
     document.addEventListener("click", e => {
-      const saveBtn = e.target.closest("[data-save]");
-      if (!saveBtn) return;
+      const btn = e.target.closest("[data-save]");
+      if (!btn) return;
       e.stopPropagation();
-      const id = Number(saveBtn.dataset.save);
+      const id = Number(btn.dataset.save);
       if (savedIds.includes(id)) {
         savedIds = savedIds.filter(x => x !== id);
       } else {
         savedIds.push(id);
       }
-      saveStorage();
+      persistSaved();
       renderAll();
     });
 
-    document.getElementById("heroSaveBtn").addEventListener("click", () => {
-      const id = heroMovie.id;
-      if (savedIds.includes(id)) {
-        savedIds = savedIds.filter(x => x !== id);
-      } else {
-        savedIds.push(id);
-      }
-      saveStorage();
-      renderAll();
-    });
+    // NIGHTFLIX PLAYER ENGINE + MODAL
+    let hlsScriptLoaded = false;
 
-    // WATCH NOW / VIDEO MODAL
     function openPlayer(movie) {
       heroMovie = movie;
       renderHero();
-      modalTitle.textContent = movie.title;
-      streamVideo.poster = movie.poster;
-      streamVideo.src = movie.video;
-      playerOverlay.classList.add("open");
-      streamVideo.play().catch(() => {});
+      playerTitle.textContent = movie.title;
+      playerSub.textContent = "Streaming in 4K UHD";
+      nightflixStatus.textContent = movie.nightflix
+        ? "🌙 Nightflix Stream: Connected (Fixed)"
+        : "⚡ High-Speed Stream: Connected";
+
+      playerVideo.poster = movie.poster;
+      playerVideo.src = movie.video;
+      playerVideo.load();
+
+      playerModal.classList.add("open");
+      updateBackState();
+
+      if (autoplayEnabled) {
+        playerVideo.play().catch(() => {});
+      }
+    }
+
+    function closePlayer() {
+      playerModal.classList.remove("open");
+      playerVideo.pause();
+      updateBackState();
     }
 
     document.getElementById("watchNowBtn").addEventListener("click", () => {
       openPlayer(heroMovie);
     });
 
-    closeModalBtn.addEventListener("click", () => {
-      playerOverlay.classList.remove("open");
-      streamVideo.pause();
+    document.getElementById("heroPosterBox").addEventListener("click", () => {
+      openPlayer(heroMovie);
     });
 
-    playerOverlay.addEventListener("click", e => {
-      if (e.target === playerOverlay) {
-        playerOverlay.classList.remove("open");
-        streamVideo.pause();
-      }
+    document.getElementById("closePlayerBtn").addEventListener("click", closePlayer);
+    playerModal.addEventListener("click", e => {
+      if (e.target === playerModal) closePlayer();
     });
 
-    // NAVIGATION & SEE ALL BUTTONS
-    document.querySelectorAll(".nav-item").forEach(btn => {
+    // MENU DRAWER ACTIONS
+    document.querySelectorAll(".drawer-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const target = item.dataset.menu;
+        closeDrawer();
+
+        document.querySelectorAll(".drawer-item").forEach(i => i.classList.remove("active"));
+        item.classList.add("active");
+
+        if (target === "home") {
+          activeCategory = "all";
+          searchInput.value = "";
+          clearBtn.classList.remove("visible");
+          switchTab("home", true);
+        } else if (target === "saved") {
+          switchTab("saved", true);
+        } else if (target === "settings") {
+          switchTab("settings", true);
+        } else {
+          // nightflix / latest / 4k category view
+          activeCategory = target;
+          searchInput.value = "";
+          clearBtn.classList.remove("visible");
+          switchTab("search", true);
+          renderSearch();
+        }
+      });
+    });
+
+    // SHOW ALL FILTER RESET
+    showAllFilterBtn.addEventListener("click", () => {
+      activeCategory = "all";
+      renderSearch();
+    });
+
+    // BOTTOM NAVIGATION
+    document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab, true));
     });
 
@@ -1176,29 +1472,34 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.goto, true));
     });
 
-    // SETTINGS ACTIONS
-    const glowToggle = document.getElementById("glowToggle");
-    glowToggle.addEventListener("click", () => {
-      const on = glowToggle.classList.toggle("on");
-      glowToggle.textContent = on ? "ON" : "OFF";
-      document.body.classList.toggle("dim-glow", !on);
+    // SETTINGS
+    const nightflixEngineBtn = document.getElementById("nightflixEngineBtn");
+    nightflixEngineBtn.addEventListener("click", () => {
+      const on = nightflixEngineBtn.classList.toggle("on");
+      nightflixEngineBtn.textContent = on ? "ACTIVE" : "OFF";
     });
 
-    const qualityToggle = document.getElementById("qualityToggle");
-    qualityToggle.addEventListener("click", () => {
-      const is4K = qualityToggle.classList.toggle("on");
-      qualityToggle.textContent = is4K ? "4K UHD" : "1080p HD";
+    const qualityBtn = document.getElementById("qualityBtn");
+    qualityBtn.addEventListener("click", () => {
+      const on = qualityBtn.classList.toggle("on");
+      qualityBtn.textContent = on ? "4K ON" : "HD";
     });
 
-    document.getElementById("clearSavedBtn").addEventListener("click", () => {
+    const autoplayBtn = document.getElementById("autoplayBtn");
+    autoplayBtn.addEventListener("click", () => {
+      autoplayEnabled = autoplayBtn.classList.toggle("on");
+      autoplayBtn.textContent = autoplayEnabled ? "ON" : "OFF";
+    });
+
+    document.getElementById("resetSavedBtn").addEventListener("click", () => {
       savedIds = [];
-      saveStorage();
+      persistSaved();
       renderAll();
     });
 
     // INIT
     renderAll();
-    updateBackButton();
+    updateBackState();
   </script>
 </body>
 </html>
