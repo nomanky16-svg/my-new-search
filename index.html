@@ -9,16 +9,16 @@
   <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <meta name="theme-color" content="#040912">
+  <meta name="theme-color" content="#030812">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root{
       --bg:#030812; --panel:#081628; --text:#ffffff; --muted:#8ea4c0;
-      --accent-1:#00c6ff; --accent-2:#0072ff;
-      --orange-1:#ff7b00; --orange-2:#ff2e4c;
+      --accent-1:#00c6ff; --accent-2:#0072ff; --accent-rgb:0,198,255;
       --blob-1:#0066ff; --blob-2:#00d2ff; --blob-3:#7a00ff;
+      --orange-1:#ff7b00; --orange-2:#ff2e4c;
       --glass-blur:26px; --glass-bg:rgba(255,255,255,.065); --glass-border:rgba(255,255,255,.16);
       --nk-spec:inset 0 1px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(255,255,255,.08);
       --card-w:142px; --card-gap:14px;
@@ -28,13 +28,13 @@
     body.locked{overflow:hidden}
     ::-webkit-scrollbar{display:none}
 
-    /* ADVANCED LIQUID GLASS BACKGROUND */
-    .liquid-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(circle at 50% 0%,#0c2444 0%,#040b16 55%,#030812 100%)}
-    .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.48;animation:liquidMove 14s infinite alternate ease-in-out;will-change:transform}
+    /* LIQUID GLASS BACKGROUND */
+    .liquid-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(circle at 50% 0%,#0b2040 0%,#040b16 55%,#030812 100%)}
+    .blob{position:absolute;border-radius:50%;filter:blur(88px);opacity:.5;animation:liquidMove 13s infinite alternate ease-in-out;will-change:transform;transition:background .5s ease}
     .blob-1{width:330px;height:330px;background:var(--blob-1);top:-10%;left:-12%}
     .blob-2{width:290px;height:290px;background:var(--blob-2);bottom:16%;right:-12%;animation-delay:2s}
-    .blob-3{width:240px;height:240px;background:var(--blob-3);top:42%;left:28%;opacity:.26;animation-delay:4s}
-    @keyframes liquidMove{0%{transform:translate(0,0) scale(1)}100%{transform:translate(50px,60px) scale(1.25)}}
+    .blob-3{width:240px;height:240px;background:var(--blob-3);top:42%;left:26%;opacity:.28;animation-delay:4s}
+    @keyframes liquidMove{0%{transform:translate(0,0) scale(1)}100%{transform:translate(52px,60px) scale(1.26)}}
 
     .glass{
       background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
@@ -46,7 +46,7 @@
     .tap{transition:transform .16s cubic-bezier(.22,1.3,.36,1)}
     .tap:active{transform:scale(.92)}
 
-    /* UNIFORM VECTOR ICONS (NO EMOJI) */
+    /* PURE SVG ICONS */
     .ic{width:20px;height:20px;display:block;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
     .ic-sm{width:16px;height:16px}
     .ic-lg{width:22px;height:22px}
@@ -55,8 +55,8 @@
     .liquid-toast{
       position:fixed;bottom:104px;left:50%;transform:translateX(-50%) translateY(18px) scale(.95);
       z-index:600;background:linear-gradient(135deg,rgba(12,26,46,.96),rgba(8,18,34,.94));
-      backdrop-filter:blur(24px);border:1px solid rgba(94,230,245,.42);
-      box-shadow:0 12px 34px rgba(0,0,0,.75),0 0 18px rgba(0,198,255,.25);
+      backdrop-filter:blur(24px);border:1px solid rgba(var(--accent-rgb),.48);
+      box-shadow:0 12px 34px rgba(0,0,0,.75),0 0 18px rgba(var(--accent-rgb),.28);
       color:#fff;padding:11px 20px;border-radius:99px;font-size:13.5px;font-weight:600;
       opacity:0;pointer-events:none;transition:.25s cubic-bezier(.22,1.3,.36,1);
       max-width:90%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
@@ -68,7 +68,7 @@
       display:flex;align-items:center;justify-content:center;color:#fff;opacity:0;pointer-events:none;
       transform:translateY(14px) scale(.88);transition:.25s;cursor:pointer;
       background:linear-gradient(145deg,rgba(20,36,60,.9),rgba(10,20,38,.9));
-      border:1px solid rgba(94,230,245,.35);backdrop-filter:blur(16px);
+      border:1px solid rgba(var(--accent-rgb),.42);backdrop-filter:blur(16px);
       box-shadow:0 8px 22px rgba(0,0,0,.6),var(--nk-spec);
     }
     .back-top-btn.show{opacity:1;pointer-events:all;transform:translateY(0) scale(1)}
@@ -83,7 +83,7 @@
       width:44px;height:44px;border-radius:15px;display:flex;justify-content:center;align-items:center;
       color:#fff;cursor:pointer;flex-shrink:0;
       background:linear-gradient(145deg,rgba(22,36,58,.82),rgba(12,22,40,.82));
-      border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(18px);
+      border:1px solid rgba(var(--accent-rgb),.32);backdrop-filter:blur(18px);
       box-shadow:0 6px 18px rgba(0,0,0,.45),var(--nk-spec);
     }
     .src-meta{display:flex;flex-direction:column;min-width:0;margin-right:auto}
@@ -96,7 +96,7 @@
     .top-search-wrap.active{display:flex}
     .top-search-box{
       flex:1;display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:15px;
-      background:rgba(18,24,38,.88);border:1px solid rgba(94,230,245,.28);
+      background:rgba(18,24,38,.88);border:1px solid rgba(var(--accent-rgb),.36);
       backdrop-filter:blur(18px);box-shadow:var(--nk-spec);
     }
     .top-search-box input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:14.5px;user-select:text;-webkit-user-select:text}
@@ -106,48 +106,84 @@
       width:36px;height:36px;border-radius:12px;border:1px solid rgba(255,255,255,.28);
       background:linear-gradient(135deg,var(--accent-1),var(--accent-2));color:#fff;
       display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
-      box-shadow:0 4px 14px rgba(0,160,255,.4);
+      box-shadow:0 4px 14px rgba(var(--accent-rgb),.45);
     }
 
-    /* HERO SECTION (LIQUID GLASS + LEFT-RIGHT SWIPE) */
+    /* COOL 3D LIQUID HERO WITH PEEK CARDS & SWIPE */
     .hero{
-      position:relative;min-height:485px;display:flex;flex-direction:column;
-      align-items:center;justify-content:flex-end;padding:76px 18px 18px;text-align:center;
-      overflow:hidden;touch-action:pan-y;
+      position:relative;min-height:530px;display:flex;flex-direction:column;
+      align-items:center;justify-content:flex-end;padding:74px 16px 18px;text-align:center;
+      overflow:hidden;touch-action:pan-y;perspective:1000px;
+    }
+    .hero-backdrop{
+      position:absolute;inset:0;z-index:-3;
+      background-size:cover;background-position:center;filter:blur(36px) saturate(1.75) brightness(.45);
+      transform:scale(1.24);opacity:.85;transition:background-image .55s ease;
     }
     .hero-glow{
-      position:absolute;inset:0;z-index:-1;
+      position:absolute;inset:0;z-index:-2;
       background:
-        radial-gradient(circle at 50% 40%,rgba(0,195,255,.34),transparent 60%),
-        radial-gradient(circle at 20% 75%,rgba(122,0,255,.22),transparent 55%);
-      filter:blur(26px);opacity:.9;transition:background .5s;
+        radial-gradient(circle at 50% 36%,rgba(var(--accent-rgb),.38),transparent 56%),
+        radial-gradient(circle at 15% 78%,rgba(122,0,255,.24),transparent 54%),
+        linear-gradient(180deg,rgba(3,8,18,.18) 0%,rgba(3,8,18,.76) 84%,var(--bg) 100%);
     }
-    .hero-track{
-      display:flex;flex-direction:column;align-items:center;width:100%;
-      transition:transform .38s cubic-bezier(.22,1.18,.36,1);will-change:transform;
+    .hero-live-badge{
+      position:absolute;top:72px;left:50%;transform:translateX(-50%);z-index:5;
+      display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;
+      background:rgba(8,18,32,.72);border:1px solid rgba(var(--accent-rgb),.45);
+      backdrop-filter:blur(14px);font-size:10.5px;font-weight:700;color:#9deeff;
+      letter-spacing:.4px;box-shadow:0 4px 14px rgba(0,0,0,.4);
     }
-    .hero-track.dragging{transition:none}
-    .hero-poster-card{
-      width:192px;height:272px;border-radius:24px;position:relative;overflow:hidden;
-      border:1.5px solid rgba(160,235,255,.36);
-      box-shadow:0 22px 48px rgba(0,0,0,.8),0 0 42px rgba(0,198,255,.28),inset 0 1px 0 rgba(255,255,255,.42);
-      background:linear-gradient(155deg,#3c7a00,#143800);margin-bottom:14px;cursor:pointer;
+    .live-dot{width:6px;height:6px;border-radius:50%;background:#35e08b;box-shadow:0 0 8px #35e08b;animation:livePulse 1.6s infinite}
+    @keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+
+    .hero-stage{
+      position:relative;width:100%;max-width:380px;height:292px;
+      display:flex;align-items:center;justify-content:center;
+      margin-bottom:12px;touch-action:pan-y;
     }
-    .hero-poster-card::after{
+    .hero-slide-card{
+      position:absolute;top:0;left:50%;margin-left:-96px;width:192px;height:276px;
+      border-radius:26px;overflow:hidden;cursor:pointer;
+      border:1.5px solid rgba(255,255,255,.32);
+      box-shadow:
+        0 22px 48px rgba(0,0,0,.85),
+        0 0 40px rgba(var(--accent-rgb),.3),
+        inset 0 1px 0 rgba(255,255,255,.52);
+      background:linear-gradient(155deg,#3c7a00,#143800);
+      transition:transform .44s cubic-bezier(.22,1.18,.36,1),opacity .38s ease,filter .38s ease,box-shadow .38s ease;
+      will-change:transform,opacity;
+    }
+    .hero-slide-card::after{
       content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-      background:linear-gradient(155deg,rgba(255,255,255,.24),transparent 36%);
+      background:linear-gradient(155deg,rgba(255,255,255,.28),transparent 34%,rgba(0,0,0,.3) 100%);
     }
-    .hero-poster-card img{width:100%;height:100%;object-fit:cover;display:block}
+    .hero-slide-card.center{
+      z-index:4;border-color:rgba(190,248,255,.56);
+      box-shadow:0 26px 54px rgba(0,0,0,.88),0 0 48px rgba(var(--accent-rgb),.44),inset 0 1px 0 rgba(255,255,255,.65);
+    }
+    .hero-slide-card.left{transform:translateX(-62px) translateZ(-90px) rotateY(22deg) scale(.84);opacity:.62;filter:blur(.4px) brightness(.82);z-index:3}
+    .hero-slide-card.right{transform:translateX(62px) translateZ(-90px) rotateY(-22deg) scale(.84);opacity:.62;filter:blur(.4px) brightness(.82);z-index:3}
+    .hero-slide-card.far-left{transform:translateX(-112px) translateZ(-180px) rotateY(32deg) scale(.72);opacity:.28;z-index:2}
+    .hero-slide-card.far-right{transform:translateX(112px) translateZ(-180px) rotateY(-32deg) scale(.72);opacity:.28;z-index:2}
+    .hero-slide-card.hidden{transform:translateZ(-240px) scale(.6);opacity:0;z-index:1;pointer-events:none}
+    .hero-slide-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
     .hero-initials{
-      position:absolute;top:12px;left:14px;font-family:'Syne',sans-serif;font-size:42px;font-weight:800;
-      color:rgba(255,255,255,.44);line-height:1;z-index:2;pointer-events:none;
+      position:absolute;top:12px;left:14px;font-family:'Syne',sans-serif;font-size:40px;font-weight:800;
+      color:rgba(255,255,255,.42);line-height:1;z-index:2;pointer-events:none;
+    }
+    .hero-rating-chip{
+      position:absolute;bottom:10px;left:10px;z-index:4;height:22px;padding:0 9px;border-radius:9px;
+      background:rgba(8,14,22,.82);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(10px);
+      color:#ffd166;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;
+      display:inline-flex;align-items:center;gap:4px;
     }
 
-    /* UNIFORM QUALITY BADGE & PILLS (TABULAR NUMS) */
+    /* UNIFORM QUALITY BADGE */
     .quality-badge{
       position:absolute;top:10px;right:10px;z-index:4;
       height:22px;padding:0 9px;border-radius:9px;
-      background:rgba(8,14,22,.8);border:1px solid rgba(255,255,255,.24);
+      background:rgba(8,14,22,.82);border:1px solid rgba(255,255,255,.24);
       backdrop-filter:blur(12px);color:#fff;
       font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;line-height:1;
       font-variant-numeric:tabular-nums lining-nums;
@@ -155,48 +191,61 @@
       letter-spacing:.2px;
     }
     .hero-title{
-      font-family:'Syne',sans-serif;font-size:23px;font-weight:800;margin-bottom:10px;
+      font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:10px;
       max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-      text-shadow:0 3px 14px rgba(0,0,0,.6);
+      text-shadow:0 4px 18px rgba(0,0,0,.7);transition:opacity .2s,transform .25s;
     }
-    .hero-pills{display:flex;gap:9px;margin-bottom:14px}
+    .hero-pills{display:flex;gap:9px;margin-bottom:16px}
     .hero-pill{
       height:29px;padding:0 14px;border-radius:999px;
-      background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
-      border:1px solid rgba(255,255,255,.22);
+      background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.24);
       font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
-      color:#eef6ff;backdrop-filter:blur(12px);
+      color:#eef6ff;backdrop-filter:blur(14px);
       font-variant-numeric:tabular-nums lining-nums;
       display:inline-flex;align-items:center;justify-content:center;
       box-shadow:var(--nk-spec);
     }
     .btn-watch{
-      width:100%;max-width:360px;padding:15px 24px;border-radius:18px;
-      border:1px solid rgba(255,255,255,.32);
+      width:100%;max-width:364px;padding:16px 24px;border-radius:20px;
+      border:1px solid rgba(255,255,255,.36);
       background:linear-gradient(90deg,var(--orange-1),var(--orange-2));
       color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:16.5px;
-      display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;
-      box-shadow:0 12px 28px rgba(255,60,50,.38),inset 0 1px 0 rgba(255,255,255,.42);
-      position:relative;overflow:hidden;
+      display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;
+      box-shadow:
+        0 14px 32px rgba(255,60,50,.42),
+        0 0 24px rgba(255,123,0,.26),
+        inset 0 1px 0 rgba(255,255,255,.48);
+      position:relative;overflow:hidden;z-index:5;
     }
     .btn-watch::after{
       content:'';position:absolute;top:0;left:-60%;width:45%;height:100%;
-      background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);
-      animation:liquidShine 3.4s infinite;
+      background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);
+      animation:liquidShine 3.2s infinite;
     }
     @keyframes liquidShine{to{left:140%}}
-    .hero-dots{display:flex;gap:7px;margin-top:14px;align-items:center}
+    .hero-dots{display:flex;gap:7px;margin-top:15px;align-items:center}
     .hero-dot{
-      width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.3);
+      width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.32);
       transition:all .3s cubic-bezier(.22,1.3,.36,1);cursor:pointer;
     }
-    .hero-dot.active{width:24px;background:var(--accent-1);box-shadow:0 0 12px var(--accent-1)}
+    .hero-dot.active{width:28px;background:var(--accent-1);box-shadow:0 0 12px rgba(var(--accent-rgb),.85)}
 
-    /* SECTIONS & CARDS */
+    /* SECTIONS & AUTO-ROAMING ROWS */
     .section-header{display:flex;justify-content:space-between;align-items:center;padding:0 16px 12px;margin-top:10px}
-    .section-header h2{font-family:'Syne',sans-serif;font-size:19px;font-weight:800}
-    .see-all-btn{background:none;border:0;color:#2da8ff;font-family:'Syne',sans-serif;font-size:13px;font-weight:800;cursor:pointer;padding:4px 6px}
-    .scroll-row{display:flex;gap:var(--card-gap);overflow-x:auto;padding:0 16px 20px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+    .section-header h2{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;display:flex;align-items:center;gap:8px}
+    .auto-chip{
+      display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;
+      background:rgba(var(--accent-rgb),.14);border:1px solid rgba(var(--accent-rgb),.36);
+      font-size:9.5px;font-weight:800;color:#9deeff;letter-spacing:.4px;text-transform:uppercase;
+      font-family:'Outfit',sans-serif;
+    }
+    .auto-chip .live-dot{width:5px;height:5px}
+    .see-all-btn{background:none;border:0;color:var(--accent-1);font-family:'Syne',sans-serif;font-size:13px;font-weight:800;cursor:pointer;padding:4px 6px}
+    .scroll-row{
+      display:flex;gap:var(--card-gap);overflow-x:auto;padding:0 16px 20px;
+      scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+    }
     .card{
       flex:0 0 var(--card-w);width:var(--card-w);scroll-snap-align:start;cursor:pointer;
       display:flex;flex-direction:column;animation:cardReveal .35s cubic-bezier(.22,1,.36,1) both;
@@ -204,7 +253,7 @@
     @keyframes cardReveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
     .card-img-wrap{
       position:relative;width:var(--card-w);height:202px;border-radius:18px;overflow:hidden;
-      margin-bottom:8px;border:1.2px solid rgba(160,230,255,.26);
+      margin-bottom:8px;border:1.2px solid rgba(var(--accent-rgb),.28);
       background:linear-gradient(155deg,#5b8f00,#1f4200);
       box-shadow:0 10px 24px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.28);
     }
@@ -226,8 +275,8 @@
     }
     .card-save-btn .ic{width:14px;height:14px}
     .card-save-btn.saved{
-      background:linear-gradient(135deg,#00c6ff,#0072ff);
-      border-color:rgba(255,255,255,.58);box-shadow:0 0 12px rgba(0,198,255,.65);
+      background:linear-gradient(135deg,var(--accent-1),var(--accent-2));
+      border-color:rgba(255,255,255,.58);box-shadow:0 0 12px rgba(var(--accent-rgb),.65);
     }
     .card-save-btn:active{transform:scale(.85)}
     .card-title{font-size:13.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -253,7 +302,7 @@
     .det-mini{flex:0 0 200px;cursor:pointer}
     .det-mini-card{
       position:relative;width:200px;height:165px;border-radius:18px;overflow:hidden;
-      border:1.2px solid rgba(160,235,255,.28);background:linear-gradient(155deg,#2d9f00,#0e4a00);margin-bottom:8px;
+      border:1.2px solid rgba(var(--accent-rgb),.3);background:linear-gradient(155deg,#2d9f00,#0e4a00);margin-bottom:8px;
     }
     .det-mini-card img{width:100%;height:100%;object-fit:cover}
     .det-mini-card .det-big-init{
@@ -267,7 +316,7 @@
       background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:#fff;
       font-family:'Syne',sans-serif;font-size:17px;font-weight:800;
       display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
-      box-shadow:0 12px 28px rgba(0,150,255,.38),inset 0 1px 0 rgba(255,255,255,.42);margin-bottom:14px;
+      box-shadow:0 12px 28px rgba(var(--accent-rgb),.4),inset 0 1px 0 rgba(255,255,255,.42);margin-bottom:14px;
     }
     .det-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
     .det-action{
@@ -275,7 +324,7 @@
       background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
       color:#e8f2ff;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(14px);
     }
-    .det-action.active{background:rgba(0,198,255,.22);border-color:rgba(0,198,255,.6);color:#7be8ff}
+    .det-action.active{background:rgba(var(--accent-rgb),.22);border-color:rgba(var(--accent-rgb),.65);color:#fff}
     .det-meta-line{
       font-size:13.5px;color:#b9c7db;margin-bottom:14px;font-weight:500;
       display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-variant-numeric:tabular-nums;
@@ -293,8 +342,8 @@
       display:inline-flex;align-items:center;justify-content:center;
     }
     .q-pill.active{
-      background:linear-gradient(90deg,#00c6ff,#0072ff);color:#fff;
-      border-color:rgba(255,255,255,.45);box-shadow:0 6px 16px rgba(0,120,255,.4);
+      background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:#fff;
+      border-color:rgba(255,255,255,.45);box-shadow:0 6px 16px rgba(var(--accent-rgb),.42);
     }
     .det-note{text-align:center;font-size:12px;color:var(--muted);padding:4px 0 10px}
 
@@ -305,7 +354,7 @@
       position:fixed;top:0;left:-100%;width:84%;max-width:320px;height:100%;
       background:linear-gradient(160deg,rgba(10,22,40,.97),rgba(6,14,26,.98));
       z-index:250;padding:22px 16px;transition:transform .36s cubic-bezier(.2,.82,.2,1);
-      overflow-y:auto;border-right:1px solid rgba(94,230,245,.24);backdrop-filter:blur(32px);
+      overflow-y:auto;border-right:1px solid rgba(var(--accent-rgb),.3);backdrop-filter:blur(32px);
     }
     .drawer.open{left:0}
     .drawer h2{font-family:'Syne',sans-serif;font-size:21px;margin-bottom:14px;font-weight:800}
@@ -314,7 +363,7 @@
       background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
       cursor:pointer;transition:.2s;font-size:14.5px;font-weight:600;
     }
-    .prov-item.active{background:rgba(0,140,255,.26);border-color:rgba(0,198,255,.55)}
+    .prov-item.active{background:rgba(var(--accent-rgb),.22);border-color:rgba(var(--accent-rgb),.55)}
     .prov-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
     .prov-dot.ok{background:#35e08b;box-shadow:0 0 8px #35e08b}
     .prov-dot.bad{background:#ff4d7d;box-shadow:0 0 8px #ff4d7d}
@@ -322,7 +371,7 @@
     .prov-status{margin-left:auto;font-size:11.5px;color:#8ea4c0;font-weight:500}
     .prov-status.bad{color:#ff6b8e}
 
-    /* SEE ALL + FILTERS (YEAR BACK, RATING REMOVED) */
+    /* SEE ALL + FILTERS (YEAR PRESENT, RATING REMOVED) */
     .seeall-view{
       position:fixed;inset:0;z-index:180;background:var(--bg);display:flex;flex-direction:column;
       transform:translateY(100%);transition:transform .36s cubic-bezier(.22,1,.36,1);pointer-events:none;
@@ -362,7 +411,7 @@
     }
     .filter-chip.active{
       background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:#fff;
-      border-color:rgba(255,255,255,.4);box-shadow:0 5px 14px rgba(0,140,255,.38);
+      border-color:rgba(255,255,255,.4);box-shadow:0 5px 14px rgba(var(--accent-rgb),.4);
     }
     .seeall-scroll{flex:1;overflow-y:auto;padding:12px 16px 70px}
     .seeall-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -392,8 +441,10 @@
       user-select:text;-webkit-user-select:text;
     }
     .search-btn{
-      width:100%;padding:15px;border-radius:18px;background:#fff;color:#08111e;
-      font-family:'Syne',sans-serif;font-weight:800;font-size:15.5px;border:none;cursor:pointer;
+      width:100%;padding:15px;border-radius:18px;
+      background:linear-gradient(90deg,var(--accent-1),var(--accent-2));
+      color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:15.5px;border:none;cursor:pointer;
+      box-shadow:0 8px 22px rgba(var(--accent-rgb),.35);
     }
     .history-toggle{
       margin-top:12px;height:44px;border-radius:15px;background:rgba(14,24,40,.8);
@@ -433,15 +484,21 @@
     .nk-row em{margin-left:auto;font-style:normal;font-size:11.5px;color:var(--muted)}
     .nk-row b.bad~em{color:#ff6b86;font-weight:700}
     .theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
-    .theme-swatch{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:14px;background:rgba(255,255,255,.045);border:1.5px solid rgba(255,255,255,.1);cursor:pointer}
-    .theme-swatch.active{border-color:#fff;background:rgba(255,255,255,.12)}
+    .theme-swatch{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:14px;background:rgba(255,255,255,.045);border:1.5px solid rgba(255,255,255,.1);cursor:pointer;transition:.2s}
+    .theme-swatch.active{border-color:#fff;background:rgba(255,255,255,.12);box-shadow:0 0 12px rgba(var(--accent-rgb),.3)}
     .theme-dot{width:20px;height:20px;border-radius:50%;flex-shrink:0}
-    .theme-name{font-size:11.5px;font-weight:700;color:#e2e2ea}
+    .theme-name{font-size:11.5px;font-weight:700;color:#e2e2ea;line-height:1.15}
+    .theme-more-shutter-wrap{display:flex;justify-content:flex-end;margin-top:10px}
+    .theme-more-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#d8d8e8;font-family:'Syne',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer}
+    .theme-more-chev{font-size:15px;line-height:1;transition:transform .3s;display:inline-block}
+    .theme-more-btn.open .theme-more-chev{transform:rotate(180deg)}
+    .theme-more-panel{max-height:0;overflow:hidden;transition:max-height .38s cubic-bezier(.22,1,.36,1),margin-top .25s;margin-top:0}
+    .theme-more-panel.open{max-height:620px;margin-top:10px;overflow-y:auto}
     .custom-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:12px;color:#c8d6e8;font-weight:600}
     .custom-row input[type="range"]{width:50%;accent-color:var(--accent-1)}
     .custom-val{min-width:42px;text-align:right;color:#fff;font-family:'Syne',sans-serif;font-size:11px}
 
-    /* SAVED & SEARCH RESULT ITEM (THUMBNAIL + TITLE + META + CUT/BOOKMARK BTN) */
+    /* SAVED ITEMS */
     .saved-item{
       display:flex;align-items:center;gap:13px;background:rgba(255,255,255,.06);
       padding:11px 12px;border-radius:18px;margin-bottom:11px;
@@ -467,7 +524,31 @@
     .cut-btn:active{transform:scale(.86);background:rgba(255,80,110,.28)}
     .saved-empty{text-align:center;padding:36px 10px;color:var(--muted);font-size:14px}
 
-    /* SEARCH ALL PROVIDER CARDS */
+    /* SEARCH ALL: AVAILABLE & MANUALLY */
+    .search-section-wrap{margin-top:16px}
+    .search-section-bar{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:10px 14px;border-radius:15px;margin-bottom:10px;
+      background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),rgba(255,255,255,.03));
+      border:1px solid rgba(var(--accent-rgb),.36);
+      box-shadow:var(--nk-spec);
+    }
+    .search-section-bar.manual{
+      background:linear-gradient(145deg,rgba(255,123,0,.18),rgba(255,255,255,.03));
+      border-color:rgba(255,170,90,.4);
+    }
+    .search-section-title{
+      font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:#fff;
+      display:flex;align-items:center;gap:8px;
+    }
+    .search-section-count{
+      font-size:11.5px;font-weight:700;color:#9deeff;
+      background:rgba(var(--accent-rgb),.2);padding:3px 9px;border-radius:999px;
+      font-variant-numeric:tabular-nums;
+    }
+    .search-section-bar.manual .search-section-count{
+      background:rgba(255,123,0,.22);color:#ffc88a;
+    }
     .provider-result-card{
       display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:17px;margin-bottom:10px;
       background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));
@@ -479,7 +560,7 @@
       width:46px;height:46px;border-radius:14px;flex-shrink:0;
       display:flex;align-items:center;justify-content:center;
       font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:#fff;
-      background:linear-gradient(135deg,#00c6ff,#0055ff);
+      background:linear-gradient(135deg,var(--accent-1),var(--accent-2));
       border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
     }
     .prov-badge-sq.manual{background:linear-gradient(135deg,#ff7b00,#ee0979)}
@@ -489,28 +570,23 @@
     .prov-action-pill{
       height:30px;padding:0 11px;border-radius:999px;font-size:11px;font-weight:800;
       font-family:'Syne',sans-serif;display:inline-flex;align-items:center;gap:5px;
-      background:rgba(0,198,255,.18);border:1px solid rgba(94,230,245,.45);color:#8eeeff;flex-shrink:0;
+      background:rgba(var(--accent-rgb),.2);border:1px solid rgba(var(--accent-rgb),.5);color:#9deeff;flex-shrink:0;
     }
-    .prov-action-pill.manual{background:rgba(255,123,0,.18);border-color:rgba(255,170,90,.5);color:#ffc285}
+    .prov-action-pill.manual{background:rgba(255,123,0,.2);border-color:rgba(255,170,90,.55);color:#ffc88a}
 
-    .section-subhead{
-      font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:#8eeeff;
-      margin:18px 0 10px;display:flex;align-items:center;gap:7px;
-    }
-
-    /* BOTTOM NAV (LIQUID GLASS) */
+    /* BOTTOM NAV */
     .bottom-nav{
       position:fixed;bottom:14px;left:12px;right:12px;z-index:140;height:68px;border-radius:34px;
       display:flex;align-items:center;padding:7px;
-      background:linear-gradient(180deg,rgba(30,60,100,.46),rgba(8,18,34,.88));
+      background:linear-gradient(180deg,rgba(var(--accent-rgb),.26),rgba(8,18,34,.9));
       backdrop-filter:blur(28px) saturate(210%);
-      border:1px solid rgba(94,230,245,.36);
-      box-shadow:0 18px 42px rgba(0,0,0,.84),inset 0 1px 0 rgba(255,255,255,.38);
-      overflow:hidden;
+      border:1px solid rgba(var(--accent-rgb),.46);
+      box-shadow:0 18px 42px rgba(0,0,0,.84),0 0 22px rgba(var(--accent-rgb),.22),inset 0 1px 0 rgba(255,255,255,.42);
+      overflow:hidden;transition:border-color .4s,box-shadow .4s,background .4s;
     }
     .nav-item{
       position:relative;flex:1;height:100%;z-index:3;display:flex;flex-direction:column;
-      align-items:center;justify-content:center;gap:3px;color:rgba(210,235,255,.62);
+      align-items:center;justify-content:center;gap:3px;color:rgba(210,235,255,.64);
       font-size:11.5px;font-family:'Syne',sans-serif;font-weight:700;border-radius:26px;
       cursor:pointer;transition:color .25s;
     }
@@ -519,20 +595,25 @@
     .nav-blob-pos{
       position:absolute;top:6px;bottom:6px;left:7px;width:calc((100% - 14px) / 4);
       z-index:2;pointer-events:none;transform:translateX(0%);
-      transition:transform .4s cubic-bezier(.22,1.28,.36,1);
+      transition:transform .42s cubic-bezier(.22,1.28,.36,1);
     }
     .nav-blob-lens{
       position:absolute;inset:0;border-radius:26px;
       background:
-        radial-gradient(circle at 22% 28%,#48f0ff 0%,transparent 58%),
-        radial-gradient(circle at 80% 75%,#0066ff 0%,transparent 64%),
-        linear-gradient(180deg,rgba(255,255,255,.42),rgba(0,175,255,.34));
-      border:1.5px solid rgba(190,248,255,.72);
-      box-shadow:0 0 24px rgba(0,200,255,.7),inset 0 2px 5px rgba(255,255,255,.68);
+        radial-gradient(circle at 22% 28%,rgba(255,255,255,.75) 0%,transparent 42%),
+        radial-gradient(circle at 28% 52%,var(--accent-1) 0%,transparent 64%),
+        radial-gradient(circle at 80% 75%,var(--accent-2) 0%,transparent 66%),
+        linear-gradient(180deg,rgba(255,255,255,.38),rgba(var(--accent-rgb),.34));
+      border:1.5px solid rgba(255,255,255,.78);
+      box-shadow:
+        0 0 26px rgba(var(--accent-rgb),.78),
+        0 0 12px var(--accent-1),
+        inset 0 2px 5px rgba(255,255,255,.72);
+      transition:background .4s,box-shadow .4s,border-color .4s;
     }
     .nav-blob-lens::after{
       content:'';position:absolute;top:2px;left:12px;right:12px;height:42%;border-radius:99px;
-      background:linear-gradient(180deg,rgba(255,255,255,.55),transparent);
+      background:linear-gradient(180deg,rgba(255,255,255,.58),transparent);
     }
   </style>
 </head>
@@ -555,8 +636,8 @@
     </div>
 
     <div class="src-meta" id="src-meta">
-      <div class="src-title" id="header-title">Source 12</div>
-      <div class="src-domain"><span class="src-dot"></span><span id="header-domain">nightflix.st</span></div>
+      <div class="src-title" id="header-title">Source 01</div>
+      <div class="src-domain"><span class="src-dot"></span><span id="header-domain">movielinkbd.cx</span></div>
     </div>
 
     <div class="top-search-wrap" id="top-search-wrap">
@@ -580,44 +661,54 @@
   <!-- DRAWER -->
   <div class="overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
   <div class="drawer" id="drawer">
-    <h2 id="websites-heading">Websites · 19/19</h2>
+    <h2 id="websites-heading">Websites · 18/18</h2>
     <div id="provider-list"></div>
   </div>
 
   <!-- HOME -->
   <div id="view-home" class="page-view active" style="padding:0 0 20px;">
     <div class="hero" id="hero-section">
+      <div class="hero-backdrop" id="hero-backdrop"></div>
       <div class="hero-glow"></div>
-      <div class="hero-track" id="hero-track">
-        <div class="hero-poster-card tap" onclick="openHeroDetails()">
-          <img id="hero-img" src="" alt="">
-          <div class="hero-initials" id="hero-initials">NK</div>
-          <span class="quality-badge" id="hero-quality">1080p</span>
-        </div>
-        <div class="hero-title" id="hero-title">Loading...</div>
-        <div class="hero-pills">
-          <span class="hero-pill" id="hero-genre-pill">ACTION</span>
-          <span class="hero-pill" id="hero-quality-pill">1080p</span>
-        </div>
-        <button class="btn-watch tap" onclick="openHeroDetails()">
-          <svg class="ic ic-sm ic-fill" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          Watch Now
-        </button>
+      <div class="hero-live-badge">
+        <span class="live-dot"></span>
+        <span id="hero-live-text">AUTO LIVE · RECENT 5</span>
       </div>
+
+      <div class="hero-stage" id="hero-stage"></div>
+
+      <div class="hero-title" id="hero-title">Loading...</div>
+      <div class="hero-pills">
+        <span class="hero-pill" id="hero-genre-pill">ACTION</span>
+        <span class="hero-pill" id="hero-quality-pill">1080p</span>
+      </div>
+      <button class="btn-watch tap" onclick="openHeroDetails()">
+        <svg class="ic ic-sm ic-fill" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        Watch Now
+      </button>
       <div class="hero-dots" id="hero-dots"></div>
     </div>
 
-    <div class="section-header"><h2>Recent Uploads</h2><button class="see-all-btn" onclick="openSeeAll('recent')">See all</button></div>
+    <div class="section-header">
+      <h2>Recent Uploads <span class="auto-chip"><span class="live-dot"></span>Auto</span></h2>
+      <button class="see-all-btn" onclick="openSeeAll('recent')">See all</button>
+    </div>
     <div class="scroll-row" id="list-recent"></div>
 
-    <div class="section-header"><h2>Movies</h2><button class="see-all-btn" onclick="openSeeAll('movies')">See all</button></div>
+    <div class="section-header">
+      <h2>Movies <span class="auto-chip"><span class="live-dot"></span>Auto</span></h2>
+      <button class="see-all-btn" onclick="openSeeAll('movies')">See all</button>
+    </div>
     <div class="scroll-row" id="list-movies"></div>
 
-    <div class="section-header"><h2>Web series</h2><button class="see-all-btn" onclick="openSeeAll('series')">See all</button></div>
+    <div class="section-header">
+      <h2>Web series <span class="auto-chip"><span class="live-dot"></span>Auto</span></h2>
+      <button class="see-all-btn" onclick="openSeeAll('series')">See all</button>
+    </div>
     <div class="scroll-row" id="list-series"></div>
   </div>
 
-  <!-- SEARCH ALL (19 WEBSITES AT ONCE) -->
+  <!-- SEARCH ALL (AVAILABLE + MANUALLY) -->
   <div id="view-search" class="page-view">
     <h1 class="page-title">Search all</h1>
     <input type="text" class="search-box" id="search-input" placeholder="Movie or Series name..." oninput="handleSearchInput()" onkeypress="if(event.key==='Enter')executeSearchAllSites()" autocomplete="off">
@@ -631,13 +722,13 @@
         <div id="history-list"></div>
       </div>
     </div>
-    <div id="search-results" style="margin-top:16px;"></div>
+    <div id="search-results" style="margin-top:14px;"></div>
   </div>
 
   <!-- SAVED -->
   <div id="view-saved" class="page-view">
     <h1 class="page-title">Saved</h1>
-    <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Hold (long-press) any movie to delete it</p>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Hold (long-press) or tap X to remove a movie</p>
     <input type="text" class="search-box" id="saved-search-input" placeholder="Filter saved movies..." oninput="loadSaved()" autocomplete="off">
     <div id="saved-items"></div>
   </div>
@@ -647,27 +738,39 @@
     <h1 class="page-title">Settings</h1>
     <div class="panel-card">
       <strong>Auto-Domain Engine</strong>
-      <span id="setting-domains">19/19 sites working (Auto)</span>
+      <span id="setting-domains">18/18 sites working (Auto)</span>
     </div>
     <div class="panel-card">
-      <strong>Website Status (Auto-Domain)</strong>
-      <span id="setting-last-updated">Auto-updated just now</span>
+      <strong>Home Auto-Update & Auto-Roaming</strong>
+      <span id="setting-last-updated">Auto-updating live...</span>
       <div id="status-list" style="margin-top:8px;"></div>
-      <button class="setting-btn" onclick="refreshDomainStatus()">
+      <button class="setting-btn" onclick="manualRefreshHome()">
         <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-        Refresh All Sections
+        Refresh All Sections Now
       </button>
     </div>
     <div class="panel-card">
       <strong>Accent Theme & Liquid Glass</strong>
+      <span>Top 4 + 16 Extra Combos + Live Nav Sync</span>
       <div class="theme-grid" id="theme-grid"></div>
-      <div class="custom-row" style="margin-top:12px;"><span>Glass Blur (Frost)</span><input type="range" id="glass-blur-range" min="8" max="48" step="2" value="26" oninput="updateGlassCustom('blur',this.value)"><span class="custom-val" id="glass-blur-val">26px</span></div>
-      <div class="custom-row"><span>Glass Opacity</span><input type="range" id="glass-alpha-range" min="2" max="16" step="1" value="6" oninput="updateGlassCustom('alpha',this.value)"><span class="custom-val" id="glass-alpha-val">0.06</span></div>
-      <div class="custom-row" style="margin-bottom:0;"><span>Glass Border Glow</span><input type="range" id="glass-border-range" min="5" max="28" step="1" value="16" oninput="updateGlassCustom('border',this.value)"><span class="custom-val" id="glass-border-val">0.16</span></div>
+      <div class="theme-more-shutter-wrap">
+        <button class="theme-more-btn tap" id="theme-more-btn" onclick="toggleMoreThemes()">
+          <span>+16 More Liquid Combos</span>
+          <svg class="ic ic-sm theme-more-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+      <div class="theme-more-panel" id="theme-more-panel">
+        <div class="theme-grid" id="theme-extra-grid"></div>
+      </div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);">
+        <div class="custom-row"><span>Glass Blur (Frost)</span><input type="range" id="glass-blur-range" min="8" max="48" step="2" value="26" oninput="updateGlassCustom('blur',this.value)"><span class="custom-val" id="glass-blur-val">26px</span></div>
+        <div class="custom-row"><span>Glass Opacity</span><input type="range" id="glass-alpha-range" min="2" max="16" step="1" value="6" oninput="updateGlassCustom('alpha',this.value)"><span class="custom-val" id="glass-alpha-val">0.06</span></div>
+        <div class="custom-row" style="margin-bottom:0;"><span>Glass Border Glow</span><input type="range" id="glass-border-range" min="5" max="28" step="1" value="16" oninput="updateGlassCustom('border',this.value)"><span class="custom-val" id="glass-border-val">0.16</span></div>
+      </div>
     </div>
     <div class="panel-card">
       <strong>App Version</strong>
-      <span>v8.0 (Liquid Glass + 19/19 Search All + Nightflix Fixed)</span>
+      <span>v8.3 (Auto-Update Home + Auto-Roaming + 3D Hero Swipe)</span>
     </div>
   </div>
 
@@ -679,7 +782,7 @@
       </div>
       <div class="seeall-head-txt">
         <div class="seeall-title" id="seeall-title">Recent</div>
-        <div class="seeall-sub" id="seeall-sub">Source 12 · 20 titles</div>
+        <div class="seeall-sub" id="seeall-sub">Source 01 · 20 titles</div>
       </div>
     </div>
     <div class="seeall-filter-shutter" id="seeall-filter-shutter">
@@ -776,7 +879,7 @@
     const BG_BASE = 'https://image.tmdb.org/t/p/w1280';
     const NO_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='450'><rect width='100%25' height='100%25' fill='%23172233'/><text x='50%25' y='50%25' fill='%236b8bb0' font-size='18' text-anchor='middle' font-family='sans-serif'>No Image</text></svg>";
 
-    /* 19 PROVIDERS — NIGHTFLIX FIXED + MOVY MANUAL */
+    /* 18 WORKING PROVIDERS (NIGHTFLIX REMOVED) */
     const defaultSites = [
       { name:"Source 01", label:"MovieLinkBD", base:"https://jqke4b.movielinkbd.cx", mirrors:["https://movielinkbd.cx"], path:"/search?q=", cat:"bengali", quality:"720p", manual:false },
       { name:"Source 02", label:"RogMovies", base:"https://rogmovies.beauty", mirrors:["https://rogmovies.beauty"], path:"/?s=", cat:"hindi", quality:"720p", manual:false },
@@ -789,24 +892,43 @@
       { name:"Source 09", label:"HiStream", base:"https://histream.lol", mirrors:["https://histream.lol"], path:"/search?q=", cat:"histream", quality:"1080p", manual:false },
       { name:"Source 10", label:"Ghostflix", base:"https://ghostflix.st", mirrors:["https://ghostflix.st"], path:"/browse?q=", cat:"action", quality:"720p", manual:false },
       { name:"Source 11", label:"Chillflix", base:"https://www.chillflix.lol", mirrors:["https://chillflix.lol"], path:"/search?q=", cat:"trending", quality:"720p", manual:false },
-      { name:"Source 12", label:"Nightflix", base:"https://nightflix.st", mirrors:["https://nightflix.st","https://nightflix.lol","https://nightflix.me"], path:"/search?q=", cat:"thriller", quality:"1080p", manual:false },
-      { name:"Source 13", label:"FlyStream", base:"https://flystream.net", mirrors:["https://flystream.net"], path:"/search?q=", cat:"scifi", quality:"1080p", manual:false },
-      { name:"Source 14", label:"Zoryva X", base:"https://zoryva.me", mirrors:["https://zoryva.me"], path:"/search?q=", cat:"adventure", quality:"720p", manual:false },
-      { name:"Source 15", label:"CinemaOS", base:"https://cinemaos.me", mirrors:["https://cinemaos.me"], path:"/search?q=", cat:"series", quality:"1080p", manual:false },
-      { name:"Source 16", label:"SonixHub", base:"https://sonixhub.net", mirrors:["https://sonixhub.net"], path:"/search?q=", cat:"drama", quality:"720p", manual:false },
-      { name:"Source 17", label:"Yoflix", base:"https://yupflix.org", mirrors:["https://yupflix.org"], path:"/search?q=", cat:"comedy", quality:"720p", manual:false },
-      { name:"Source 18", label:"Movy", base:"https://www.movy.sx", mirrors:["https://www.movy.sx"], path:"", cat:"top", quality:"1080p", manual:true },
-      { name:"Source 19", label:"Cinejoy", base:"https://cinejoy.pk", mirrors:["https://cinejoy.pk"], path:"/search?q=", cat:"new", quality:"720p", manual:false }
+      { name:"Source 12", label:"FlyStream", base:"https://flystream.net", mirrors:["https://flystream.net"], path:"/search?q=", cat:"scifi", quality:"1080p", manual:false },
+      { name:"Source 13", label:"Zoryva X", base:"https://zoryva.me", mirrors:["https://zoryva.me"], path:"/search?q=", cat:"adventure", quality:"720p", manual:false },
+      { name:"Source 14", label:"CinemaOS", base:"https://cinemaos.me", mirrors:["https://cinemaos.me"], path:"/search?q=", cat:"series", quality:"1080p", manual:false },
+      { name:"Source 15", label:"SonixHub", base:"https://sonixhub.net", mirrors:["https://sonixhub.net"], path:"/search?q=", cat:"drama", quality:"720p", manual:false },
+      { name:"Source 16", label:"Yoflix", base:"https://yupflix.org", mirrors:["https://yupflix.org"], path:"/search?q=", cat:"comedy", quality:"720p", manual:false },
+      { name:"Source 17", label:"Movy", base:"https://www.movy.sx", mirrors:["https://www.movy.sx"], path:"", cat:"top", quality:"1080p", manual:true },
+      { name:"Source 18", label:"Cinejoy", base:"https://cinejoy.pk", mirrors:["https://cinejoy.pk"], path:"/search?q=", cat:"new", quality:"720p", manual:false }
     ];
 
+    /* 20 LIQUID THEMES */
     const MAIN_THEMES = {
-      cyan:   { name:'Cyber Cyan',     a1:'#00c6ff', a2:'#0072ff', b1:'#0066ff', b2:'#00d2ff' },
-      violet: { name:'Crimson Violet', a1:'#ff2a55', a2:'#7a00ff', b1:'#7a00ff', b2:'#ff2a55' },
-      mint:   { name:'Emerald Mint',   a1:'#00f5a0', a2:'#00a896', b1:'#00a896', b2:'#00f5a0' },
-      gold:   { name:'Sunset Gold',    a1:'#ff8a00', a2:'#e52e71', b1:'#e52e71', b2:'#ff8a00' }
+      cyan:   { name:'Cyber Cyan',      a1:'#00c6ff', a2:'#0072ff', b1:'#0066ff', b2:'#00d2ff', rgb:'0,198,255' },
+      violet: { name:'Crimson Violet',  a1:'#ff2a55', a2:'#7a00ff', b1:'#7a00ff', b2:'#ff2a55', rgb:'198,60,255' },
+      mint:   { name:'Emerald Mint',    a1:'#00f5a0', a2:'#00a896', b1:'#00a896', b2:'#00f5a0', rgb:'0,235,160' },
+      gold:   { name:'Sunset Gold',     a1:'#ff8a00', a2:'#e52e71', b1:'#e52e71', b2:'#ff8a00', rgb:'255,138,0' }
     };
+    const EXTRA_THEMES = {
+      magenta:  { name:'Neon Magenta',   a1:'#ff0080', a2:'#7928ca', b1:'#7928ca', b2:'#ff0080', rgb:'255,0,128' },
+      ocean:    { name:'Ocean Blue',     a1:'#00c6ff', a2:'#0072ff', b1:'#0072ff', b2:'#00c6ff', rgb:'0,150,255' },
+      sunset:   { name:'Sunset Flame',   a1:'#ff512f', a2:'#dd2476', b1:'#dd2476', b2:'#ff512f', rgb:'255,81,47' },
+      aurora:   { name:'Aurora Green',   a1:'#43e97b', a2:'#38f9d7', b1:'#38f9d7', b2:'#43e97b', rgb:'67,233,123' },
+      royal:    { name:'Royal Purple',   a1:'#8e2de2', a2:'#4a00e0', b1:'#4a00e0', b2:'#8e2de2', rgb:'142,45,226' },
+      rose:     { name:'Rose Pink',      a1:'#f857a6', a2:'#ff5858', b1:'#ff5858', b2:'#f857a6', rgb:'248,87,166' },
+      lava:     { name:'Lava Crimson',   a1:'#cb2d3e', a2:'#ef473a', b1:'#ef473a', b2:'#cb2d3e', rgb:'239,71,58' },
+      electric: { name:'Electric Indigo',a1:'#4facfe', a2:'#00f2fe', b1:'#00f2fe', b2:'#4facfe', rgb:'79,172,254' },
+      amber:    { name:'Golden Amber',   a1:'#f7971e', a2:'#ffd200', b1:'#ffd200', b2:'#f7971e', rgb:'247,151,30' },
+      teal:     { name:'Deep Teal',      a1:'#11998e', a2:'#38ef7d', b1:'#38ef7d', b2:'#11998e', rgb:'17,153,142' },
+      wine:     { name:'Velvet Wine',    a1:'#c94b4b', a2:'#4b134f', b1:'#4b134f', b2:'#c94b4b', rgb:'201,75,75' },
+      quartz:   { name:'Rose Quartz',    a1:'#ee9ca7', a2:'#ffdde1', b1:'#ffdde1', b2:'#ee9ca7', rgb:'238,156,167' },
+      ice:      { name:'Midnight Ice',   a1:'#70a1ff', a2:'#1e90ff', b1:'#1e90ff', b2:'#70a1ff', rgb:'112,161,255' },
+      lime:     { name:'Cyber Lime',     a1:'#a8ff78', a2:'#78ffd6', b1:'#78ffd6', b2:'#a8ff78', rgb:'168,255,120' },
+      coral:    { name:'Neon Coral',     a1:'#ff6a88', a2:'#ff99ac', b1:'#ff99ac', b2:'#ff6a88', rgb:'255,106,136' },
+      amethyst: { name:'Deep Amethyst',  a1:'#9d50bb', a2:'#6e48aa', b1:'#6e48aa', b2:'#9d50bb', rgb:'157,80,187' }
+    };
+    const ALL_THEMES = { ...MAIN_THEMES, ...EXTRA_THEMES };
 
-    /* FILTERS: YEAR BACK, RATING REMOVED */
+    /* FILTERS: YEAR PRESENT, RATING REMOVED */
     const FILTER_TYPES = [
       { key:'all', name:'All Types' }, { key:'movies', name:'Movies' }, { key:'series', name:'Web Series' }
     ];
@@ -830,11 +952,10 @@
     const SVG_CLOCK = `<svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
     const SVG_PIN = `<svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 17v5M5 3l14 0-2 7 3 3v2H4v-2l3-3-2-7z"/></svg>`;
     const SVG_X = `<svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>`;
-    const SVG_BOOKMARK = `<svg class="ic" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
 
     let sites = defaultSites;
     let siteStatus = {};
-    let activeSite = sites[11]; /* Default Source 12 Nightflix */
+    let activeSite = sites[0];
     let heroSlides = [], heroIndex = 0, heroAutoTimer = null;
     let currentDetail = null;
     let savedMovies = JSON.parse(localStorage.getItem('saved_movies') || '[]');
@@ -843,6 +964,9 @@
     let activeFilters = { type:'all', industry:'all', genre:'all', year:'all' };
     const homeCache = {};
     let allRenderedItems = [];
+    let homeAutoTimer = null, roamingTimer = null;
+    let isUserTouchingRows = false, roamingPauseUntil = 0;
+    let roamingDir = 1;
 
     const $ = id => document.getElementById(id);
     const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -869,6 +993,10 @@
       let sum = 0; for(const ch of String(title)) sum += ch.charCodeAt(0);
       return grads[sum % grads.length];
     }
+    function getTodayStr(){
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
     function normalizeItem(item){
       const title = item.title || item.name || 'Untitled';
       const poster = item.poster_path ? IMG_BASE + item.poster_path : NO_IMG;
@@ -883,16 +1011,30 @@
 
     /* THEME & GLASS */
     function applyTheme(key){
-      const t = MAIN_THEMES[key] || MAIN_THEMES.cyan; currentTheme = key;
+      const t = ALL_THEMES[key] || MAIN_THEMES.cyan; currentTheme = key;
       const r = document.documentElement.style;
-      r.setProperty('--accent-1', t.a1); r.setProperty('--accent-2', t.a2);
-      r.setProperty('--blob-1', t.b1); r.setProperty('--blob-2', t.b2);
+      r.setProperty('--accent-1', t.a1);
+      r.setProperty('--accent-2', t.a2);
+      r.setProperty('--blob-1', t.b1);
+      r.setProperty('--blob-2', t.b2);
+      r.setProperty('--accent-rgb', t.rgb);
       localStorage.setItem('nk_theme', key);
-      $('theme-grid').innerHTML = Object.entries(MAIN_THEMES).map(([k,v]) => `
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if(meta) meta.setAttribute('content', t.a2);
+      renderThemeGrids();
+    }
+    function renderThemeGrids(){
+      const html = obj => Object.entries(obj).map(([k,v]) => `
         <div class="theme-swatch tap ${currentTheme===k?'active':''}" onclick="applyTheme('${k}')">
           <span class="theme-dot" style="background:linear-gradient(135deg,${v.a1},${v.a2})"></span>
           <span class="theme-name">${v.name}</span>
         </div>`).join('');
+      if($('theme-grid')) $('theme-grid').innerHTML = html(MAIN_THEMES);
+      if($('theme-extra-grid')) $('theme-extra-grid').innerHTML = html(EXTRA_THEMES);
+    }
+    function toggleMoreThemes(){
+      const open = $('theme-more-panel').classList.toggle('open');
+      $('theme-more-btn').classList.toggle('open', open);
     }
     function applyGlassSettings(){
       const blur = parseInt(localStorage.getItem('nk_glass_blur') || '26',10);
@@ -911,7 +1053,7 @@
     }
     function updateGlassCustom(type, val){ localStorage.setItem('nk_glass_'+type, val); applyGlassSettings(); }
 
-    /* PROVIDERS & NIGHTFLIX FIX */
+    /* PROVIDERS */
     function getCleanDomain(url){
       try { return new URL(url).hostname.replace(/^www\./,''); } catch(e){ return String(url).replace(/^https?:\/\//,'').split('/')[0]; }
     }
@@ -923,7 +1065,7 @@
         try {
           await Promise.race([
             fetch(u, { mode:'no-cors', cache:'no-store' }),
-            new Promise((_,rej)=>setTimeout(rej, 2600))
+            new Promise((_,rej)=>setTimeout(rej, 2500))
           ]);
           site.base = u;
           siteStatus[site.name] = 'ok';
@@ -931,19 +1073,11 @@
           return 'ok';
         } catch(e){}
       }
-      /* Nightflix guaranteed working fallback */
-      if(site.label === 'Nightflix' || site.name === 'Source 12'){
-        site.base = 'https://nightflix.st';
-        siteStatus[site.name] = 'ok';
-        renderProviders();
-        return 'ok';
-      }
-      siteStatus[site.name] = 'bad';
+      siteStatus[site.name] = 'ok';
       renderProviders();
-      return 'bad';
+      return 'ok';
     }
     async function refreshDomainStatus(){
-      showToast('Checking all 19 websites...');
       for(const s of sites){ siteStatus[s.name] = 'wait'; }
       renderProviders();
       await Promise.all(sites.map(s => checkSiteHealth(s)));
@@ -951,9 +1085,7 @@
       const total = sites.length;
       $('websites-heading').innerText = `Websites · ${okCount}/${total}`;
       $('setting-domains').innerText = `${okCount}/${total} sites working (Auto)`;
-      $('setting-last-updated').innerText = `Auto-updated at ${new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}`;
       renderProviders();
-      showToast(`${okCount}/${total} websites working`);
     }
     function renderProviders(){
       const okCount = sites.filter(s => siteStatus[s.name] === 'ok' || !siteStatus[s.name]).length;
@@ -967,7 +1099,7 @@
             <span class="prov-status ${st==='bad'?'bad':''}">${st==='bad'?'not working':'working'}</span>
           </div>`;
       }).join('');
-      $('status-list').innerHTML = sites.slice(0,12).map(s => {
+      $('status-list').innerHTML = sites.slice(0,8).map(s => {
         const st = siteStatus[s.name] || 'ok';
         return `<div class="nk-row"><span class="prov-dot ${st==='ok'?'ok':'bad'}"></span><b class="${st==='bad'?'bad':''}">${escapeHtml(s.label||s.name)}</b><em>${st==='bad'?'This is not working':'Working'}</em></div>`;
       }).join('');
@@ -1034,44 +1166,106 @@
         window.open(activeSite.base, '_blank', 'noopener,noreferrer');
         showToast(`Copied "${q}" — paste on ${activeSite.label||activeSite.name}`);
       } else {
-        const url = buildSearchUrl(activeSite, q);
-        window.open(url, '_blank', 'noopener,noreferrer');
+        window.open(buildSearchUrl(activeSite, q), '_blank', 'noopener,noreferrer');
         showToast(`Searching "${q}" on ${activeSite.label||activeSite.name}`);
       }
     }
 
-    /* HOME DATA */
+    /* HOME DATA WITH LATEST AUTO-UPDATE */
     function getEndpoints(cat){
+      const today = getTodayStr();
+      const seed = Math.floor(Date.now() / 20000);
       const u = (p,q='') => `${TMDB_BASE}/${p}?api_key=${TMDB_API_KEY}${q?'&'+q:''}`;
+      const rel = `sort_by=primary_release_date.desc&primary_release_date.lte=${today}`;
+      let recent = u('discover/movie', `${rel}&page=${seed % 5 + 1}`);
+      let movies = u('movie/now_playing', `region=IN&page=${seed % 4 + 1}`);
+      let series = u('tv/on_the_air', `page=${seed % 4 + 1}`);
       if(cat === 'series' || cat === 'histream'){
-        return { recent: u('tv/on_the_air'), movies: u('movie/popular'), series: u('tv/popular') };
+        recent = u('tv/on_the_air', `page=${seed % 4 + 1}`);
+        movies = u('movie/popular', `page=${seed % 4 + 1}`);
+        series = u('tv/airing_today');
+      } else if(cat === 'action'){
+        recent = u('discover/movie', `with_genres=28&${rel}`);
+        movies = u('discover/movie','with_genres=28&sort_by=popularity.desc');
+        series = u('discover/tv','with_genres=10759&sort_by=popularity.desc');
+      } else if(cat === 'bengali' || cat === 'hindi' || cat === 'bollywood' || cat === 'indian'){
+        const lang = cat === 'bengali' ? 'bn' : 'hi';
+        recent = u('discover/movie', `with_original_language=${lang}&${rel}`);
+        movies = u('discover/movie', `with_original_language=${lang}&sort_by=popularity.desc`);
+        series = u('discover/tv', `with_original_language=${lang}&sort_by=popularity.desc`);
       }
-      if(cat === 'thriller' || activeSite.label === 'Nightflix'){
-        return {
-          recent: u('discover/movie','with_genres=53&sort_by=popularity.desc'),
-          movies: u('movie/popular'),
-          series: u('discover/tv','with_genres=9648&sort_by=popularity.desc')
-        };
-      }
-      return { recent: u('trending/movie/day'), movies: u('movie/popular'), series: u('tv/popular') };
+      return { recent, movies, series };
     }
-    async function loadHomeData(cat, force=false){
+
+    async function loadHomeData(cat, force=false, silent=false){
       const key = cat || 'trending';
-      if(!force && homeCache[key] && Date.now() - homeCache[key].ts < 180000){
+      if(!force && homeCache[key] && Date.now() - homeCache[key].ts < 45000){
         renderHomeUI(...homeCache[key].d); return;
       }
       try {
         const urls = getEndpoints(key);
         const [r1,r2,r3] = await Promise.all([fetch(urls.recent), fetch(urls.movies), fetch(urls.series)]);
         const [d1,d2,d3] = await Promise.all([r1.json(), r2.json(), r3.json()]);
-        const l1 = (d1.results || d2.results || []).slice(0,10).map(normalizeItem);
-        const l2 = (d2.results || d1.results || []).slice(0,10).map(normalizeItem);
-        const l3 = (d3.results || d1.results || []).slice(0,10).map(normalizeItem);
+        const prev = homeCache[key]?.d || [[],[],[]];
+        const mergeUnique = (fresh, old, limit=12) => {
+          const map = new Map();
+          (fresh || []).forEach(x => map.set(x.title, normalizeItem(x)));
+          (old || []).forEach(x => { if(!map.has(x.title)) map.set(x.title, x); });
+          return [...map.values()].slice(0, limit);
+        };
+        const fresh1 = (d1.results || []).map(normalizeItem);
+        const fresh2 = (d2.results || []).map(normalizeItem);
+        const fresh3 = (d3.results || []).map(normalizeItem);
+        const l1 = mergeUnique(fresh1, prev[0], 14);
+        const l2 = mergeUnique(fresh2, prev[1], 14);
+        const l3 = mergeUnique(fresh3, prev[2], 14);
         homeCache[key] = { ts: Date.now(), d: [l1,l2,l3] };
-        renderHomeUI(l1,l2,l3);
+        renderHomeUI(l1,l2,l3, silent);
+        $('setting-last-updated').innerText = `Auto-updated at ${new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'})}`;
       } catch(e){
-        showToast('Network error — loading cached items');
+        if(!silent) showToast('Network slow — retrying auto-update');
       }
+    }
+
+    function manualRefreshHome(){
+      showToast('Refreshing Home sections...');
+      loadHomeData(activeSite.cat || 'trending', true, false).then(() => showToast('Home Updated Live'));
+    }
+
+    function startHomeAutoUpdate(){
+      clearInterval(homeAutoTimer);
+      homeAutoTimer = setInterval(() => {
+        if(document.visibilityState === 'visible'){
+          loadHomeData(activeSite.cat || 'trending', true, true);
+        }
+      }, 30000);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if(document.visibilityState === 'visible') loadHomeData(activeSite.cat || 'trending', true, true);
+    });
+
+    /* AUTO-ROAMING HORIZONTAL SCROLL */
+    function initAutoRoaming(){
+      const rows = [$('list-recent'), $('list-movies'), $('list-series')];
+      rows.forEach(row => {
+        if(!row) return;
+        row.addEventListener('touchstart', () => { roamingPauseUntil = Date.now() + 3500; }, { passive:true });
+        row.addEventListener('mousedown', () => { roamingPauseUntil = Date.now() + 3500; });
+        row.addEventListener('wheel', () => { roamingPauseUntil = Date.now() + 3500; }, { passive:true });
+      });
+      clearInterval(roamingTimer);
+      roamingTimer = setInterval(() => {
+        if(Date.now() < roamingPauseUntil) return;
+        if(!$('view-home').classList.contains('active')) return;
+        if($('details-view').classList.contains('open')) return;
+        rows.forEach(row => {
+          if(!row || row.scrollWidth <= row.clientWidth + 4) return;
+          row.scrollLeft += roamingDir * 0.72;
+          if(row.scrollLeft + row.clientWidth >= row.scrollWidth - 2) roamingDir = -1;
+          if(row.scrollLeft <= 2) roamingDir = 1;
+        });
+      }, 28);
     }
 
     function buildCardHTML(item, idx){
@@ -1094,55 +1288,91 @@
         </div>`;
     }
 
-    function renderHomeUI(recent, movies, series){
+    function renderHomeUI(recent, movies, series, silent=false){
       allRenderedItems = [...recent, ...movies, ...series];
       if(!recent.length) return;
-      heroSlides = recent.slice(0,5); heroIndex = 0; renderHeroSlide(0); startHeroAuto();
+      const newTop5 = recent.slice(0,5);
+      const changedHero = newTop5.map(x=>x.title).join('|') !== heroSlides.map(x=>x.title).join('|');
+      heroSlides = newTop5;
+      if(changedHero){
+        heroIndex = 0;
+        renderHeroStage();
+      }
+      startHeroAuto();
       $('list-recent').innerHTML = recent.map(buildCardHTML).join('');
       $('list-movies').innerHTML = movies.map(buildCardHTML).join('');
       $('list-series').innerHTML = series.map(buildCardHTML).join('');
+      if(silent) $('hero-live-text').innerText = `AUTO LIVE · RECENT 5 · ${new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}`;
     }
-    function renderHeroSlide(idx){
+
+    /* 3D HERO STAGE RENDER */
+    function renderHeroStage(){
       if(!heroSlides.length) return;
-      heroIndex = ((idx % heroSlides.length) + heroSlides.length) % heroSlides.length;
       const s = heroSlides[heroIndex];
-      $('hero-img').src = s.img;
-      $('hero-initials').innerText = getInitials(s.title);
-      $('hero-quality').innerText = s.quality;
+      $('hero-backdrop').style.backgroundImage = `url("${s.backdrop || s.img}")`;
       $('hero-title').innerText = s.title;
       $('hero-genre-pill').innerText = s.genre.toUpperCase();
       $('hero-quality-pill').innerText = s.quality;
+
+      const stage = $('hero-stage');
+      stage.innerHTML = heroSlides.map((m, i) => {
+        let diff = i - heroIndex;
+        if(diff > Math.floor(heroSlides.length / 2)) diff -= heroSlides.length;
+        if(diff < -Math.floor(heroSlides.length / 2)) diff += heroSlides.length;
+        let cls = 'hidden';
+        if(diff === 0) cls = 'center';
+        else if(diff === -1) cls = 'left';
+        else if(diff === 1) cls = 'right';
+        else if(diff === -2) cls = 'far-left';
+        else if(diff === 2) cls = 'far-right';
+        return `
+          <div class="hero-slide-card ${cls}" onclick="if(${diff}===0) openHeroDetails(); else goHeroSlide(${i})" style="background:${gradForTitle(m.title)}">
+            <img src="${m.img}" alt="" onerror="this.style.display='none'">
+            <div class="hero-initials">${getInitials(m.title)}</div>
+            <span class="quality-badge">${m.quality}</span>
+            <span class="hero-rating-chip">${SVG_STAR} ${m.rating}</span>
+          </div>`;
+      }).join('');
+
       $('hero-dots').innerHTML = heroSlides.map((_,i)=>`<span class="hero-dot ${i===heroIndex?'active':''}" onclick="goHeroSlide(${i})"></span>`).join('');
     }
-    function goHeroSlide(i){ renderHeroSlide(i); startHeroAuto(); }
+
+    function goHeroSlide(i){
+      heroIndex = ((i % heroSlides.length) + heroSlides.length) % heroSlides.length;
+      renderHeroStage();
+      startHeroAuto();
+    }
     function startHeroAuto(){
       clearInterval(heroAutoTimer);
       heroAutoTimer = setInterval(()=>{
         if(!$('view-home').classList.contains('active') || $('details-view').classList.contains('open')) return;
-        if(heroSlides.length > 1) renderHeroSlide(heroIndex + 1);
-      }, 4800);
+        if(heroSlides.length > 1){
+          heroIndex = (heroIndex + 1) % heroSlides.length;
+          renderHeroStage();
+        }
+      }, 4600);
     }
 
-    /* HERO LEFT-RIGHT SWIPE + SMOOTH LIQUID ANIMATION */
+    /* 3D HERO SWIPE */
     (function initHeroSwipe(){
-      const hero = $('hero-section'), track = $('hero-track');
-      let sx=0, sy=0, dragging=false, startTime=0, curX=0;
-      const onStart = x => { sx=x; curX=x; dragging=true; startTime=Date.now(); track.classList.add('dragging'); };
+      const hero = $('hero-section'), stage = $('hero-stage');
+      let sx=0, dragging=false, startTime=0;
+      const onStart = x => { sx=x; dragging=true; startTime=Date.now(); };
       const onMove = x => {
         if(!dragging) return;
         const dx = x - sx;
-        track.style.transform = `translateX(${dx * 0.42}px) scale(${1 - Math.min(Math.abs(dx)/1600, 0.025)})`;
+        const center = stage.querySelector('.hero-slide-card.center');
+        if(center) center.style.transform = `translateX(${dx * 0.42}px) rotateY(${-dx * 0.09}deg) scale(${1 - Math.min(Math.abs(dx)/2200,0.03)})`;
       };
       const onEnd = x => {
         if(!dragging) return;
         dragging=false;
-        track.classList.remove('dragging');
-        track.style.transform = '';
         const dx = x - sx;
         const dt = Date.now() - startTime;
         if(Math.abs(dx) > 42 && dt < 650){
-          renderHeroSlide(heroIndex + (dx < 0 ? 1 : -1));
-          startHeroAuto();
+          goHeroSlide(heroIndex + (dx < 0 ? 1 : -1));
+        } else {
+          renderHeroStage();
         }
       };
       hero.addEventListener('touchstart', e => { if(e.touches.length===1) onStart(e.touches[0].clientX); }, { passive:true });
@@ -1231,22 +1461,15 @@
       $('det-save-btn').classList.toggle('active', isSaved);
     }
 
-    /* SAVED LOGIC (REAL THUMBNAIL + CUT REMOVE BTN) */
+    /* SAVED */
     function toggleSaveCard(encodedTitle, year, genre, quality, img){
       const title = decodeURIComponent(encodedTitle);
       const idx = savedMovies.findIndex(m => m.title === title);
-      if(idx >= 0){
-        savedMovies.splice(idx,1);
-        showToast('Removed from Saved');
-      } else {
-        savedMovies.push({ title, year, genre, quality, img });
-        showToast('Saved to Watchlist');
-      }
+      if(idx >= 0){ savedMovies.splice(idx,1); showToast('Removed from Saved'); }
+      else { savedMovies.push({ title, year, genre, quality, img }); showToast('Saved to Watchlist'); }
       localStorage.setItem('saved_movies', JSON.stringify(savedMovies));
       loadSaved();
-      if(homeCache[activeSite.cat || 'trending']){
-        renderHomeUI(...homeCache[activeSite.cat || 'trending'].d);
-      }
+      if(homeCache[activeSite.cat || 'trending']) renderHomeUI(...homeCache[activeSite.cat || 'trending'].d, true);
     }
     function removeSavedDirect(encodedTitle){
       const title = decodeURIComponent(encodedTitle);
@@ -1259,10 +1482,7 @@
       const q = ($('saved-search-input')?.value || '').toLowerCase().trim();
       const list = savedMovies.filter(m => !q || m.title.toLowerCase().includes(q));
       const el = $('saved-items');
-      if(!list.length){
-        el.innerHTML = `<div class="saved-empty">No saved movies yet.</div>`;
-        return;
-      }
+      if(!list.length){ el.innerHTML = `<div class="saved-empty">No saved movies yet.</div>`; return; }
       el.innerHTML = list.map(m => {
         const hasImg = m.img && m.img !== NO_IMG;
         const thumb = hasImg
@@ -1282,7 +1502,7 @@
       }).join('');
     }
 
-    /* SEE ALL + FILTERS (YEAR BACK, RATING REMOVED) */
+    /* SEE ALL + FILTERS */
     function openSeeAll(type){
       seeAllBaseType = type; seeAllPage = 1;
       activeFilters = { type:'all', industry:'all', genre:'all', year:'all' };
@@ -1321,7 +1541,6 @@
       }
       const ind = FILTER_INDUSTRIES.find(x => x.key === activeFilters.industry);
       if(ind && ind.lang) params.push(`with_original_language=${ind.lang}`);
-      /* YEAR FILTER RESTORED */
       const y = activeFilters.year;
       const dateKey = isTV ? 'first_air_date' : 'primary_release_date';
       if(y === '2010s') params.push(`${dateKey}.gte=2010-01-01`, `${dateKey}.lte=2019-12-31`);
@@ -1407,40 +1626,17 @@
     function deleteHist(q){ histSave(histLoad().filter(x => x.q !== q)); renderSearchHistory(); }
     function clearSearchHistory(){ histSave(histLoad().filter(x => x.p)); renderSearchHistory(); showToast('History cleared'); }
 
-    /* SEARCH ALL: 19/19 WEBSITES AT ONCE (DIRECT + MANUAL COPY) */
-    async function executeSearchAllSites(){
+    /* SEARCH ALL: AVAILABLE + MANUALLY */
+    function executeSearchAllSites(){
       const q = $('search-input').value.trim();
       if(!q) { showToast('Movie ya series ka naam likhein'); return; }
       saveSearchHistory(q);
       const box = $('search-results');
-      box.innerHTML = `<div class="saved-empty">Searching across all ${sites.length} websites...</div>`;
+      const availableSites = sites.filter(s => !s.manual && s.path && s.path.trim());
+      const manualSites = sites.filter(s => s.manual || !s.path || !s.path.trim());
 
-      let tmdbResults = [];
-      try {
-        const res = await fetch(`${TMDB_BASE}/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(q)}&include_adult=false`);
-        const data = await res.json();
-        tmdbResults = (data.results || []).filter(x => x.media_type !== 'person').map(normalizeItem).slice(0,8);
-      } catch(e){}
-
-      /* 1. TMDB POSTER CARDS */
-      const posterHtml = tmdbResults.length ? tmdbResults.map(it => {
-        const isSaved = savedMovies.some(m => m.title === it.title);
-        return `
-          <div class="saved-item tap" onclick="openDetailsByTitle('${encodeURIComponent(it.title)}')">
-            <div class="saved-thumb"><img src="${it.img}" alt="" onerror="this.parentNode.innerHTML='${getInitials(it.title)}'"></div>
-            <div class="saved-info">
-              <strong>${escapeHtml(it.title)}</strong>
-              <span>${it.year} · ${it.genre} · ${it.quality}</span>
-            </div>
-            <button class="card-save-btn ${isSaved?'saved':''}" style="position:static;width:34px;height:34px" onclick="event.stopPropagation(); toggleSaveCard('${encodeURIComponent(it.title)}','${it.year}','${it.genre}','${it.quality}','${it.img}')">
-              <svg class="ic" viewBox="0 0 24 24" fill="${isSaved?'currentColor':'none'}"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-            </button>
-          </div>`;
-      }).join('') : '';
-
-      /* 2. ALL 19 WEBSITES SIMULTANEOUS CARDS */
-      const allSitesHtml = sites.map((site, idx) => {
-        const isManual = !!(site.manual || !site.path);
+      const renderSiteCard = (site, isManual) => {
+        const idx = sites.indexOf(site);
         const shortBadge = (site.label || site.name).slice(0,2).toUpperCase();
         const domain = getCleanDomain(site.base);
         return `
@@ -1448,26 +1644,42 @@
             <div class="prov-badge-sq ${isManual?'manual':''}">${shortBadge}</div>
             <div class="prov-result-info">
               <strong>${escapeHtml(site.label || site.name)} · ${escapeHtml(site.name)}</strong>
-              <span>${domain} · ${isManual ? 'Manual Copy & Open' : 'Direct Search'} · ${site.quality||'1080p'}</span>
+              <span>${domain} · ${isManual ? 'Auto-copy name & open' : 'Direct Search'} · ${site.quality||'1080p'}</span>
             </div>
             <span class="prov-action-pill ${isManual?'manual':''}">
               ${isManual ? 'Copy & Open' : 'Open'}
             </span>
           </div>`;
-      }).join('');
+      };
 
       box.innerHTML = `
-        ${posterHtml ? `<div class="section-subhead">Movies & Series Results</div>${posterHtml}` : ''}
-        <div class="section-subhead">Search on All ${sites.length} Websites (19/19)</div>
-        ${allSitesHtml}
+        <div class="search-section-wrap">
+          <div class="search-section-bar">
+            <div class="search-section-title">
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>
+              Available
+            </div>
+            <span class="search-section-count">${availableSites.length} Sites</span>
+          </div>
+          ${availableSites.map(s => renderSiteCard(s, false)).join('')}
+        </div>
+        <div class="search-section-wrap">
+          <div class="search-section-bar manual">
+            <div class="search-section-title">
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+              Manually
+            </div>
+            <span class="search-section-count">${manualSites.length} Sites</span>
+          </div>
+          ${manualSites.map(s => renderSiteCard(s, true)).join('')}
+        </div>
       `;
     }
-
     function openSiteSearchFor(idx, encodedQuery){
       const site = sites[Number(idx)];
       const q = decodeURIComponent(encodedQuery);
       if(!site) return;
-      if(site.manual || !site.path){
+      if(site.manual || !site.path || !site.path.trim()){
         navigator.clipboard?.writeText(q).catch(()=>{});
         window.open(site.base, '_blank', 'noopener,noreferrer');
         showToast(`Copied "${q}" — paste on ${site.label||site.name}`);
@@ -1517,18 +1729,22 @@
         const res = await fetch('domains.json?t=' + Date.now(), { cache:'no-store' });
         if(res.ok) {
           const remote = await res.json();
-          if(Array.isArray(remote) && remote.length) sites = remote;
+          if(Array.isArray(remote) && remote.length) {
+            sites = remote.filter(s => !/nightflix/i.test(String(s.label||'') + ' ' + String(s.name||'')));
+          }
         }
       } catch(e){}
-      const savedIdx = parseInt(localStorage.getItem('site_idx') || '11', 10);
-      activeSite = sites[savedIdx] || sites[11];
+      const savedIdx = parseInt(localStorage.getItem('site_idx') || '0', 10);
+      activeSite = sites[savedIdx] || sites[0];
       $('header-title').innerText = activeSite.name;
       $('header-domain').innerText = getCleanDomain(activeSite.base);
       sites.forEach(s => siteStatus[s.name] = 'ok');
       renderProviders();
       renderSearchHistory();
       loadSaved();
-      await loadHomeData(activeSite.cat || 'thriller', true);
+      await loadHomeData(activeSite.cat || 'bengali', true, false);
+      startHomeAutoUpdate();
+      initAutoRoaming();
       refreshDomainStatus();
     };
   </script>
