@@ -1,9 +1,9 @@
 {
-  "name": "NK Flix — Prism Movies & Series",
+  "name": "NK Flix — Liquid Glass Movies & Series",
   "short_name": "NK Flix",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#040912",
+  "background_color": "#030812",
   "theme_color": "#00c6ff",
   "orientation": "portrait",
   "icons": [
