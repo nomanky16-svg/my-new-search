@@ -10,7 +10,6 @@
   { "name": "HiStream", "base": "https://histream.lol", "path": "/search?q=", "type": "ott", "cat": "histream" },
   { "name": "Ghostflix", "base": "https://ghostflix.st", "path": "/browse?q=", "type": "ott", "cat": "action" },
   { "name": "Chillflix", "base": "https://www.chillflix.lol", "path": "/search?q=", "type": "ott", "cat": "trending" },
-  { "name": "Nightflix", "base": "https://nightflix.st", "path": "/search?q=", "type": "ott", "cat": "thriller" },
   { "name": "FlyStream", "base": "https://flystream.net", "path": "/search?q=", "type": "ott", "cat": "scifi" },
   { "name": "Zoryva X", "base": "https://zoryva.me", "path": "/search?q=", "type": "ott", "cat": "adventure" },
   { "name": "CinemaOS", "base": "https://cinemaos.me", "path": "/search?q=", "type": "ott", "cat": "series" },
