@@ -1733,6 +1733,18 @@
         openSiteSearchFor(siteCard.dataset.siteIdx, siteCard.dataset.siteQuery);
         return;
       }
+      const pinBtn = e.target.closest('[data-pin-q]');
+      if(pinBtn){
+        e.preventDefault(); e.stopPropagation();
+        togglePinHistory(pinBtn.dataset.pinQ);
+        return;
+      }
+      const histChip = e.target.closest('[data-hist-q]');
+      if(histChip){
+        $('search-input').value = histChip.dataset.histQ;
+        executeSearchAllSites();
+        return;
+      }
       const openCard = e.target.closest('[data-open-title]');
       if(openCard){
         if(suppressCardClick) return;
@@ -1847,19 +1859,18 @@
         const qEsc = escapeHtml(x.q);
         return `
           <div class="history-chip" data-hist-q="${qEsc}">
-            ${SVG_CLOCK}
             <span class="h-q">${qEsc}</span>
-            <span class="h-meta">x${x.n||1}</span>
-            <button class="h-btn ${x.p?'on':''}" type="button" onclick="event.stopPropagation(); togglePinHist(this.parentNode.dataset.histQ)">${SVG_PIN}</button>
-            <button class="h-btn" type="button" onclick="event.stopPropagation(); deleteHist(this.parentNode.dataset.histQ)">${SVG_X}</button>
+            <span class="h-meta">${x.n||1}x</span>
+            <button class="h-btn ${x.p?'on':''}" type="button" data-pin-q="${qEsc}" aria-label="Pin">
+              ${SVG_PIN}
+            </button>
           </div>`;
       }).join('');
-      document.querySelectorAll('[data-hist-q]').forEach(el => {
-        el.addEventListener('click', () => {
-          $('search-input').value = el.dataset.histQ;
-          executeSearchAllSites();
-        });
-      });
+    }
+    function togglePinHistory(q){
+      const h = histLoad();
+      const i = h.findIndex(x => x.q === q);
+      if(i >= 0){ h[i].p = h[i].p ? 0 : 1; histSave(h); renderSearchHistory(); }
     }
     function toggleHistory(){
       historyOpen = !historyOpen;
@@ -1867,277 +1878,279 @@
       $('history-panel').classList.toggle('open', historyOpen);
       if(historyOpen) renderSearchHistory();
     }
-    function handleSearchInput(){ if(historyOpen) renderSearchHistory(); }
-    function togglePinHist(q){
-      const h = histLoad(), e = h.find(x => x.q === q); if(!e) return;
-      e.p = e.p ? 0 : 1; histSave(h); renderSearchHistory();
+    function clearSearchHistory(){
+      histSave([]);
+      renderSearchHistory();
+      showToast('Search history cleared');
     }
-    function deleteHist(q){ histSave(histLoad().filter(x => x.q !== q)); renderSearchHistory(); }
-    function clearSearchHistory(){ histSave(histLoad().filter(x => x.p)); renderSearchHistory(); showToast('History cleared'); }
 
-    /* SEARCH ALL */
+    /* SEARCH ALL SITES */
+    function handleSearchInput(){
+      const q = $('search-input').value.trim();
+      if(!q) $('search-results').innerHTML = '';
+    }
     function executeSearchAllSites(){
       const q = $('search-input').value.trim();
-      if(!q){ showToast('Movie ya series ka naam likhein'); return; }
+      if(!q){ showToast('Type a movie or series name'); return; }
       saveSearchHistory(q);
-      const box = $('search-results');
-      const availableSites = sites.filter(s => !s.manual && s.path && s.path.trim());
-      const manualSites = sites.filter(s => s.manual || !s.path || !s.path.trim());
-
-      const renderSection = (title, arr, isManual) => {
-        if(!arr.length) return '';
-        const cards = arr.map((s) => {
-          const idx = sites.findIndex(x => x.name === s.name);
-          const initials = (s.label || s.name).slice(0,2).toUpperCase();
-          const domain = getCleanDomain(s.base);
-          return `
-            <div class="provider-result-card" data-site-idx="${idx}" data-site-query="${escapeHtml(q)}">
-              <div class="prov-badge-sq ${isManual?'manual':''}">${initials}</div>
-              <div class="prov-result-info">
-                <strong>${escapeHtml(s.label || s.name)}</strong>
-                <span>${domain} · ${escapeHtml(s.cat || 'all')} · 1080p/4K</span>
-              </div>
-              <span class="prov-action-pill ${isManual?'manual':''}">
-                ${isManual ? 'Copy & Open' : 'Open'}
-                <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </span>
-            </div>`;
-        }).join('');
-        return `
+      const wrap = $('search-results');
+      wrap.innerHTML = '';
+      sites.forEach((s, i) => {
+        const isManual = s.manual || !s.path;
+        const badge = escapeHtml((s.label || s.name).slice(0,2).toUpperCase());
+        wrap.insertAdjacentHTML('beforeend', `
           <div class="search-section-wrap">
             <div class="search-section-bar ${isManual?'manual':''}">
               <div class="search-section-title">
-                <span>${title}</span>
-                <span class="search-section-count">${arr.length}</span>
+                <span>${escapeHtml(s.name)} · ${escapeHtml(s.label||'')}</span>
               </div>
+              <span class="search-section-count">${escapeHtml(getCleanDomain(s.base))}</span>
             </div>
-            ${cards}
-          </div>`;
-      };
-
-      box.innerHTML =
-        renderSection('Available Sites', availableSites, false) +
-        renderSection('Manual Sites', manualSites, true);
-    }
-
-    function openSiteSearchFor(idx, query){
-      const site = sites[Number(idx)];
-      if(!site) return;
-      const q = query || $('search-input').value.trim() || 'movie';
-      if(site.manual || !site.path || !site.path.trim()){
-        navigator.clipboard?.writeText(q).catch(()=>{});
-        window.open(site.base, '_blank', 'noopener,noreferrer');
-        showToast(`Copied "${q}" — paste on ${site.label||site.name}`);
-      } else {
-        window.open(buildSearchUrl(site, q), '_blank', 'noopener,noreferrer');
-        showToast(`Searching "${q}" on ${site.label||site.name}`);
-      }
-    }
-
-    /* ============================================================
-       VIEW SWITCHING + BOTTOM NAV SWIPE + FLUID LENS ANIMATION
-       ============================================================ */
-    const navState = { dragging:false, startX:0, startY:0, moved:false, lastX:0, dragOffsetPx:0, tabWidth:0, lockDir:null };
-
-    function updateNavVisual(view, animate=true){
-      const idx = Math.max(0, VIEWS.indexOf(view));
-      const blob = $('nav-blob-pos');
-      const nav = $('bottom-nav');
-      if(blob){
-        if(!animate) blob.classList.add('dragging');
-        else blob.classList.remove('dragging');
-        blob.style.transform = `translateX(${idx * 100}%)`;
-        if(!animate) requestAnimationFrame(()=>{ requestAnimationFrame(()=>{ blob.classList.remove('dragging'); }); });
-      }
-      VIEWS.forEach(v => {
-        const navItem = $('nav-' + v);
-        if(navItem) navItem.classList.toggle('active', v === view);
-        const el = $('view-' + v);
-        if(el) el.classList.toggle('active', v === view);
+            <div class="provider-result-card" data-site-idx="${i}" data-site-query="${escapeHtml(q)}">
+              <div class="prov-badge-sq ${isManual?'manual':''}">${badge}</div>
+              <div class="prov-result-info">
+                <strong>${escapeHtml(q)}</strong>
+                <span>${isManual ? 'Manual site — open &amp; paste query' : 'Search on ' + escapeHtml(getCleanDomain(s.base))}</span>
+              </div>
+              <span class="prov-action-pill ${isManual?'manual':''}">Open</span>
+            </div>
+          </div>`);
       });
-      if(nav && animate){
-        nav.animate(
-          [{ transform:'scale(.985)' }, { transform:'scale(1)' }],
-          { duration:340, easing:'cubic-bezier(.22,1.3,.36,1)' }
-        );
+      showToast(`Searching "${q}" on ${sites.length} sites`);
+    }
+    function openSiteSearchFor(idx, query){
+      const s = sites[Number(idx)];
+      if(!s) return;
+      const q = String(query || '').trim();
+      if(s.manual || !s.path){
+        navigator.clipboard?.writeText(q).catch(()=>{});
+        window.open(s.base, '_blank', 'noopener,noreferrer');
+        showToast(`Copied "${q}" — paste on ${s.label||s.name}`);
+      } else {
+        window.open(buildSearchUrl(s, q), '_blank', 'noopener,noreferrer');
+        showToast(`Searching "${q}" on ${s.label||s.name}`);
       }
     }
 
-    function switchView(view, animateBlob=true){
-      if(!VIEWS.includes(view)) view = 'home';
-      if(view === currentView && animateBlob){
-        updateNavVisual(view, true);
-        return;
-      }
-      currentView = view;
-      updateNavVisual(view, animateBlob);
-      if(view === 'saved') loadSaved();
-      if(view === 'search' && historyOpen) renderSearchHistory();
-      window.scrollTo({ top:0, behavior:'smooth' });
-    }
+    /* ===== BOTTOM NAV — SLIDE FIX (vahi purana bug: release par startIndex par wapas aa jata tha) ===== */
+    let suppressNavClick = false;
 
-    function initNavSwipe(){
+    function nkNavSetBlob(index, animate = true){
       const nav = $('bottom-nav');
-      const blob = $('nav-blob-pos');
-      if(!nav || !blob) return;
+      const pos = $('nav-blob-pos');
+      if(!nav || !pos) return;
+      const items = nav.querySelectorAll('.nav-item');
+      const count = items.length || 4;
+      const i = Math.max(0, Math.min(count - 1, index));
+      const step = (nav.clientWidth - 14) / count;   // left:7 + right:7 (CSS ke hisaab se)
+      pos.classList.toggle('dragging', !animate);
+      pos.style.transform = `translateX(${i * step}px)`;
+      void pos.offsetWidth;
+      if(animate) pos.classList.remove('dragging');
+    }
 
-      const getTabW = () => (nav.clientWidth - 14) / 4;
+    function nkNavSyncActive(viewName, animate = true){
+      const nav = $('bottom-nav');
+      if(!nav) return;
+      const items = Array.from(nav.querySelectorAll('.nav-item'));
+      let idx = items.findIndex(el => el.id === 'nav-' + viewName);
+      if(idx < 0) idx = 0;
+      items.forEach((el, i) => el.classList.toggle('active', i === idx));
+      nkNavSetBlob(idx, animate);
+    }
 
-      const startDrag = (x, y) => {
-        navState.dragging = true;
-        navState.moved = false;
-        navState.lockDir = null;
-        navState.startX = x;
-        navState.startY = y;
-        navState.lastX = x;
-        navState.dragOffsetPx = 0;
-        navState.tabWidth = getTabW();
-      };
+    function initBottomNavSwipe(){
+      const nav = $('bottom-nav');
+      const pos = $('nav-blob-pos');
+      if(!nav || !pos) return;
+      if(nav.dataset.swipeBound === '1') return;
+      nav.dataset.swipeBound = '1';
 
-      const moveDrag = (x, y) => {
-        if(!navState.dragging) return;
-        const dx = x - navState.startX;
-        const dy = y - navState.startY;
+      const items = Array.from(nav.querySelectorAll('.nav-item'));
+      const COUNT = items.length || 4;
+      const PAD = 7;
 
-        if(!navState.lockDir){
-          if(Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-          navState.lockDir = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
-        }
-        if(navState.lockDir !== 'x') return;
+      let dragging = false;
+      let horizontal = null;   // null = decide nahi hua, true = horizontal slide, false = vertical scroll
+      let moved = false;
+      let startX = 0, startY = 0;
+      let startIndex = 0;
+      let step = 0;
+      let lastPx = 0;
 
-        navState.moved = true;
-        navState.lastX = x;
-        navState.dragOffsetPx = dx;
+      function measure(){ step = (nav.clientWidth - PAD * 2) / COUNT; }
+      function applyRaw(px){ pos.style.transform = `translateX(${px}px)`; }
+      function clampPx(px){
+        const min = 0, max = step * (COUNT - 1);
+        if(px < min) return min + (px - min) * 0.22;
+        if(px > max) return max + (px - max) * 0.22;
+        return px;
+      }
 
-        const idx = VIEWS.indexOf(currentView);
-        const tw = navState.tabWidth || getTabW();
-        const rawPx = idx * tw + dx;
-        const maxPx = (VIEWS.length - 1) * tw;
-        /* rubber band at edges */
-        let clamped = rawPx;
-        if(rawPx < 0) clamped = rawPx * 0.28;
-        else if(rawPx > maxPx) clamped = maxPx + (rawPx - maxPx) * 0.28;
+      function begin(x, y){
+        measure();
+        dragging = true;
+        horizontal = null;
+        moved = false;
+        startX = x; startY = y;
+        startIndex = Math.max(0, items.findIndex(el => el.classList.contains('active')));
+        lastPx = startIndex * step;
+        pos.classList.add('dragging');
+        pos.classList.remove('stretching');
+        applyRaw(lastPx);
+      }
 
-        blob.classList.add('dragging');
-        blob.classList.remove('stretching');
-        const velocityStretch = Math.min(Math.abs(dx) / 160, 0.16);
-        blob.style.transform = `translateX(${clamped}px) scaleX(${1 + velocityStretch * 0.6}) scaleY(${1 - velocityStretch * 0.25})`;
-        blob.style.setProperty('--drag-stretch', '1');
-      };
+      function move(x, y, ev){
+        if(!dragging) return;
+        const dx = x - startX;
+        const dy = y - startY;
 
-      const endDrag = () => {
-        if(!navState.dragging) return;
-        const dx = navState.dragOffsetPx;
-        const tw = navState.tabWidth || getTabW();
-        const idx = VIEWS.indexOf(currentView);
-        const threshold = Math.min(tw * 0.28, 46);
-
-        navState.dragging = false;
-        blob.classList.remove('dragging');
-        blob.classList.remove('stretching');
-
-        if(Math.abs(dx) > threshold){
-          const dir = dx < 0 ? 1 : -1;
-          let nextIdx = idx + dir;
-          if(nextIdx < 0) nextIdx = 0;
-          if(nextIdx >= VIEWS.length) nextIdx = VIEWS.length - 1;
-          if(nextIdx !== idx){
-            /* stretchy lens burst before snap */
-            blob.classList.add('stretching');
-            setTimeout(()=> blob.classList.remove('stretching'), 220);
-            switchView(VIEWS[nextIdx], true);
+        if(horizontal === null){
+          if(Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+          horizontal = Math.abs(dx) >= Math.abs(dy);
+          if(!horizontal){
+            // vertical scroll — slide abort, active par wapas
+            dragging = false;
+            pos.classList.remove('dragging', 'stretching');
+            nkNavSyncActive(VIEWS[startIndex], true);
             return;
           }
+          moved = true;
+          pos.classList.add('stretching');
         }
-        /* snap back */
-        updateNavVisual(currentView, true);
-      };
+
+        if(horizontal){
+          if(ev && ev.cancelable) ev.preventDefault();
+          lastPx = clampPx(startIndex * step + dx);
+          applyRaw(lastPx);
+        }
+      }
+
+      function end(){
+        if(!dragging) return;
+        dragging = false;
+        pos.classList.remove('dragging', 'stretching');
+
+        if(!moved){
+          // sirf tap tha — item ka apna onclick switchView chalne do
+          nkNavSyncActive(VIEWS[startIndex], true);
+          return;
+        }
+
+        // ✅ FIX: target index blob ki CURRENT position se nikalo, startIndex se nahi
+        let target = Math.round(lastPx / step);
+        target = Math.max(0, Math.min(COUNT - 1, target));
+
+        pos.classList.add('dragging');
+        applyRaw(target * step);
+        void pos.offsetWidth;
+        pos.classList.remove('dragging');
+
+        if(target !== startIndex){
+          suppressNavClick = true;
+          const view = VIEWS[target];
+          if(typeof switchView === 'function') switchView(view, true);
+          nkNavSyncActive(view, true);
+          setTimeout(() => { suppressNavClick = false; }, 350);
+        } else {
+          nkNavSyncActive(VIEWS[startIndex], true);
+        }
+      }
+
+      function cancel(){
+        if(!dragging) return;
+        dragging = false;
+        pos.classList.remove('dragging', 'stretching');
+        nkNavSyncActive(VIEWS[startIndex], true);
+      }
 
       /* Touch */
       nav.addEventListener('touchstart', e => {
         if(e.touches.length !== 1) return;
-        const t = e.touches[0];
-        startDrag(t.clientX, t.clientY);
-      }, { passive:true });
+        begin(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
 
       nav.addEventListener('touchmove', e => {
-        if(!navState.dragging || e.touches.length !== 1) return;
-        const t = e.touches[0];
-        moveDrag(t.clientX, t.clientY);
-        if(navState.lockDir === 'x' && navState.moved){
-          if(e.cancelable) e.preventDefault();
-        }
-      }, { passive:false });
+        if(!dragging || e.touches.length !== 1) return;
+        move(e.touches[0].clientX, e.touches[0].clientY, e);
+      }, { passive: false });
 
-      nav.addEventListener('touchend', e => {
-        if(!navState.dragging) return;
-        const dx = navState.dragOffsetPx;
-        const moved = Math.abs(dx) > 10;
-        endDrag();
-        /* Suppress click if it was a drag */
-        if(moved){
-          window._navSwipeJustHappened = true;
-          setTimeout(()=>{ window._navSwipeJustHappened = false; }, 260);
-        }
-      }, { passive:true });
+      nav.addEventListener('touchend', () => { end(); }, { passive: true });
+      nav.addEventListener('touchcancel', cancel, { passive: true });
 
-      nav.addEventListener('touchcancel', () => { endDrag(); }, { passive:true });
-
-      /* Mouse drag (desktop testing) */
-      let mouseDown = false;
+      /* Mouse */
       nav.addEventListener('mousedown', e => {
         if(e.button !== 0) return;
-        mouseDown = true;
-        startDrag(e.clientX, e.clientY);
+        begin(e.clientX, e.clientY);
+        const onMove = ev => move(ev.clientX, ev.clientY, ev);
+        const onUp = () => {
+          window.removeEventListener('mousemove', onMove);
+          window.removeEventListener('mouseup', onUp);
+          end();
+        };
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
       });
-      window.addEventListener('mousemove', e => {
-        if(!mouseDown) return;
-        moveDrag(e.clientX, e.clientY);
-      });
-      window.addEventListener('mouseup', e => {
-        if(!mouseDown) return;
-        mouseDown = false;
-        const dx = navState.dragOffsetPx;
-        const moved = Math.abs(dx) > 10;
-        endDrag();
-        if(moved){
-          window._navSwipeJustHappened = true;
-          setTimeout(()=>{ window._navSwipeJustHappened = false; }, 260);
-        }
+
+      /* Drag ke baad item ka click suppress */
+      nav.addEventListener('click', e => {
+        if(suppressNavClick){ e.preventDefault(); e.stopPropagation(); }
+      }, true);
+
+      /* Resize par indicator sync */
+      window.addEventListener('resize', () => {
+        const idx = Math.max(0, items.findIndex(el => el.classList.contains('active')));
+        measure();
+        nkNavSetBlob(idx, false);
       });
     }
 
-    /* Prevent stray nav clicks right after swipe */
-    function navClickGuard(view){
-      if(window._navSwipeJustHappened) return;
-      switchView(view, true);
+    /* ===== VIEW SWITCH (nav click + swipe dono se yahi call hota hai) ===== */
+    function switchView(view, push = true){
+      if(!VIEWS.includes(view)) view = 'home';
+      currentView = view;
+      VIEWS.forEach(v => {
+        const el = $('view-' + v);
+        if(el) el.classList.toggle('active', v === view);
+      });
+      const navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach(el => el.classList.toggle('active', el.id === 'nav-' + view));
+      if(typeof nkNavSyncActive === 'function') nkNavSyncActive(view, true);
+
+      window.scrollTo(0, 0);
+
+      if(view === 'saved') loadSaved();
+      if(view === 'search') renderSearchHistory();
+      if(view === 'home') loadHomeData(activeSite.cat || 'trending', false, false);
     }
 
-    /* INIT */
+    /* ===== INIT ===== */
     function initApp(){
-      const storedIdx = parseInt(localStorage.getItem('site_idx') || '0', 10);
-      if(sites[storedIdx]) activeSite = sites[storedIdx];
+      applyTheme(localStorage.getItem('nk_theme') || 'cyan');
+      applyGlassSettings();
+      renderThemeGrids();
 
+      const savedIdx = parseInt(localStorage.getItem('site_idx') || '0', 10);
+      activeSite = sites[savedIdx] || sites[0];
       $('header-title').innerText = activeSite.name;
       $('header-domain').innerText = getCleanDomain(activeSite.base);
       $('setting-active-feed').innerText = `${activeSite.name} (${activeSite.label})`;
 
-      applyTheme(localStorage.getItem('nk_theme') || 'cyan');
-      applyGlassSettings();
       renderProviders();
-      loadHomeData(activeSite.cat || 'trending', true, false);
-      startHomeAutoUpdate();
-      initAutoRoaming();
-      initNavSwipe();
-      loadSaved();
       renderSearchHistory();
+      loadSaved();
+      initAutoRoaming();
+      initBottomNavSwipe();
+      switchView('home', false);
+      startHomeAutoUpdate();
       refreshDomainStatus();
 
-      /* Initial nav visual (no animation) */
-      updateNavVisual('home', false);
+      window.addEventListener('scroll', () => {
+        const btn = $('back-top-btn');
+        if(btn) btn.classList.toggle('show', window.scrollY > 300);
+      }, { passive: true });
     }
-
-    window.addEventListener('DOMContentLoaded', initApp);
+    document.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>
