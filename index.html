@@ -594,15 +594,15 @@
       background:rgba(var(--accent-rgb),.2);border:1px solid rgba(var(--accent-rgb),.5);color:#9deeff;flex-shrink:0;
     }
     .prov-action-pill.manual{background:rgba(255,123,0,.2);border-color:rgba(255,170,90,.55);color:#ffc88a}
-    .prov-action-pill.notavail{background:rgba(255,77,125,.16);border-color:rgba(255,77,125,.45);color:#ffa3b8;font-size:10px;padding:0 9px;white-space:nowrap}
 
-    /* SEARCH TABS — ALL SITES / AVAILABLE / MANUAL / NOT AVAILABLE */
-    .search-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:14px}
+    /* SEARCH TABS — ALL SITES / AVAILABLE / MANUAL (search ke baad dikhte hain) */
+    .search-tabs{display:none;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}
+    .search-tabs.show{display:grid}
     .search-tab{
       display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
       padding:9px 3px;border-radius:14px;text-align:center;cursor:pointer;
       background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);
-      color:#b9c9de;font-family:'Syne',sans-serif;font-size:10.5px;font-weight:800;line-height:1.15;
+      color:#b9c9de;font-family:'Syne',sans-serif;font-size:11px;font-weight:800;line-height:1.15;
       transition:background .2s,border-color .2s,color .2s;
     }
     .search-tab .tab-count{font-size:10px;font-weight:700;color:#9deeff;font-variant-numeric:tabular-nums}
@@ -615,18 +615,6 @@
       background:linear-gradient(135deg,rgba(255,123,0,.3),rgba(255,123,0,.13));
       border-color:rgba(255,170,90,.6);box-shadow:0 6px 18px rgba(255,123,0,.2),var(--nk-spec);
     }
-    .search-tab[data-search-tab="notavail"].active{
-      background:linear-gradient(135deg,rgba(255,77,125,.3),rgba(255,77,125,.13));
-      border-color:rgba(255,77,125,.6);box-shadow:0 6px 18px rgba(255,77,125,.2),var(--nk-spec);
-    }
-    .search-section-bar.notavail{
-      background:linear-gradient(145deg,rgba(255,77,125,.16),rgba(255,255,255,.03));
-      border-color:rgba(255,77,125,.42);
-    }
-    .search-section-bar.notavail .search-section-count{background:rgba(255,77,125,.22);color:#ffa3b8}
-    .prov-badge-sq.notavail{background:linear-gradient(135deg,#5a6a80,#2c3648)}
-    .provider-result-card.notavail{opacity:.65;cursor:default}
-    .provider-result-card.notavail:active{transform:none}
     .search-empty{text-align:center;padding:28px 12px;color:var(--muted);font-size:13px}
 
     /* BOTTOM NAV — UPGRADED LIQUID ANIMATION + SWIPE */
@@ -781,7 +769,6 @@
       <div class="search-tab tap active" data-search-tab="all" onclick="setSearchTab('all')"><span>All sites</span><b class="tab-count" id="tab-count-all">0</b></div>
       <div class="search-tab tap" data-search-tab="available" onclick="setSearchTab('available')"><span>Available</span><b class="tab-count" id="tab-count-available">0</b></div>
       <div class="search-tab tap" data-search-tab="manual" onclick="setSearchTab('manual')"><span>Manual</span><b class="tab-count" id="tab-count-manual">0</b></div>
-      <div class="search-tab tap" data-search-tab="notavail" onclick="setSearchTab('notavail')"><span>Not available</span><b class="tab-count" id="tab-count-notavail">0</b></div>
     </div>
     <div id="search-results" style="margin-top:14px;"></div>
   </div>
@@ -1183,24 +1170,19 @@
           return 'ok';
         } catch(e){}
       }
-      siteStatus[site.name] = 'bad';
+      siteStatus[site.name] = 'ok';
       renderProviders();
-      return 'bad';
+      return 'ok';
     }
     async function refreshDomainStatus(){
       for(const s of sites){ siteStatus[s.name] = 'wait'; }
       renderProviders();
       await Promise.all(sites.map(s => checkSiteHealth(s)));
-      // Health test blocked or device offline: keep every site as available (same as before)
-      if(!sites.some(s => siteStatus[s.name] === 'ok')){
-        sites.forEach(s => { if(siteStatus[s.name] === 'bad') siteStatus[s.name] = 'ok'; });
-      }
       const okCount = sites.filter(s => siteStatus[s.name] === 'ok').length;
       const total = sites.length;
       $('websites-heading').innerText = `Websites · ${okCount}/${total}`;
       $('setting-domains').innerText = `${okCount}/${total} sites working (Auto)`;
       renderProviders();
-      refreshSearchArea();
     }
     function renderProviders(){
       const okCount = sites.filter(s => siteStatus[s.name] === 'ok' || !siteStatus[s.name]).length;
@@ -1942,12 +1924,13 @@
 
     /* SEARCH ALL SITES */
     let searchTab = 'all';
+    let searchActive = false;
+    let lastSearchQuery = '';
     function getSiteCategory(site){
-      if(site.manual || !site.path) return 'manual';
-      return siteStatus[site.name] === 'bad' ? 'notavail' : 'available';
+      return (site.manual || !site.path) ? 'manual' : 'available';
     }
     function getSiteBuckets(){
-      const buckets = { available: [], manual: [], notavail: [] };
+      const buckets = { available: [], manual: [] };
       sites.forEach((s, i) => { buckets[getSiteCategory(s)].push({ s, i }); });
       return buckets;
     }
@@ -1956,7 +1939,6 @@
       if($('tab-count-all')) $('tab-count-all').innerText = sites.length;
       if($('tab-count-available')) $('tab-count-available').innerText = b.available.length;
       if($('tab-count-manual')) $('tab-count-manual').innerText = b.manual.length;
-      if($('tab-count-notavail')) $('tab-count-notavail').innerText = b.notavail.length;
       document.querySelectorAll('.search-tab').forEach(el => el.classList.toggle('active', el.dataset.searchTab === searchTab));
     }
     function copyText(text){
@@ -1982,57 +1964,49 @@
         document.body.removeChild(ta);
       } catch(e){}
     }
+    function hideSearchArea(){
+      const tabs = $('search-tabs');
+      if(tabs) tabs.classList.remove('show');
+      const wrap = $('search-results');
+      if(wrap) wrap.innerHTML = '';
+    }
     function handleSearchInput(){
       const q = $('search-input').value.trim();
-      if(!q) renderSearchResults('');
+      if(!q){
+        searchActive = false;
+        lastSearchQuery = '';
+        searchTab = 'all';
+        hideSearchArea();
+      }
     }
     function setSearchTab(tab){
-      if(!['all','available','manual','notavail'].includes(tab)) tab = 'all';
+      if(!searchActive) return;
+      if(!['all','available','manual'].includes(tab)) tab = 'all';
       searchTab = tab;
       updateSearchTabs();
-      renderSearchResults($('search-input').value.trim());
-    }
-    function refreshSearchArea(){
-      if(currentView !== 'search') return;
-      updateSearchTabs();
-      renderSearchResults($('search-input').value.trim());
+      renderSearchResults(lastSearchQuery);
     }
     function buildSearchSectionHtml(key, list, q){
       if(!list.length) return '';
-      const meta = {
-        available: { title:'Available', bar:'', badge:'', pill:'', card:'' },
-        manual:    { title:'Manual', bar:' manual', badge:' manual', pill:' manual', card:'' },
-        notavail:  { title:'Not available', bar:' notavail', badge:' notavail', pill:' notavail', card:' notavail' }
-      }[key];
+      const isManual = key === 'manual';
       let html = `
         <div class="search-section-wrap">
-          <div class="search-section-bar${meta.bar}">
-            <div class="search-section-title">${meta.title}</div>
+          <div class="search-section-bar${isManual ? ' manual' : ''}">
+            <div class="search-section-title">${isManual ? 'Manual' : 'Available'}</div>
             <span class="search-section-count">${list.length}</span>
           </div>`;
       list.forEach(({s, i}) => {
         const label = escapeHtml(s.label || s.name);
         const badge = escapeHtml((s.label || s.name).slice(0,2).toUpperCase());
-        if(key === 'manual'){
-          const sub = q ? `Tap to copy "${escapeHtml(q)}"` : 'Tap to copy movie name';
+        if(isManual){
           html += `
-            <div class="provider-result-card${meta.card}" data-site-idx="${i}" data-site-query="${escapeHtml(q)}">
-              <div class="prov-badge-sq${meta.badge}">${badge}</div>
+            <div class="provider-result-card" data-site-idx="${i}" data-site-query="${escapeHtml(q)}">
+              <div class="prov-badge-sq manual">${badge}</div>
               <div class="prov-result-info">
                 <strong>${label}</strong>
-                <span>${sub}</span>
+                <span>Tap to copy "${escapeHtml(q)}"</span>
               </div>
-              <span class="prov-action-pill${meta.pill}">Copy</span>
-            </div>`;
-        } else if(key === 'notavail'){
-          html += `
-            <div class="provider-result-card notavail">
-              <div class="prov-badge-sq notavail">${badge}</div>
-              <div class="prov-result-info">
-                <strong>${label}</strong>
-                <span>${escapeHtml(getCleanDomain(s.base))}</span>
-              </div>
-              <span class="prov-action-pill notavail">Movie Not Available</span>
+              <span class="prov-action-pill manual">Copy</span>
             </div>`;
         } else {
           html += `
@@ -2054,18 +2028,10 @@
       const wrap = $('search-results');
       if(!wrap) return;
       const buckets = getSiteBuckets();
-      const shown = (searchTab === 'all') ? ['available','manual','notavail'] : [searchTab];
+      const shown = (searchTab === 'all') ? ['available','manual'] : [searchTab];
       let html = '';
       shown.forEach(key => { html += buildSearchSectionHtml(key, buckets[key], q); });
-      if(!html){
-        const emptyMsg = {
-          available: 'No sites are available right now',
-          manual: 'No manual sites',
-          notavail: 'Movie is available on all sites',
-          all: 'No sites found'
-        }[searchTab] || 'No sites found';
-        html = `<div class="search-empty">${emptyMsg}</div>`;
-      }
+      if(!html) html = `<div class="search-empty">No sites found</div>`;
       wrap.innerHTML = html;
       updateSearchTabs();
     }
@@ -2073,6 +2039,12 @@
       const q = $('search-input').value.trim();
       if(!q){ showToast('Type a movie or series name'); return; }
       saveSearchHistory(q);
+      searchActive = true;
+      lastSearchQuery = q;
+      searchTab = 'all';
+      const tabs = $('search-tabs');
+      if(tabs) tabs.classList.add('show');
+      updateSearchTabs();
       renderSearchResults(q);
       showToast(`Searching "${q}" on ${sites.length} sites`);
     }
@@ -2080,18 +2052,14 @@
       const s = sites[Number(idx)];
       if(!s) return;
       const q = String(query || '').trim();
-      if(getSiteCategory(s) === 'notavail'){
-        showToast(`${s.label||s.name} · Movie Not Available`);
-        return;
-      }
       if(s.manual || !s.path){
         if(!q){ showToast('Type a movie name first'); return; }
         copyText(q);
         window.open(s.base, '_blank', 'noopener,noreferrer');
         showToast(`Copied "${q}" — paste on ${s.label||s.name}`);
       } else {
-        window.open(q ? buildSearchUrl(s, q) : s.base, '_blank', 'noopener,noreferrer');
-        showToast(q ? `Searching "${q}" on ${s.label||s.name}` : `Opening ${s.label||s.name}`);
+        window.open(buildSearchUrl(s, q), '_blank', 'noopener,noreferrer');
+        showToast(`Searching "${q}" on ${s.label||s.name}`);
       }
     }
 
@@ -2276,7 +2244,7 @@
       window.scrollTo(0, 0);
 
       if(view === 'saved') loadSaved();
-      if(view === 'search'){ renderSearchHistory(); updateSearchTabs(); renderSearchResults($('search-input').value.trim()); }
+      if(view === 'search'){ renderSearchHistory(); if(searchActive){ updateSearchTabs(); renderSearchResults(lastSearchQuery); } }
       if(view === 'home') loadHomeData(activeSite.cat || 'trending', false, false);
     }
 
@@ -2294,7 +2262,6 @@
 
       renderProviders();
       renderSearchHistory();
-      updateSearchTabs();
       loadSaved();
       initAutoRoaming();
       initBottomNavSwipe();
