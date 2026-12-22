@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root{
-      --bg:#030812; --panel:#081628; --text:#ffffff; --muted:#8ea4c0;
+      --bg:#; --panel:#081628; --text:#ffffff; --muted:#8ea4c0;
       --accent-1:#00c6ff; --accent-2:#0072ff; --accent-rgb:0,198,255;
       --blob-1:#0066ff; --blob-2:#00d2ff; --blob-3:#7a00ff;
       --orange-1:#ff7b00; --orange-2:#ff2e4c;
@@ -2035,6 +2035,20 @@
       html += `</div>`;
       return html;
     }
+    function fitSearchBadges(){
+      document.querySelectorAll('#search-results .prov-badge-sq').forEach(badge => {
+        badge.style.fontSize = '';
+        const base = parseFloat(getComputedStyle(badge).fontSize) || 14;
+        const range = document.createRange();
+        range.selectNodeContents(badge);
+        const w = range.getBoundingClientRect().width;
+        const avail = badge.clientWidth - 8;
+        if(w > avail && avail > 0){
+          const size = Math.max(8, Math.floor(base * avail / w * 10) / 10);
+          badge.style.fontSize = size + 'px';
+        }
+      });
+    }
     function renderSearchResults(q){
       q = String(q || '').trim();
       const wrap = $('search-results');
@@ -2045,6 +2059,7 @@
       shown.forEach(key => { html += buildSearchSectionHtml(key, buckets[key], q); });
       if(!html) html = `<div class="search-empty">No sites found</div>`;
       wrap.innerHTML = html;
+      fitSearchBadges();
       updateSearchTabs();
     }
     function executeSearchAllSites(){
