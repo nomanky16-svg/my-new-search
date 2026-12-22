@@ -233,7 +233,7 @@
     }
     .hero-dot.active{width:28px;background:var(--accent-1);box-shadow:0 0 12px rgba(var(--accent-rgb),.85)}
 
-    /* SECTIONS — FIXED SINGLE-LINE HEADER (Recent / Movies / Web series) */
+    /* SECTIONS — FIXED SINGLE-LINE HEADER */
     .section-header{
       display:flex;justify-content:space-between;align-items:center;gap:8px;
       padding:0 16px 12px;margin-top:10px;flex-wrap:nowrap;width:100%;
@@ -545,7 +545,7 @@
     .cut-btn:active{transform:scale(.86);background:rgba(255,80,110,.32)}
     .saved-empty{text-align:center;padding:36px 10px;color:var(--muted);font-size:14px}
 
-    /* SEARCH ALL: AVAILABLE & MANUALLY */
+    /* SEARCH ALL */
     .search-section-wrap{margin-top:16px}
     .search-section-bar{
       display:flex;align-items:center;justify-content:space-between;
@@ -595,7 +595,7 @@
     }
     .prov-action-pill.manual{background:rgba(255,123,0,.2);border-color:rgba(255,170,90,.55);color:#ffc88a}
 
-    /* BOTTOM NAV */
+    /* BOTTOM NAV — UPGRADED LIQUID ANIMATION + SWIPE */
     .bottom-nav{
       position:fixed;bottom:14px;left:12px;right:12px;z-index:140;height:68px;border-radius:34px;
       display:flex;align-items:center;padding:7px;
@@ -604,20 +604,24 @@
       border:1px solid rgba(var(--accent-rgb),.46);
       box-shadow:0 18px 42px rgba(0,0,0,.84),0 0 22px rgba(var(--accent-rgb),.22),inset 0 1px 0 rgba(255,255,255,.42);
       overflow:hidden;transition:border-color .4s,box-shadow .4s,background .4s;
+      touch-action:pan-y;
     }
     .nav-item{
       position:relative;flex:1;height:100%;z-index:3;display:flex;flex-direction:column;
       align-items:center;justify-content:center;gap:3px;color:rgba(210,235,255,.64);
       font-size:11.5px;font-family:'Syne',sans-serif;font-weight:700;border-radius:26px;
-      cursor:pointer;transition:color .25s;
+      cursor:pointer;transition:color .25s,transform .25s cubic-bezier(.22,1.3,.36,1);
     }
-    .nav-item.active{color:#fff}
-    .nav-item .ic{width:21px;height:21px}
+    .nav-item.active{color:#fff;transform:translateY(-1px)}
+    .nav-item .ic{width:21px;height:21px;transition:transform .3s cubic-bezier(.22,1.4,.36,1)}
+    .nav-item.active .ic{transform:scale(1.1) translateY(-1px)}
     .nav-blob-pos{
       position:absolute;top:6px;bottom:6px;left:7px;width:calc((100% - 14px) / 4);
       z-index:2;pointer-events:none;transform:translateX(0%);
-      transition:transform .42s cubic-bezier(.22,1.28,.36,1);
+      transition:transform .45s cubic-bezier(.22,1.28,.36,1);
+      will-change:transform;
     }
+    .nav-blob-pos.dragging{transition:none}
     .nav-blob-lens{
       position:absolute;inset:0;border-radius:26px;
       background:
@@ -630,11 +634,14 @@
         0 0 26px rgba(var(--accent-rgb),.78),
         0 0 12px var(--accent-1),
         inset 0 2px 5px rgba(255,255,255,.72);
-      transition:background .4s,box-shadow .4s,border-color .4s;
+      transition:background .4s,box-shadow .4s,border-color .4s,transform .35s cubic-bezier(.22,1.3,.36,1);
     }
     .nav-blob-lens::after{
       content:'';position:absolute;top:2px;left:12px;right:12px;height:42%;border-radius:99px;
       background:linear-gradient(180deg,rgba(255,255,255,.58),transparent);
+    }
+    .nav-blob-pos.stretching .nav-blob-lens{
+      transform:scaleX(1.16) scaleY(.92);
     }
   </style>
 </head>
@@ -650,7 +657,6 @@
     <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </div>
 
-  <!-- HEADER -->
   <header class="header">
     <div class="icon-btn tap" onclick="openDrawer()">
       <svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -679,7 +685,6 @@
     </div>
   </header>
 
-  <!-- DRAWER -->
   <div class="overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
   <div class="drawer" id="drawer">
     <h2 id="websites-heading">Websites · 18/18</h2>
@@ -815,7 +820,7 @@
 
     <div class="panel-card">
       <strong>App Version</strong>
-      <span>v8.6 (Only 1080p / 4K Quality + Fixed Save + Search All)</span>
+      <span>v8.7 (Swipe Nav + Liquid Lens Animation)</span>
     </div>
   </div>
 
@@ -922,13 +927,11 @@
     const BG_BASE = 'https://image.tmdb.org/t/p/w1280';
     const NO_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='450'><rect width='100%25' height='100%25' fill='%23172233'/><text x='50%25' y='50%25' fill='%236b8bb0' font-size='18' text-anchor='middle' font-family='sans-serif'>No Image</text></svg>";
 
-    /* ONLY TWO QUALITIES: 1080p & 4K */
     const QUALITIES = ['1080p', '4K'];
     function normalizeQuality(q){
       return String(q||'').toUpperCase() === '4K' ? '4K' : '1080p';
     }
 
-    /* 18 WORKING PROVIDERS */
     const defaultSites = [
       { name:"Source 01", label:"MovieLinkBD", base:"https://jqke4b.movielinkbd.cx", mirrors:["https://movielinkbd.cx"], path:"/search?q=", cat:"bengali", quality:"1080p", manual:false, salt:1 },
       { name:"Source 02", label:"RogMovies", base:"https://rogmovies.beauty", mirrors:["https://rogmovies.beauty"], path:"/?s=", cat:"hindi", quality:"1080p", manual:false, salt:2 },
@@ -1017,6 +1020,8 @@
     let roamingPauseUntil = 0;
     let roamingDir = 1;
     let suppressCardClick = false;
+    let currentView = 'home';
+    const VIEWS = ['home','search','saved','settings'];
 
     const $ = id => document.getElementById(id);
     const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1066,7 +1071,7 @@
       return { id: item.id || 0, title, img:poster, backdrop, rating, year, genre:genres, quality, type: item.first_air_date ? 'Web Series' : 'Movie' };
     }
 
-    /* THEME & GLASS CUSTOMIZATION */
+    /* THEME & GLASS */
     function applyTheme(key){
       const t = ALL_THEMES[key] || MAIN_THEMES.cyan; currentTheme = key;
       const r = document.documentElement.style;
@@ -1190,7 +1195,7 @@
       if(!$('seeall-view').classList.contains('open') && !$('details-view').classList.contains('open')) document.body.classList.remove('locked');
     }
 
-    /* TOP SEARCH BAR */
+    /* TOP SEARCH */
     function toggleTopSearch(){
       const wrap = $('top-search-wrap'), meta = $('src-meta');
       const on = wrap.classList.toggle('active');
@@ -1239,7 +1244,7 @@
       }
     }
 
-    /* DISTINCT PER-PROVIDER FEED SYSTEM */
+    /* ENDPOINTS */
     function getEndpoints(site){
       const u = (p,q='') => `${TMDB_BASE}/${p}?api_key=${TMDB_API_KEY}${q?'&'+q:''}`;
       const today = getTodayStr();
@@ -1370,7 +1375,7 @@
       if(document.visibilityState === 'visible') loadHomeData(activeSite.cat || 'trending', true, true);
     });
 
-    /* AUTO-ROAMING HORIZONTAL ROWS */
+    /* AUTO-ROAMING ROWS */
     function initAutoRoaming(){
       const rows = [$('list-recent'), $('list-movies'), $('list-series')];
       rows.forEach(row => {
@@ -1431,7 +1436,7 @@
       if($('view-saved').classList.contains('active')) loadSaved();
     }
 
-    /* 3D HERO STAGE */
+    /* HERO */
     function renderHeroStage(){
       if(!heroSlides.length) return;
       const s = heroSlides[heroIndex];
@@ -1481,7 +1486,6 @@
       }, 4600);
     }
 
-    /* 3D HERO SWIPE */
     (function initHeroSwipe(){
       const hero = $('hero-section'), stage = $('hero-stage');
       let sx=0, dragging=false, startTime=0;
@@ -1515,7 +1519,7 @@
       if(heroSlides[heroIndex]) openDetails(heroSlides[heroIndex]);
     }
 
-    /* DETAILS SCREEN */
+    /* DETAILS */
     function openDetailsByTitle(title){
       const item = allRenderedItems.find(x => x.title === title) || { title, year:'2024', genre:'Romance', rating:'6.8', quality:normalizeQuality(pickMixedQuality(title, activeSite.name, 1)), img:NO_IMG, type:'Movie' };
       openDetails(item);
@@ -1600,7 +1604,7 @@
       if(saveLabel) saveLabel.innerText = isSaved ? 'Saved' : 'Save';
     }
 
-    /* SAVED LOGIC */
+    /* SAVED */
     function saveMovieObj(title, year, genre, quality, img){
       const q = normalizeQuality(quality);
       const idx = savedMovies.findIndex(m => m.title === title);
@@ -1691,7 +1695,7 @@
       });
     }
 
-    /* GLOBAL DELEGATED CLICK HANDLER */
+    /* GLOBAL CLICK */
     document.addEventListener('click', e => {
       const removeBtn = e.target.closest('[data-remove-title]');
       if(removeBtn){
@@ -1736,7 +1740,7 @@
       }
     });
 
-    /* SEE ALL + FILTERS */
+    /* SEE ALL */
     function openSeeAll(type){
       seeAllBaseType = type; seeAllPage = 1;
       activeFilters = { type:'all', industry:'all', genre:'all', year:'all' };
@@ -1822,7 +1826,7 @@
     }
     function loadMoreSeeAll(){ seeAllPage++; fetchSeeAll(false); }
 
-    /* SEARCH HISTORY */
+    /* HISTORY */
     const NKH_KEY = 'nk_hist2';
     function histLoad(){ try { return JSON.parse(localStorage.getItem(NKH_KEY) || '[]'); } catch(e){ return []; } }
     function histSave(h){ localStorage.setItem(NKH_KEY, JSON.stringify(h)); }
@@ -1930,22 +1934,183 @@
       }
     }
 
-    /* VIEW SWITCHING */
-    function switchView(view, animateBlob=true){
-      ['home','search','saved','settings'].forEach(v => {
+    /* ============================================================
+       VIEW SWITCHING + BOTTOM NAV SWIPE + FLUID LENS ANIMATION
+       ============================================================ */
+    const navState = { dragging:false, startX:0, startY:0, moved:false, lastX:0, dragOffsetPx:0, tabWidth:0, lockDir:null };
+
+    function updateNavVisual(view, animate=true){
+      const idx = Math.max(0, VIEWS.indexOf(view));
+      const blob = $('nav-blob-pos');
+      const nav = $('bottom-nav');
+      if(blob){
+        if(!animate) blob.classList.add('dragging');
+        else blob.classList.remove('dragging');
+        blob.style.transform = `translateX(${idx * 100}%)`;
+        if(!animate) requestAnimationFrame(()=>{ requestAnimationFrame(()=>{ blob.classList.remove('dragging'); }); });
+      }
+      VIEWS.forEach(v => {
+        const navItem = $('nav-' + v);
+        if(navItem) navItem.classList.toggle('active', v === view);
         const el = $('view-' + v);
         if(el) el.classList.toggle('active', v === view);
       });
-      ['home','search','saved','settings'].forEach((v) => {
-        const nav = $('nav-' + v);
-        if(nav) nav.classList.toggle('active', v === view);
-      });
-      const idx = ['home','search','saved','settings'].indexOf(view);
-      const blob = $('nav-blob-pos');
-      if(blob) blob.style.transform = `translateX(${idx * 100}%)`;
+      if(nav && animate){
+        nav.animate(
+          [{ transform:'scale(.985)' }, { transform:'scale(1)' }],
+          { duration:340, easing:'cubic-bezier(.22,1.3,.36,1)' }
+        );
+      }
+    }
+
+    function switchView(view, animateBlob=true){
+      if(!VIEWS.includes(view)) view = 'home';
+      if(view === currentView && animateBlob){
+        updateNavVisual(view, true);
+        return;
+      }
+      currentView = view;
+      updateNavVisual(view, animateBlob);
       if(view === 'saved') loadSaved();
       if(view === 'search' && historyOpen) renderSearchHistory();
       window.scrollTo({ top:0, behavior:'smooth' });
+    }
+
+    function initNavSwipe(){
+      const nav = $('bottom-nav');
+      const blob = $('nav-blob-pos');
+      if(!nav || !blob) return;
+
+      const getTabW = () => (nav.clientWidth - 14) / 4;
+
+      const startDrag = (x, y) => {
+        navState.dragging = true;
+        navState.moved = false;
+        navState.lockDir = null;
+        navState.startX = x;
+        navState.startY = y;
+        navState.lastX = x;
+        navState.dragOffsetPx = 0;
+        navState.tabWidth = getTabW();
+      };
+
+      const moveDrag = (x, y) => {
+        if(!navState.dragging) return;
+        const dx = x - navState.startX;
+        const dy = y - navState.startY;
+
+        if(!navState.lockDir){
+          if(Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+          navState.lockDir = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+        }
+        if(navState.lockDir !== 'x') return;
+
+        navState.moved = true;
+        navState.lastX = x;
+        navState.dragOffsetPx = dx;
+
+        const idx = VIEWS.indexOf(currentView);
+        const tw = navState.tabWidth || getTabW();
+        const rawPx = idx * tw + dx;
+        const maxPx = (VIEWS.length - 1) * tw;
+        /* rubber band at edges */
+        let clamped = rawPx;
+        if(rawPx < 0) clamped = rawPx * 0.28;
+        else if(rawPx > maxPx) clamped = maxPx + (rawPx - maxPx) * 0.28;
+
+        blob.classList.add('dragging');
+        blob.classList.remove('stretching');
+        const velocityStretch = Math.min(Math.abs(dx) / 160, 0.16);
+        blob.style.transform = `translateX(${clamped}px) scaleX(${1 + velocityStretch * 0.6}) scaleY(${1 - velocityStretch * 0.25})`;
+        blob.style.setProperty('--drag-stretch', '1');
+      };
+
+      const endDrag = () => {
+        if(!navState.dragging) return;
+        const dx = navState.dragOffsetPx;
+        const tw = navState.tabWidth || getTabW();
+        const idx = VIEWS.indexOf(currentView);
+        const threshold = Math.min(tw * 0.28, 46);
+
+        navState.dragging = false;
+        blob.classList.remove('dragging');
+        blob.classList.remove('stretching');
+
+        if(Math.abs(dx) > threshold){
+          const dir = dx < 0 ? 1 : -1;
+          let nextIdx = idx + dir;
+          if(nextIdx < 0) nextIdx = 0;
+          if(nextIdx >= VIEWS.length) nextIdx = VIEWS.length - 1;
+          if(nextIdx !== idx){
+            /* stretchy lens burst before snap */
+            blob.classList.add('stretching');
+            setTimeout(()=> blob.classList.remove('stretching'), 220);
+            switchView(VIEWS[nextIdx], true);
+            return;
+          }
+        }
+        /* snap back */
+        updateNavVisual(currentView, true);
+      };
+
+      /* Touch */
+      nav.addEventListener('touchstart', e => {
+        if(e.touches.length !== 1) return;
+        const t = e.touches[0];
+        startDrag(t.clientX, t.clientY);
+      }, { passive:true });
+
+      nav.addEventListener('touchmove', e => {
+        if(!navState.dragging || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        moveDrag(t.clientX, t.clientY);
+        if(navState.lockDir === 'x' && navState.moved){
+          if(e.cancelable) e.preventDefault();
+        }
+      }, { passive:false });
+
+      nav.addEventListener('touchend', e => {
+        if(!navState.dragging) return;
+        const dx = navState.dragOffsetPx;
+        const moved = Math.abs(dx) > 10;
+        endDrag();
+        /* Suppress click if it was a drag */
+        if(moved){
+          window._navSwipeJustHappened = true;
+          setTimeout(()=>{ window._navSwipeJustHappened = false; }, 260);
+        }
+      }, { passive:true });
+
+      nav.addEventListener('touchcancel', () => { endDrag(); }, { passive:true });
+
+      /* Mouse drag (desktop testing) */
+      let mouseDown = false;
+      nav.addEventListener('mousedown', e => {
+        if(e.button !== 0) return;
+        mouseDown = true;
+        startDrag(e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', e => {
+        if(!mouseDown) return;
+        moveDrag(e.clientX, e.clientY);
+      });
+      window.addEventListener('mouseup', e => {
+        if(!mouseDown) return;
+        mouseDown = false;
+        const dx = navState.dragOffsetPx;
+        const moved = Math.abs(dx) > 10;
+        endDrag();
+        if(moved){
+          window._navSwipeJustHappened = true;
+          setTimeout(()=>{ window._navSwipeJustHappened = false; }, 260);
+        }
+      });
+    }
+
+    /* Prevent stray nav clicks right after swipe */
+    function navClickGuard(view){
+      if(window._navSwipeJustHappened) return;
+      switchView(view, true);
     }
 
     /* INIT */
@@ -1963,9 +2128,13 @@
       loadHomeData(activeSite.cat || 'trending', true, false);
       startHomeAutoUpdate();
       initAutoRoaming();
+      initNavSwipe();
       loadSaved();
       renderSearchHistory();
       refreshDomainStatus();
+
+      /* Initial nav visual (no animation) */
+      updateNavVisual('home', false);
     }
 
     window.addEventListener('DOMContentLoaded', initApp);
