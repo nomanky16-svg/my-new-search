@@ -1733,6 +1733,12 @@
         openSiteSearchFor(siteCard.dataset.siteIdx, siteCard.dataset.siteQuery);
         return;
       }
+      const cutHistBtn = e.target.closest('[data-cut-q]');
+      if(cutHistBtn){
+        e.preventDefault(); e.stopPropagation();
+        deleteHistoryItem(cutHistBtn.dataset.cutQ);
+        return;
+      }
       const pinBtn = e.target.closest('[data-pin-q]');
       if(pinBtn){
         e.preventDefault(); e.stopPropagation();
@@ -1861,9 +1867,8 @@
           <div class="history-chip" data-hist-q="${qEsc}">
             <span class="h-q">${qEsc}</span>
             <span class="h-meta">${x.n||1}x</span>
-            <button class="h-btn ${x.p?'on':''}" type="button" data-pin-q="${qEsc}" aria-label="Pin">
-              ${SVG_PIN}
-            </button>
+            <button class="h-btn ${x.p?'on':''}" type="button" data-pin-q="${qEsc}" aria-label="Pin">${SVG_PIN}</button>
+            <button class="h-btn" type="button" data-cut-q="${qEsc}" aria-label="Cut">${SVG_X}</button>
           </div>`;
       }).join('');
     }
@@ -1871,6 +1876,12 @@
       const h = histLoad();
       const i = h.findIndex(x => x.q === q);
       if(i >= 0){ h[i].p = h[i].p ? 0 : 1; histSave(h); renderSearchHistory(); }
+    }
+    function deleteHistoryItem(q){
+      let h = histLoad().filter(x => x.q !== q);
+      histSave(h);
+      renderSearchHistory();
+      showToast('Removed from history');
     }
     function toggleHistory(){
       historyOpen = !historyOpen;
@@ -1894,28 +1905,60 @@
       if(!q){ showToast('Type a movie or series name'); return; }
       saveSearchHistory(q);
       const wrap = $('search-results');
-      wrap.innerHTML = '';
+      const manualList = [];
+      const autoList = [];
       sites.forEach((s, i) => {
-        const isManual = s.manual || !s.path;
-        const badge = escapeHtml((s.label || s.name).slice(0,2).toUpperCase());
-        wrap.insertAdjacentHTML('beforeend', `
-          <div class="search-section-wrap">
-            <div class="search-section-bar ${isManual?'manual':''}">
-              <div class="search-section-title">
-                <span>${escapeHtml(s.name)} · ${escapeHtml(s.label||'')}</span>
-              </div>
-              <span class="search-section-count">${escapeHtml(getCleanDomain(s.base))}</span>
-            </div>
-            <div class="provider-result-card" data-site-idx="${i}" data-site-query="${escapeHtml(q)}">
-              <div class="prov-badge-sq ${isManual?'manual':''}">${badge}</div>
-              <div class="prov-result-info">
-                <strong>${escapeHtml(q)}</strong>
-                <span>${isManual ? 'Manual site — open &amp; paste query' : 'Search on ' + escapeHtml(getCleanDomain(s.base))}</span>
-              </div>
-              <span class="prov-action-pill ${isManual?'manual':''}">Open</span>
-            </div>
-          </div>`);
+        if(s.manual || !s.path) manualList.push({ s, i });
+        else autoList.push({ s, i });
       });
+
+      let html = '';
+
+      if(manualList.length){
+        html += `
+          <div class="search-section-wrap">
+            <div class="search-section-bar manual">
+              <div class="search-section-title">Manual</div>
+              <span class="search-section-count">${manualList.length}</span>
+            </div>`;
+        manualList.forEach(({s, i}) => {
+          const label = escapeHtml(s.label || s.name);
+          html += `
+            <div class="provider-result-card" data-site-idx="${i}" data-site-query="${escapeHtml(q)}">
+              <div class="prov-badge-sq manual">${escapeHtml((s.label||s.name).slice(0,2).toUpperCase())}</div>
+              <div class="prov-result-info">
+                <strong>${label}</strong>
+                <span>Tap to copy "${escapeHtml(q)}"</span>
+              </div>
+              <span class="prov-action-pill manual">Copy</span>
+            </div>`;
+        });
+        html += `</div>`;
+      }
+
+      if(autoList.length){
+        html += `
+          <div class="search-section-wrap">
+            <div class="search-section-bar">
+              <div class="search-section-title">Available</div>
+              <span class="search-section-count">${autoList.length}</span>
+            </div>`;
+        autoList.forEach(({s, i}) => {
+          const label = escapeHtml(s.label || s.name);
+          html += `
+            <div class="provider-result-card" data-site-idx="${i}" data-site-query="${escapeHtml(q)}">
+              <div class="prov-badge-sq">${escapeHtml((s.label||s.name).slice(0,2).toUpperCase())}</div>
+              <div class="prov-result-info">
+                <strong>${label}</strong>
+                <span>${escapeHtml(getCleanDomain(s.base))}</span>
+              </div>
+              <span class="prov-action-pill">Open</span>
+            </div>`;
+        });
+        html += `</div>`;
+      }
+
+      wrap.innerHTML = html;
       showToast(`Searching "${q}" on ${sites.length} sites`);
     }
     function openSiteSearchFor(idx, query){
@@ -1932,7 +1975,7 @@
       }
     }
 
-    /* ===== BOTTOM NAV — SLIDE FIX (vahi purana bug: release par startIndex par wapas aa jata tha) ===== */
+    /* ===== BOTTOM NAV — SLIDE FIX ===== */
     let suppressNavClick = false;
 
     function nkNavSetBlob(index, animate = true){
@@ -1942,7 +1985,7 @@
       const items = nav.querySelectorAll('.nav-item');
       const count = items.length || 4;
       const i = Math.max(0, Math.min(count - 1, index));
-      const step = (nav.clientWidth - 14) / count;   // left:7 + right:7 (CSS ke hisaab se)
+      const step = (nav.clientWidth - 14) / count;
       pos.classList.toggle('dragging', !animate);
       pos.style.transform = `translateX(${i * step}px)`;
       void pos.offsetWidth;
@@ -1971,7 +2014,7 @@
       const PAD = 7;
 
       let dragging = false;
-      let horizontal = null;   // null = decide nahi hua, true = horizontal slide, false = vertical scroll
+      let horizontal = null;
       let moved = false;
       let startX = 0, startY = 0;
       let startIndex = 0;
@@ -2009,7 +2052,6 @@
           if(Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
           horizontal = Math.abs(dx) >= Math.abs(dy);
           if(!horizontal){
-            // vertical scroll — slide abort, active par wapas
             dragging = false;
             pos.classList.remove('dragging', 'stretching');
             nkNavSyncActive(VIEWS[startIndex], true);
@@ -2032,12 +2074,10 @@
         pos.classList.remove('dragging', 'stretching');
 
         if(!moved){
-          // sirf tap tha — item ka apna onclick switchView chalne do
           nkNavSyncActive(VIEWS[startIndex], true);
           return;
         }
 
-        // ✅ FIX: target index blob ki CURRENT position se nikalo, startIndex se nahi
         let target = Math.round(lastPx / step);
         target = Math.max(0, Math.min(COUNT - 1, target));
 
@@ -2064,7 +2104,6 @@
         nkNavSyncActive(VIEWS[startIndex], true);
       }
 
-      /* Touch */
       nav.addEventListener('touchstart', e => {
         if(e.touches.length !== 1) return;
         begin(e.touches[0].clientX, e.touches[0].clientY);
@@ -2078,7 +2117,6 @@
       nav.addEventListener('touchend', () => { end(); }, { passive: true });
       nav.addEventListener('touchcancel', cancel, { passive: true });
 
-      /* Mouse */
       nav.addEventListener('mousedown', e => {
         if(e.button !== 0) return;
         begin(e.clientX, e.clientY);
@@ -2092,12 +2130,10 @@
         window.addEventListener('mouseup', onUp);
       });
 
-      /* Drag ke baad item ka click suppress */
       nav.addEventListener('click', e => {
         if(suppressNavClick){ e.preventDefault(); e.stopPropagation(); }
       }, true);
 
-      /* Resize par indicator sync */
       window.addEventListener('resize', () => {
         const idx = Math.max(0, items.findIndex(el => el.classList.contains('active')));
         measure();
@@ -2105,7 +2141,7 @@
       });
     }
 
-    /* ===== VIEW SWITCH (nav click + swipe dono se yahi call hota hai) ===== */
+    /* ===== VIEW SWITCH ===== */
     function switchView(view, push = true){
       if(!VIEWS.includes(view)) view = 'home';
       currentView = view;
