@@ -1007,7 +1007,14 @@
     const ALL_THEMES = { ...MAIN_THEMES, ...EXTRA_THEMES };
 
     const FILTER_TYPES = [
-      { key:'all', name:'All Types' }, { key:'movies', name:'Movies' }, { key:'series', name:'Web Series' }
+      { key:'all', name:'All Types' },
+      { key:'movies', name:'Movies', media:'movie' },
+      { key:'series', name:'Web Series', media:'tv' },
+      { key:'reality', name:'Reality Shows', media:'tv', genre:10764 },
+      { key:'anime', name:'Anime', media:'tv', genre:16, lang:'ja' },
+      { key:'kids', name:'Kids', media:'tv', genre:10762 },
+      { key:'documentary', name:'Documentaries', media:'movie', genre:99 },
+      { key:'talkshows', name:'Talk Shows', media:'tv', genre:10767 }
     ];
     const FILTER_INDUSTRIES = [
       { key:'all', name:'All Industries', lang:null }, { key:'hi', name:'Bollywood', lang:'hi' }, { key:'en', name:'Hollywood', lang:'en' },
@@ -1815,15 +1822,20 @@
       renderSeeAllFilterChips(); fetchSeeAll(true);
     }
     function buildSeeAllUrl(page){
-      const isTV = activeFilters.type === 'series' || seeAllBaseType === 'series';
+      const typeDef = FILTER_TYPES.find(x => x.key === activeFilters.type) || {};
+      const isTV = (typeDef.media || (seeAllBaseType === 'series' ? 'tv' : 'movie')) === 'tv';
       const params = [`api_key=${TMDB_API_KEY}`, `page=${page}`, 'sort_by=popularity.desc', 'vote_count.gte=10'];
       const g = FILTER_GENRES.find(x => x.key === activeFilters.genre);
+      const genreIds = [];
       if(g && activeFilters.genre !== 'all'){
         const gid = isTV ? g.tv : g.movie;
-        if(gid) params.push(`with_genres=${gid}`);
+        if(gid) genreIds.push(gid);
       }
+      if(typeDef.genre && !genreIds.includes(typeDef.genre)) genreIds.push(typeDef.genre);
+      if(genreIds.length) params.push(`with_genres=${genreIds.join(',')}`);
       const ind = FILTER_INDUSTRIES.find(x => x.key === activeFilters.industry);
-      if(ind && ind.lang) params.push(`with_original_language=${ind.lang}`);
+      const lang = (ind && ind.lang) ? ind.lang : (typeDef.lang || null);
+      if(lang) params.push(`with_original_language=${lang}`);
       const y = activeFilters.year;
       const dateKey = isTV ? 'first_air_date' : 'primary_release_date';
       if(y === '2010s') params.push(`${dateKey}.gte=2010-01-01`, `${dateKey}.lte=2019-12-31`);
