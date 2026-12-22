@@ -233,19 +233,30 @@
     }
     .hero-dot.active{width:28px;background:var(--accent-1);box-shadow:0 0 12px rgba(var(--accent-rgb),.85)}
 
-    /* SECTIONS & AUTO-ROAMING ROWS */
-    .section-header{display:flex;justify-content:space-between;align-items:center;padding:0 16px 12px;margin-top:10px}
-    .section-header h2{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;display:flex;align-items:center;gap:8px}
+    /* SECTIONS — FIXED SINGLE-LINE HEADER (Recent / Movies / Web series) */
+    .section-header{
+      display:flex;justify-content:space-between;align-items:center;gap:8px;
+      padding:0 16px 12px;margin-top:10px;flex-wrap:nowrap;width:100%;
+    }
+    .section-header h2{
+      font-family:'Syne',sans-serif;font-size:18px;font-weight:800;
+      display:flex;align-items:center;gap:7px;flex-wrap:nowrap;white-space:nowrap;
+      min-width:0;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;
+    }
     .auto-chip{
-      display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;
+      display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;
       background:rgba(var(--accent-rgb),.14);border:1px solid rgba(var(--accent-rgb),.36);
-      font-size:9.5px;font-weight:800;color:#9deeff;letter-spacing:.4px;text-transform:uppercase;
-      font-family:'Outfit',sans-serif;
+      font-size:9px;font-weight:800;color:#9deeff;letter-spacing:.4px;text-transform:uppercase;
+      font-family:'Outfit',sans-serif;white-space:nowrap;flex-shrink:0;
     }
     .auto-chip .live-dot{width:5px;height:5px}
-    .live-dot{width:6px;height:6px;border-radius:50%;background:#35e08b;box-shadow:0 0 8px #35e08b;animation:livePulse 1.6s infinite}
+    .live-dot{width:6px;height:6px;border-radius:50%;background:#35e08b;box-shadow:0 0 8px #35e08b;animation:livePulse 1.6s infinite;flex-shrink:0}
     @keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
-    .see-all-btn{background:none;border:0;color:var(--accent-1);font-family:'Syne',sans-serif;font-size:13px;font-weight:800;cursor:pointer;padding:4px 6px}
+    .see-all-btn{
+      background:none;border:0;color:var(--accent-1);font-family:'Syne',sans-serif;
+      font-size:12.5px;font-weight:800;cursor:pointer;padding:4px 4px;
+      white-space:nowrap;flex-shrink:0;margin-left:auto;
+    }
     .scroll-row{
       display:flex;gap:var(--card-gap);overflow-x:auto;padding:0 16px 20px;
       scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
@@ -695,7 +706,7 @@
     </div>
 
     <div class="section-header">
-      <h2>Recent Uploads <span class="auto-chip"><span class="live-dot"></span>Auto</span></h2>
+      <h2>Recent <span class="auto-chip"><span class="live-dot"></span>Auto</span></h2>
       <button class="see-all-btn" onclick="openSeeAll('recent')">See all</button>
     </div>
     <div class="scroll-row" id="list-recent"></div>
@@ -995,7 +1006,6 @@
     let heroSlides = [], heroIndex = 0, heroAutoTimer = null;
     let currentDetail = null;
     let savedMovies = JSON.parse(localStorage.getItem('saved_movies_v2') || '[]');
-    /* Migration: force old saved quality to 1080p/4K only */
     savedMovies = savedMovies.map(m => ({ ...m, quality: normalizeQuality(m.quality) }));
     localStorage.setItem('saved_movies_v2', JSON.stringify(savedMovies));
     let historyOpen = false, currentTheme = 'cyan';
@@ -1026,7 +1036,6 @@
       for(let i=0;i<str.length;i++){ h = ((h << 5) - h) + str.charCodeAt(i); h |= 0; }
       return Math.abs(h);
     }
-    /* Quality is now ONLY 1080p or 4K (no 480p / 720p anywhere) */
     function pickMixedQuality(title, siteName='', seedId=0){
       const h = hashStr(`${title}|${siteName}|${seedId}`);
       return (h % 2 === 0) ? '1080p' : '4K';
@@ -1537,7 +1546,6 @@
       document.querySelectorAll('#det-quality-pills .q-pill').forEach(b => {
         b.classList.toggle('active', b.dataset.q === quality);
       });
-      /* Sync Save button state properly */
       const isSaved = savedMovies.some(m => m.title === currentDetail.title);
       const saveBtn = $('det-save-btn');
       if(saveBtn) saveBtn.classList.toggle('active', isSaved);
@@ -1622,7 +1630,6 @@
       showToast(`Removed "${title}"`);
     }
     function refreshSavedUI(){
-      /* Re-render visible cards/rows so save icons stay in sync */
       const key = `${activeSite.name}_${activeSite.cat || 'default'}`;
       if(homeCache[key]) renderHomeUI(...homeCache[key].d, true);
       if($('view-saved').classList.contains('active')) loadSaved();
@@ -1864,7 +1871,7 @@
     function deleteHist(q){ histSave(histLoad().filter(x => x.q !== q)); renderSearchHistory(); }
     function clearSearchHistory(){ histSave(histLoad().filter(x => x.p)); renderSearchHistory(); showToast('History cleared'); }
 
-    /* SEARCH ALL: AVAILABLE + MANUAL */
+    /* SEARCH ALL */
     function executeSearchAllSites(){
       const q = $('search-input').value.trim();
       if(!q){ showToast('Movie ya series ka naam likhein'); return; }
@@ -1929,7 +1936,7 @@
         const el = $('view-' + v);
         if(el) el.classList.toggle('active', v === view);
       });
-      ['home','search','saved','settings'].forEach((v, i) => {
+      ['home','search','saved','settings'].forEach((v) => {
         const nav = $('nav-' + v);
         if(nav) nav.classList.toggle('active', v === view);
       });
@@ -1943,7 +1950,6 @@
 
     /* INIT */
     function initApp(){
-      /* restore saved site */
       const storedIdx = parseInt(localStorage.getItem('site_idx') || '0', 10);
       if(sites[storedIdx]) activeSite = sites[storedIdx];
 
@@ -1951,25 +1957,14 @@
       $('header-domain').innerText = getCleanDomain(activeSite.base);
       $('setting-active-feed').innerText = `${activeSite.name} (${activeSite.label})`;
 
-      /* theme + glass */
       applyTheme(localStorage.getItem('nk_theme') || 'cyan');
       applyGlassSettings();
-
-      /* render provider list */
       renderProviders();
-
-      /* load home */
       loadHomeData(activeSite.cat || 'trending', true, false);
       startHomeAutoUpdate();
       initAutoRoaming();
-
-      /* saved */
       loadSaved();
-
-      /* history */
       renderSearchHistory();
-
-      /* domain health check (non-blocking) */
       refreshDomainStatus();
     }
 
