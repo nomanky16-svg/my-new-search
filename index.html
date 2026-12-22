@@ -318,6 +318,17 @@
       color:#fff;cursor:pointer;backdrop-filter:blur(16px);
     }
     .det-head h2{font-family:'Syne',sans-serif;font-size:18px;font-weight:800}
+    .det-poster-wrap{display:flex;justify-content:center;padding:6px 16px 12px}
+    .det-poster{
+      position:relative;width:min(62vw,240px);aspect-ratio:2/3;border-radius:20px;overflow:hidden;
+      border:1.2px solid rgba(var(--accent-rgb),.3);background:linear-gradient(155deg,#1e3a5f,#0d1b2e);
+      box-shadow:0 12px 30px rgba(0,0,0,.5),var(--nk-spec);
+    }
+    .det-poster img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}
+    .det-poster .det-poster-init{
+      position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+      font-family:'Syne',sans-serif;font-size:52px;font-weight:800;color:rgba(255,255,255,.35);z-index:0;
+    }
     .det-strip{display:flex;gap:14px;overflow-x:auto;padding:8px 16px 14px}
     .det-mini{flex:0 0 200px;cursor:pointer}
     .det-mini-card{
@@ -894,6 +905,12 @@
         <svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
       </div>
       <h2>Details</h2>
+    </div>
+    <div class="det-poster-wrap" id="det-poster-wrap">
+      <div class="det-poster" id="det-poster">
+        <div class="det-poster-init" id="det-poster-init"></div>
+        <img id="det-poster-img" src="" alt="">
+      </div>
     </div>
     <div class="det-strip" id="det-strip"></div>
     <div class="det-body">
@@ -1582,6 +1599,15 @@
             <div class="card-sub">1 din pehle upload</div>
           </div>`;
       }).join('');
+
+      const posterBox = $('det-poster'), posterImg = $('det-poster-img'), posterInit = $('det-poster-init');
+      if(posterBox) posterBox.style.background = gradForTitle(currentDetail.title);
+      if(posterInit) posterInit.innerText = getInitials(currentDetail.title);
+      if(posterImg){
+        posterImg.alt = currentDetail.title;
+        posterImg.onerror = function(){ this.onerror = null; this.src = NO_IMG; };
+        posterImg.src = currentDetail.img || NO_IMG;
+      }
 
       $('det-title').innerText = currentDetail.title;
       $('det-meta').innerHTML = `${currentDetail.year} · ${currentDetail.genre} · ${SVG_STAR} ${currentDetail.rating||'6.8'} · ${currentDetail.type||'Movie'} · ${srcName}`;
