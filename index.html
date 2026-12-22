@@ -10,12 +10,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta name="theme-color" content="#030812">
+  <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root{
-      --bg:#; --panel:#081628; --text:#ffffff; --muted:#8ea4c0;
+      --bg:#030812; --panel:#081628; --text:#ffffff; --muted:#8ea4c0;
       --accent-1:#00c6ff; --accent-2:#0072ff; --accent-rgb:0,198,255;
       --blob-1:#0066ff; --blob-2:#00d2ff; --blob-3:#7a00ff;
       --orange-1:#ff7b00; --orange-2:#ff2e4c;
@@ -24,8 +25,9 @@
       --nk-spec:inset 0 1px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(255,255,255,.08);
       --card-w:142px; --card-gap:14px;
     }
+    html{color-scheme:dark;background:#030812}
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:'Outfit',sans-serif;user-select:none;-webkit-user-select:none}
-    body{background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:112px;overflow-x:hidden}
+    body{background:#030812;background:var(--bg,#030812);color:var(--text);min-height:100vh;padding-bottom:112px;overflow-x:hidden}
     body.locked{overflow:hidden}
     ::-webkit-scrollbar{display:none}
 
@@ -134,7 +136,7 @@
       background:
         radial-gradient(circle at 50% 36%,rgba(var(--accent-rgb),.38),transparent 56%),
         radial-gradient(circle at 15% 78%,rgba(122,0,255,.24),transparent 54%),
-        linear-gradient(180deg,rgba(3,8,18,.18) 0%,rgba(3,8,18,.76) 84%,var(--bg) 100%);
+        linear-gradient(180deg,rgba(3,8,18,.18) 0%,rgba(3,8,18,.76) 84%,#030812 100%);
     }
     .hero-stage{
       position:relative;width:100%;max-width:380px;height:292px;
@@ -393,10 +395,12 @@
 
     /* SEE ALL + FILTERS */
     .seeall-view{
-      position:fixed;inset:0;z-index:180;background:var(--bg);display:flex;flex-direction:column;
+      position:fixed;inset:0;z-index:180;background:#030812;background:var(--bg,#030812);display:flex;flex-direction:column;
       transform:translateY(100%);transition:transform .36s cubic-bezier(.22,1,.36,1);pointer-events:none;
+      isolation:isolate;
     }
     .seeall-view.open{transform:translateY(0);pointer-events:all}
+    .seeall-view.open.settled{transform:none}
     .seeall-header{display:flex;align-items:center;gap:12px;padding:14px 16px 8px;flex-shrink:0}
     .seeall-back{
       width:44px;height:44px;border-radius:15px;background:rgba(255,255,255,.08);
@@ -1800,10 +1804,17 @@
       $('seeall-sub').innerText = `${activeSite.name} · ${activeSite.label}`;
       $('seeall-filter-shutter').classList.remove('open');
       renderSeeAllFilterChips();
-      $('seeall-view').classList.add('open'); document.body.classList.add('locked');
+      const seeallEl = $('seeall-view');
+      seeallEl.classList.remove('settled');
+      seeallEl.classList.add('open'); document.body.classList.add('locked');
+      seeallEl.addEventListener('transitionend', function onSeeallEnd(ev){
+        if(ev.target !== seeallEl || ev.propertyName !== 'transform') return;
+        if(seeallEl.classList.contains('open')) seeallEl.classList.add('settled');
+      });
       fetchSeeAll(true);
     }
     function closeSeeAll(){
+      $('seeall-view').classList.remove('settled');
       $('seeall-view').classList.remove('open');
       if(!$('drawer').classList.contains('open') && !$('details-view').classList.contains('open')) document.body.classList.remove('locked');
     }
