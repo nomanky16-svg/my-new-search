@@ -976,7 +976,7 @@
       { name:"Source 14", label:"CinemaOS", base:"https://cinemaos.me", mirrors:["https://cinemaos.me"], path:"/search?q=", cat:"crime", quality:"4K", manual:false, salt:14 },
       { name:"Source 15", label:"SonixHub", base:"https://sonixhub.net", mirrors:["https://sonixhub.net"], path:"/search?q=", cat:"drama", quality:"1080p", manual:false, salt:15 },
       { name:"Source 16", label:"Yoflix", base:"https://yupflix.org", mirrors:["https://yupflix.org"], path:"/search?q=", cat:"anime", quality:"1080p", manual:false, salt:16 },
-      { name:"Source 17", label:"Movy", base:"https://www.movy.sx", mirrors:["https://www.movy.sx"], path:"", cat:"top", quality:"4K", manual:true, salt:17 },
+      { name:"Source 17", label:"Movy", base:"https://www.movy.sc", mirrors:["https://www.movy.sc"], path:"", cat:"top", quality:"4K", manual:false, tmdb:true, salt:17 },
       { name:"Source 18", label:"Cinejoy", base:"https://cinejoy.pk", mirrors:["https://cinejoy.pk"], path:"/search?q=", cat:"romance", quality:"1080p", manual:false, salt:18 }
     ];
 
@@ -1242,8 +1242,44 @@
       $('top-search-clear').style.display = 'none';
       $('top-search-input').focus();
     }
+    /* MOVY — TMDB ID se direct movie/tv page */
+    function getMovyBase(){
+      const m = sites.find(x => x.tmdb);
+      return ((m && m.base) || 'https://www.movy.sc').replace(/\/+$/,'');
+    }
+    function movyDetailUrl(item){
+      const id = Number(item && item.id);
+      if(!id) return getMovyBase() + '/';
+      return getMovyBase() + '/' + (item.type === 'Web Series' ? 'tv' : 'movie') + '/' + id;
+    }
+    async function openMovyByTitle(q, win){
+      q = String(q || '').trim();
+      const base = getMovyBase();
+      if(!q){ showToast('Type a movie or series name'); if(win) win.close(); return; }
+      if(!win) win = window.open(base, '_blank');
+      if(win){ try { win.opener = null; } catch(e){} }
+      let picked = null;
+      try {
+        const r = await fetch(`${TMDB_BASE}/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(q)}`);
+        const d = await r.json();
+        const list = (d.results || []).filter(x => (x.media_type === 'movie' || x.media_type === 'tv') && x.id);
+        const ql = q.toLowerCase();
+        picked = list.find(x => String(x.title || x.name || '').toLowerCase() === ql) || list[0] || null;
+      } catch(e){}
+      if(picked){
+        const target = `${base}/${picked.media_type === 'tv' ? 'tv' : 'movie'}/${picked.id}`;
+        if(win && !win.closed) win.location.replace(target);
+        else window.open(target, '_blank', 'noopener,noreferrer');
+        showToast(`Opening ${picked.title || picked.name} on Movy`);
+      } else {
+        copyText(q);
+        if(!win || win.closed) window.open(base, '_blank', 'noopener,noreferrer');
+        showToast('Not found — movie name copied for Movy');
+      }
+    }
     function buildSearchUrl(site, query){
       const base = site.base.replace(/\/+$/,'');
+      if(site.tmdb) return base + '/';
       if(site.manual || !site.path || !site.path.trim()) return base + '/';
       const isHash = site.path.includes('#');
       let q;
@@ -1261,7 +1297,11 @@
       const q = $('top-search-input').value.trim();
       if(!q) return;
       saveSearchHistory(q);
-      if(activeSite.manual || !activeSite.path){
+      if(activeSite.tmdb){
+        const win = window.open(activeSite.base, '_blank');
+        if(win){ try { win.opener = null; } catch(e){} }
+        openMovyByTitle(q, win);
+      } else if(activeSite.manual || !activeSite.path){
         copyText(q);
         window.open(activeSite.base, '_blank', 'noopener,noreferrer');
         showToast(`Copied "${q}" — paste on ${activeSite.label||activeSite.name}`);
@@ -1599,6 +1639,17 @@
     function openWatchLink(){
       if(!currentDetail) return;
       const title = currentDetail.title;
+      if(activeSite.tmdb){
+        if(Number(currentDetail.id)){
+          window.open(movyDetailUrl(currentDetail), '_blank', 'noopener,noreferrer');
+          showToast(`Opening on ${activeSite.label||activeSite.name}...`);
+        } else {
+          const win = window.open(activeSite.base, '_blank');
+          if(win){ try { win.opener = null; } catch(e){} }
+          openMovyByTitle(title, win);
+        }
+        return;
+      }
       if(activeSite.manual || !activeSite.path){
         navigator.clipboard?.writeText(title).catch(()=>{});
         window.open(activeSite.base, '_blank', 'noopener,noreferrer');
@@ -1611,7 +1662,7 @@
     function openBrowserDirect(){ openWatchLink(); }
     function shareDetail(){
       if(!currentDetail) return;
-      const url = activeSite.manual ? activeSite.base : buildSearchUrl(activeSite, currentDetail.title);
+      const url = activeSite.tmdb ? movyDetailUrl(currentDetail) : (activeSite.manual ? activeSite.base : buildSearchUrl(activeSite, currentDetail.title));
       if(navigator.share) navigator.share({ title: currentDetail.title, text:`Watch "${currentDetail.title}"`, url }).catch(()=>{});
       else { navigator.clipboard?.writeText(url); showToast('Link copied!'); }
     }
@@ -1927,6 +1978,7 @@
     let searchActive = false;
     let lastSearchQuery = '';
     function getSiteCategory(site){
+      if(site.tmdb) return 'available';
       return (site.manual || !site.path) ? 'manual' : 'available';
     }
     function getSiteBuckets(){
@@ -2031,7 +2083,7 @@
       const shown = (searchTab === 'all') ? ['available','manual'] : [searchTab];
       let html = '';
       shown.forEach(key => { html += buildSearchSectionHtml(key, buckets[key], q); });
-      if(!html) html = `<div class="search-empty">No sites found</div>`;
+      if(!html) html = `<div class="search-empty">${searchTab === 'manual' ? 'No manual sites right now' : 'No sites found'}</div>`;
       wrap.innerHTML = html;
       updateSearchTabs();
     }
@@ -2052,6 +2104,13 @@
       const s = sites[Number(idx)];
       if(!s) return;
       const q = String(query || '').trim();
+      if(s.tmdb){
+        if(!q){ showToast('Type a movie name first'); return; }
+        const win = window.open(s.base, '_blank');
+        if(win){ try { win.opener = null; } catch(e){} }
+        openMovyByTitle(q, win);
+        return;
+      }
       if(s.manual || !s.path){
         if(!q){ showToast('Type a movie name first'); return; }
         copyText(q);
