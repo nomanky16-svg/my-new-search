@@ -228,24 +228,18 @@
       animation:liquidShine 3.2s infinite;
     }
     @keyframes liquidShine{to{left:140%}}
-    /* SLIDE FIX: har dot ka apna fixed slot (28px) — row kabhi khisakti nahi, pill usi slot par exactly slide karti hai */
-    .hero-dots{position:relative;display:flex;align-items:center;margin-top:15px}
+    /* SLIDE FIX: har dot ka apna fixed slot (28px), active dot ka core khud pill ban jata hai — koi position math nahi, isliye kabhi do ke beech nahi ruk sakta */
+    .hero-dots{display:flex;align-items:center;margin-top:15px}
     .hero-dot{
-      position:relative;width:28px;height:7px;display:flex;align-items:center;justify-content:center;
+      width:28px;height:7px;display:flex;align-items:center;justify-content:center;
       background:none;cursor:pointer;
     }
     .hero-dot::before{
       content:'';display:block;width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.32);
-      transition:background .24s ease;
+      transition:width .3s cubic-bezier(.22,1,.36,1),background .24s ease,box-shadow .24s ease;
     }
-    .hero-dot.active::before{background:rgba(255,255,255,0)}
-    .hero-dot-pill{
-      position:absolute;left:0;top:50%;width:28px;height:7px;border-radius:99px;
-      background:var(--accent-1);box-shadow:0 0 12px rgba(var(--accent-rgb),.85);
-      transform:translate3d(0,-50%,0);pointer-events:none;will-change:transform;
-      transition:transform .4s cubic-bezier(.22,1,.36,1);
-    }
-    @media (prefers-reduced-motion:reduce){ .hero-dot-pill{transition:none} }
+    .hero-dot.active::before{width:28px;background:var(--accent-1);box-shadow:0 0 12px rgba(var(--accent-rgb),.85)}
+    @media (prefers-reduced-motion:reduce){ .hero-dot::before{transition:none} }
 
     /* SECTIONS — FIXED SINGLE-LINE HEADER */
     .section-header{
@@ -1543,32 +1537,17 @@
       updateHeroDots();
     }
 
-    /* dots: slots ek baar banti hain; pill ka slot uniform hai, isliye position = index x slotWidth (koi measurement nahi) */
+    /* dots: slots ek baar banti hain, phir sirf active class — pill CSS se banti hai, koi measurement/position math nahi */
     function updateHeroDots(){
       const wrap = $('hero-dots');
       if(!wrap) return;
       const total = heroSlides.length;
       if(wrap.dataset.count !== String(total)){
         wrap.dataset.count = String(total);
-        wrap.innerHTML = heroSlides.map((_, i) => `<span class="hero-dot" data-dot-idx="${i}"></span>`).join('')
-          + '<span class="hero-dot-pill"></span>';
+        wrap.innerHTML = heroSlides.map((_, i) => `<span class="hero-dot" data-dot-idx="${i}"></span>`).join('');
       }
       const dots = wrap.querySelectorAll('.hero-dot');
       dots.forEach((el, i) => el.classList.toggle('active', i === heroIndex));
-      const pill = wrap.querySelector('.hero-dot-pill');
-      if(!pill || !dots.length) return;
-      const slot = dots.length > 1 ? (dots[1].offsetLeft - dots[0].offsetLeft) : 0;
-      const step = slot > 0 ? slot : 28;
-      const x = Math.max(0, Math.min(dots.length - 1, heroIndex)) * step;
-      if(pill.dataset.ready === '1'){
-        pill.style.transform = `translate3d(${x}px,-50%,0)`;
-      } else {
-        pill.style.transition = 'none';
-        pill.style.transform = `translate3d(${x}px,-50%,0)`;
-        void pill.offsetWidth;
-        pill.style.transition = '';
-        pill.dataset.ready = '1';
-      }
     }
 
     /* row ko sirf tab dobara banao jab content actually badla ho — 30s refresh par flicker/hang nahi */
