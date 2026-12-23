@@ -228,21 +228,22 @@
       animation:liquidShine 3.2s infinite;
     }
     @keyframes liquidShine{to{left:140%}}
-    /* SLIDE FIX: fixed-size dot slots + one sliding pill that lands exactly on a dot */
-    .hero-dots{
-      position:relative;display:flex;align-items:center;gap:13px;
-      padding:0 10.5px;margin-top:15px;
-    }
+    /* SLIDE FIX: har dot ka apna fixed slot (28px) — row kabhi khisakti nahi, pill usi slot par exactly slide karti hai */
+    .hero-dots{position:relative;display:flex;align-items:center;margin-top:15px}
     .hero-dot{
-      width:7px;height:7px;flex:0 0 7px;border-radius:99px;background:rgba(255,255,255,.32);
-      transition:background .28s ease,box-shadow .28s ease;cursor:pointer;
+      position:relative;width:28px;height:7px;display:flex;align-items:center;justify-content:center;
+      background:none;cursor:pointer;
     }
-    .hero-dot.active{background:rgba(255,255,255,.55)}
+    .hero-dot::before{
+      content:'';display:block;width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.32);
+      transition:background .24s ease;
+    }
+    .hero-dot.active::before{background:rgba(255,255,255,0)}
     .hero-dot-pill{
-      position:absolute;left:0;top:50%;width:28px;height:7px;margin-top:-3.5px;
-      border-radius:99px;background:var(--accent-1);box-shadow:0 0 12px rgba(var(--accent-rgb),.85);
-      transform:translate3d(0,0,0);pointer-events:none;
-      transition:transform .38s cubic-bezier(.22,1,.36,1);
+      position:absolute;left:0;top:50%;width:28px;height:7px;border-radius:99px;
+      background:var(--accent-1);box-shadow:0 0 12px rgba(var(--accent-rgb),.85);
+      transform:translate3d(0,-50%,0);pointer-events:none;will-change:transform;
+      transition:transform .4s cubic-bezier(.22,1,.36,1);
     }
     @media (prefers-reduced-motion:reduce){ .hero-dot-pill{transition:none} }
 
@@ -1484,13 +1485,26 @@
         renderHeroStage();
       }
       startHeroAuto();
-      $('list-recent').innerHTML = recent.map(buildCardHTML).join('');
-      $('list-movies').innerHTML = movies.map(buildCardHTML).join('');
-      $('list-series').innerHTML = series.map(buildCardHTML).join('');
+      renderRowOnce('list-recent', recent);
+      renderRowOnce('list-movies', movies);
+      renderRowOnce('list-series', series);
       if($('view-saved').classList.contains('active')) loadSaved();
     }
 
-    /* HERO */
+    /* HERO FIX: stage ek hi baar banti hai, uske baad sirf classes badalti hain (koi image reload / reflow nahi) */
+    function heroDiff(i){
+      let diff = i - heroIndex;
+      if(diff > Math.floor(heroSlides.length / 2)) diff -= heroSlides.length;
+      if(diff < -Math.floor(heroSlides.length / 2)) diff += heroSlides.length;
+      let cls = 'hidden';
+      if(diff === 0) cls = 'center';
+      else if(diff === -1) cls = 'left';
+      else if(diff === 1) cls = 'right';
+      else if(diff === -2) cls = 'far-left';
+      else if(diff === 2) cls = 'far-right';
+      return { diff, cls };
+    }
+
     function renderHeroStage(){
       if(!heroSlides.length) return;
       const s = heroSlides[heroIndex];
@@ -1501,56 +1515,70 @@
       $('hero-quality-pill').innerText = quality;
 
       const stage = $('hero-stage');
-      stage.innerHTML = heroSlides.map((m, i) => {
-        let diff = i - heroIndex;
-        if(diff > Math.floor(heroSlides.length / 2)) diff -= heroSlides.length;
-        if(diff < -Math.floor(heroSlides.length / 2)) diff += heroSlides.length;
-        let cls = 'hidden';
-        if(diff === 0) cls = 'center';
-        else if(diff === -1) cls = 'left';
-        else if(diff === 1) cls = 'right';
-        else if(diff === -2) cls = 'far-left';
-        else if(diff === 2) cls = 'far-right';
-        const q = normalizeQuality(m.quality);
-        return `
+      const signature = heroSlides.map(m => [m.title, m.img||'', normalizeQuality(m.quality), m.rating||''].join('|')).join('~');
+      if(stage.dataset.signature !== signature){
+        stage.dataset.signature = signature;
+        stage.innerHTML = heroSlides.map((m, i) => {
+          const { diff, cls } = heroDiff(i);
+          const q = normalizeQuality(m.quality);
+          return `
           <div class="hero-slide-card ${cls}" data-hero-idx="${i}" data-hero-diff="${diff}" style="background:${gradForTitle(m.title)}">
             <img src="${m.img || NO_IMG}" alt="" onerror="this.src='${NO_IMG}'">
             <div class="hero-initials">${getInitials(m.title)}</div>
             <span class="quality-badge">${q}</span>
             <span class="hero-rating-chip">${SVG_STAR} ${m.rating}</span>
           </div>`;
-      }).join('');
-
+        }).join('');
+      } else {
+        stage.querySelectorAll('.hero-slide-card').forEach((card, i) => {
+          const { diff, cls } = heroDiff(i);
+          card.classList.remove('hidden','center','left','right','far-left','far-right');
+          card.classList.add(cls);
+          card.dataset.heroDiff = diff;
+          card.style.transform = '';
+          card.style.opacity = '';
+          card.style.filter = '';
+        });
+      }
       updateHeroDots();
     }
 
-    /* SLIDE FIX: the pill is placed from the real dot offsets, so it always settles on a dot centre */
+    /* dots: slots ek baar banti hain; pill ka slot uniform hai, isliye position = index x slotWidth (koi measurement nahi) */
     function updateHeroDots(){
       const wrap = $('hero-dots');
       if(!wrap) return;
       const total = heroSlides.length;
-      if(wrap.dataset.slotCount !== String(total)){
-        wrap.dataset.slotCount = String(total);
+      if(wrap.dataset.count !== String(total)){
+        wrap.dataset.count = String(total);
         wrap.innerHTML = heroSlides.map((_, i) => `<span class="hero-dot" data-dot-idx="${i}"></span>`).join('')
           + '<span class="hero-dot-pill"></span>';
       }
-      const dots = Array.from(wrap.querySelectorAll('.hero-dot'));
+      const dots = wrap.querySelectorAll('.hero-dot');
       dots.forEach((el, i) => el.classList.toggle('active', i === heroIndex));
       const pill = wrap.querySelector('.hero-dot-pill');
-      const activeDot = dots[heroIndex];
-      if(!pill || !activeDot) return;
-      const wrapRect = wrap.getBoundingClientRect();
-      const dotRect = activeDot.getBoundingClientRect();
-      const x = (dotRect.left - wrapRect.left) + (dotRect.width - pill.offsetWidth) / 2;
-      if(pill.dataset.placed === '1'){
-        pill.style.transform = `translate3d(${x}px,0,0)`;
+      if(!pill || !dots.length) return;
+      const slot = dots.length > 1 ? (dots[1].offsetLeft - dots[0].offsetLeft) : 0;
+      const step = slot > 0 ? slot : 28;
+      const x = Math.max(0, Math.min(dots.length - 1, heroIndex)) * step;
+      if(pill.dataset.ready === '1'){
+        pill.style.transform = `translate3d(${x}px,-50%,0)`;
       } else {
         pill.style.transition = 'none';
-        pill.style.transform = `translate3d(${x}px,0,0)`;
+        pill.style.transform = `translate3d(${x}px,-50%,0)`;
         void pill.offsetWidth;
         pill.style.transition = '';
-        pill.dataset.placed = '1';
+        pill.dataset.ready = '1';
       }
+    }
+
+    /* row ko sirf tab dobara banao jab content actually badla ho — 30s refresh par flicker/hang nahi */
+    function renderRowOnce(id, items){
+      const el = $(id);
+      if(!el) return;
+      const sig = items.map(x => x.title + '|' + (x.img||'')).join('~');
+      if(el.dataset.sig === sig) return;
+      el.dataset.sig = sig;
+      el.innerHTML = items.map(buildCardHTML).join('');
     }
 
     function goHeroSlide(i){
@@ -1571,11 +1599,18 @@
 
     (function initHeroSwipe(){
       const hero = $('hero-section'), stage = $('hero-stage');
-      let sx=0, dragging=false, startTime=0;
-      const onStart = x => { sx=x; dragging=true; startTime=Date.now(); };
-      const onMove = x => {
+      let sx=0, sy=0, dragging=false, startTime=0, axis=null;
+      const onStart = (x,y) => { sx=x; sy=y; dragging=true; axis=null; startTime=Date.now(); };
+      const onMove = (x,y) => {
         if(!dragging) return;
-        const dx = x - sx;
+        const dx = x - sx, dy = (y || sy) - sy;
+        /* axis lock: page scroll (vertical) hero ko hilata nahi — sirf horizontal swipe poster move karta hai */
+        if(axis === null){
+          if(Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+          axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+          if(axis === 'y'){ dragging = false; renderHeroStage(); return; }
+        }
+        if(axis !== 'x') return;
         const center = stage.querySelector('.hero-slide-card.center');
         if(center) center.style.transform = `translateX(${dx * 0.42}px) rotateY(${-dx * 0.09}deg) scale(${1 - Math.min(Math.abs(dx)/2200,0.03)})`;
       };
@@ -1584,17 +1619,18 @@
         dragging=false;
         const dx = x - sx;
         const dt = Date.now() - startTime;
+        if(axis !== 'x'){ renderHeroStage(); return; }
         if(Math.abs(dx) > 42 && dt < 650){
           goHeroSlide(heroIndex + (dx < 0 ? 1 : -1));
         } else {
           renderHeroStage();
         }
       };
-      hero.addEventListener('touchstart', e => { if(e.touches.length===1) onStart(e.touches[0].clientX); }, { passive:true });
-      hero.addEventListener('touchmove', e => { if(dragging && e.touches.length===1) onMove(e.touches[0].clientX); }, { passive:true });
+      hero.addEventListener('touchstart', e => { if(e.touches.length===1) onStart(e.touches[0].clientX, e.touches[0].clientY); }, { passive:true });
+      hero.addEventListener('touchmove', e => { if(dragging && e.touches.length===1) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive:true });
       hero.addEventListener('touchend', e => { if(dragging && e.changedTouches.length) onEnd(e.changedTouches[0].clientX); }, { passive:true });
-      hero.addEventListener('mousedown', e => onStart(e.clientX));
-      window.addEventListener('mousemove', e => { if(dragging) onMove(e.clientX); });
+      hero.addEventListener('mousedown', e => onStart(e.clientX, e.clientY));
+      window.addEventListener('mousemove', e => { if(dragging) onMove(e.clientX, e.clientY); });
       window.addEventListener('mouseup', e => { if(dragging) onEnd(e.clientX); });
     })();
 
