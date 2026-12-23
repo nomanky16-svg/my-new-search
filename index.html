@@ -33,11 +33,18 @@
 
     /* LIQUID GLASS BACKGROUND */
     .liquid-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(circle at 50% 0%,#0b2040 0%,#040b16 55%,#030812 100%)}
-    .blob{position:absolute;border-radius:50%;filter:blur(86px);opacity:var(--liquid-glow);animation:liquidMove 13s infinite alternate ease-in-out;will-change:transform;transition:background .5s ease}
-    .blob-1{width:340px;height:340px;background:var(--blob-1);top:-10%;left:-12%}
-    .blob-2{width:300px;height:300px;background:var(--blob-2);bottom:16%;right:-12%;animation-delay:2s}
-    .blob-3{width:250px;height:250px;background:var(--blob-3);top:42%;left:26%;opacity:.28;animation-delay:4s}
-    @keyframes liquidMove{0%{transform:translate(0,0) scale(1)}100%{transform:translate(52px,60px) scale(1.26)}}
+    /* PERF: pehle 3 bade divs par blur(86px) + animation tha — poora page ~18fps par chalta tha.
+       Ab wahi glow static radial-gradient se banti hai (koi filter nahi, koi repaint nahi). */
+    .liquid-bg::before{
+      content:'';position:absolute;inset:-12%;pointer-events:none;
+      opacity:var(--liquid-glow);
+      background:
+        radial-gradient(circle at 8% 6%, var(--blob-1) 0%, transparent 42%),
+        radial-gradient(circle at 92% 66%, var(--blob-2) 0%, transparent 40%),
+        radial-gradient(circle at 42% 44%, var(--blob-3) 0%, transparent 32%);
+      transition:opacity .5s ease;
+    }
+    .blob{display:none}
 
     .glass{
       background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
@@ -101,7 +108,7 @@
       flex:1 1 0%;min-width:0;width:100%;display:flex;align-items:center;gap:6px;
       height:44px;padding:0 6px 0 10px;border-radius:15px;
       background:rgba(18,24,38,.9);border:1px solid rgba(var(--accent-rgb),.36);
-      backdrop-filter:blur(18px);box-shadow:var(--nk-spec);overflow:hidden;
+      backdrop-filter:blur(10px);box-shadow:var(--nk-spec);overflow:hidden;
     }
     .top-search-box input{
       flex:1 1 0%;width:0;min-width:0;background:none;border:0;outline:0;color:#fff;
@@ -128,8 +135,8 @@
     }
     .hero-backdrop{
       position:absolute;inset:0;z-index:-3;
-      background-size:cover;background-position:center;filter:blur(36px) saturate(1.75) brightness(.45);
-      transform:scale(1.24);opacity:.85;transition:background-image .55s ease;
+      background-size:cover;background-position:center;filter:blur(16px) saturate(1.7) brightness(.45);
+      transform:scale(1.24);opacity:.85;
     }
     .hero-glow{
       position:absolute;inset:0;z-index:-2;
@@ -152,8 +159,8 @@
         0 0 40px rgba(var(--accent-rgb),.32),
         inset 0 1px 0 rgba(255,255,255,.52);
       background:linear-gradient(155deg,#1e3a5f,#0d1b2e);
-      transition:transform .44s cubic-bezier(.22,1.18,.36,1),opacity .38s ease,filter .38s ease,box-shadow .38s ease;
-      will-change:transform,opacity;
+      transition:transform .44s cubic-bezier(.22,.9,.3,1),opacity .38s ease,filter .38s ease,box-shadow .38s ease;
+      backface-visibility:hidden;
     }
     .hero-slide-card::after{
       content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
@@ -223,23 +230,21 @@
       position:relative;overflow:hidden;z-index:5;
     }
     .btn-watch::after{
-      content:'';position:absolute;top:0;left:-60%;width:45%;height:100%;
+      content:'';position:absolute;top:0;left:0;width:45%;height:100%;
       background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);
-      animation:liquidShine 3.2s infinite;
+      transform:translateX(-160%);will-change:transform;
+      animation:liquidShine 3.2s linear infinite;
     }
-    @keyframes liquidShine{to{left:140%}}
-    /* SLIDE FIX: har dot ka apna fixed slot (28px), active dot ka core khud pill ban jata hai — koi position math nahi, isliye kabhi do ke beech nahi ruk sakta */
-    .hero-dots{display:flex;align-items:center;margin-top:15px}
+    @keyframes liquidShine{from{transform:translateX(-160%)}to{transform:translateX(320%)}}
+    /* DOTS: launcher jaisa tight look — chhoti dots, active wali khud 28px pill ban jati hai. Koi bounce nahi, isliye hamesha apni jagah par settle hota hai */
+    .hero-dots{display:flex;gap:7px;margin-top:15px;align-items:center}
     .hero-dot{
-      width:28px;height:7px;display:flex;align-items:center;justify-content:center;
-      background:none;cursor:pointer;
+      width:7px;height:7px;flex:0 0 auto;border-radius:99px;background:rgba(255,255,255,.32);
+      cursor:pointer;
+      transition:width .22s cubic-bezier(.33,0,.2,1),background .2s ease,box-shadow .2s ease;
     }
-    .hero-dot::before{
-      content:'';display:block;width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.32);
-      transition:width .3s cubic-bezier(.22,1,.36,1),background .24s ease,box-shadow .24s ease;
-    }
-    .hero-dot.active::before{width:28px;background:var(--accent-1);box-shadow:0 0 12px rgba(var(--accent-rgb),.85)}
-    @media (prefers-reduced-motion:reduce){ .hero-dot::before{transition:none} }
+    .hero-dot.active{width:28px;background:var(--accent-1);box-shadow:0 0 12px rgba(var(--accent-rgb),.85)}
+    @media (prefers-reduced-motion:reduce){ .hero-dot{transition:none} }
 
     /* SECTIONS — FIXED SINGLE-LINE HEADER */
     .section-header{
@@ -1235,13 +1240,32 @@
       loadHomeData(activeSite.cat || 'trending', true, false);
     }
 
+    /* BACK BUTTON: overlay khula ho to phone ka back use band kare — warna body locked reh jata hai aur page freeze lagta hai */
+    let nkBackNav = false;
+    function nkPushOverlay(){
+      try{ if(!(history.state && history.state.nkOverlay)) history.pushState({ nkOverlay:true }, ''); }catch(e){}
+    }
+    function nkDropOverlay(){
+      if(nkBackNav) return;
+      if($('details-view').classList.contains('open') || $('seeall-view').classList.contains('open') || $('drawer').classList.contains('open')) return;
+      try{
+        if(history.state && history.state.nkOverlay){ nkBackNav = true; history.back(); setTimeout(()=>{ nkBackNav = false; }, 400); }
+      }catch(e){}
+    }
+    window.addEventListener('popstate', () => {
+      if($('details-view').classList.contains('open')){ closeDetails(); return; }
+      if($('seeall-view').classList.contains('open')){ closeSeeAll(); return; }
+      if($('drawer').classList.contains('open')){ closeDrawer(); return; }
+    });
+
     function openDrawer(){
       $('drawer').classList.add('open'); $('drawer-overlay').classList.add('active');
-      document.body.classList.add('locked'); renderProviders();
+      document.body.classList.add('locked'); renderProviders(); nkPushOverlay();
     }
     function closeDrawer(){
       $('drawer').classList.remove('open'); $('drawer-overlay').classList.remove('active');
       if(!$('seeall-view').classList.contains('open') && !$('details-view').classList.contains('open')) document.body.classList.remove('locked');
+      nkDropOverlay();
     }
 
     /* TOP SEARCH */
@@ -1418,7 +1442,7 @@
         if(document.visibilityState === 'visible'){
           loadHomeData(activeSite.cat || 'trending', true, true);
         }
-      }, 30000);
+      }, 180000);
     }
     document.addEventListener('visibilitychange', () => {
       if(document.visibilityState === 'visible') loadHomeData(activeSite.cat || 'trending', true, true);
@@ -1427,24 +1451,33 @@
     /* AUTO-ROAMING ROWS */
     function initAutoRoaming(){
       const rows = [$('list-recent'), $('list-movies'), $('list-series')];
+      /* scrollWidth/clientWidth sirf tab padho jab content badle — har tick par padhna layout cost hai */
+      const maxScroll = new Map();
+      const measure = () => rows.forEach(row => { if(row) maxScroll.set(row, Math.max(0, row.scrollWidth - row.clientWidth)); });
       rows.forEach(row => {
         if(!row) return;
-        row.addEventListener('touchstart', () => { roamingPauseUntil = Date.now() + 3500; }, { passive:true });
-        row.addEventListener('mousedown', () => { roamingPauseUntil = Date.now() + 3500; });
-        row.addEventListener('wheel', () => { roamingPauseUntil = Date.now() + 3500; }, { passive:true });
+        row.addEventListener('touchstart', () => { roamingPauseUntil = Date.now() + 4000; }, { passive:true });
+        row.addEventListener('mousedown', () => { roamingPauseUntil = Date.now() + 4000; });
+        row.addEventListener('wheel', () => { roamingPauseUntil = Date.now() + 4000; }, { passive:true });
+        try{ new MutationObserver(measure).observe(row, { childList:true }); }catch(e){}
       });
+      window.addEventListener('resize', measure);
+      measure();
       clearInterval(roamingTimer);
       roamingTimer = setInterval(() => {
         if(Date.now() < roamingPauseUntil) return;
+        if(document.visibilityState !== 'visible') return;
         if(!$('view-home').classList.contains('active')) return;
-        if($('details-view').classList.contains('open')) return;
+        if($('details-view').classList.contains('open') || $('drawer').classList.contains('open') || $('seeall-view').classList.contains('open')) return;
         rows.forEach(row => {
-          if(!row || row.scrollWidth <= row.clientWidth + 4) return;
-          row.scrollLeft += roamingDir * 0.72;
-          if(row.scrollLeft + row.clientWidth >= row.scrollWidth - 2) roamingDir = -1;
-          if(row.scrollLeft <= 2) roamingDir = 1;
+          if(!row) return;
+          const max = maxScroll.get(row) || 0;
+          if(max <= 4) return;
+          if(row.scrollLeft >= max - 2) roamingDir = -1;
+          else if(row.scrollLeft <= 2) roamingDir = 1;
+          row.scrollLeft += roamingDir * 0.7;
         });
-      }, 28);
+      }, 32);
     }
 
     function buildCardHTML(item, idx){
@@ -1456,7 +1489,7 @@
       return `
         <div class="card tap" data-open-title="${tEsc}" style="animation-delay:${Math.min(idx*25,220)}ms">
           <div class="card-img-wrap" style="background:${bg}">
-            <img src="${item.img || NO_IMG}" alt="" onerror="this.src='${NO_IMG}'">
+            <img src="${item.img || NO_IMG}" alt="" loading="lazy" decoding="async" onerror="this.src='${NO_IMG}'">
             <div class="card-initials">${initials}</div>
             <button class="card-save-btn ${isSaved?'saved':''}" type="button" data-save-title="${tEsc}" data-save-year="${item.year}" data-save-genre="${item.genre}" data-save-quality="${quality}" data-save-img="${item.img||''}">
               <svg class="ic" viewBox="0 0 24 24" fill="${isSaved?'currentColor':'none'}"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
@@ -1517,7 +1550,7 @@
           const q = normalizeQuality(m.quality);
           return `
           <div class="hero-slide-card ${cls}" data-hero-idx="${i}" data-hero-diff="${diff}" style="background:${gradForTitle(m.title)}">
-            <img src="${m.img || NO_IMG}" alt="" onerror="this.src='${NO_IMG}'">
+            <img src="${m.img || NO_IMG}" alt="" decoding="async" onerror="this.src='${NO_IMG}'">
             <div class="hero-initials">${getInitials(m.title)}</div>
             <span class="quality-badge">${q}</span>
             <span class="hero-rating-chip">${SVG_STAR} ${m.rating}</span>
@@ -1646,11 +1679,12 @@
       const saveLabel = $('det-save-label');
       if(saveLabel) saveLabel.innerText = isSaved ? 'Saved' : 'Save';
 
-      $('details-view').classList.add('open'); document.body.classList.add('locked');
+      $('details-view').classList.add('open'); document.body.classList.add('locked'); nkPushOverlay();
     }
     function closeDetails(){
       $('details-view').classList.remove('open');
       if(!$('drawer').classList.contains('open') && !$('seeall-view').classList.contains('open')) document.body.classList.remove('locked');
+      nkDropOverlay();
     }
     function setDetailQuality(q){
       if(!currentDetail) return;
@@ -1858,7 +1892,7 @@
       renderSeeAllFilterChips();
       const seeallEl = $('seeall-view');
       seeallEl.classList.remove('settled');
-      seeallEl.classList.add('open'); document.body.classList.add('locked');
+      seeallEl.classList.add('open'); document.body.classList.add('locked'); nkPushOverlay();
       seeallEl.addEventListener('transitionend', function onSeeallEnd(ev){
         if(ev.target !== seeallEl || ev.propertyName !== 'transform') return;
         if(seeallEl.classList.contains('open')) seeallEl.classList.add('settled');
@@ -1869,6 +1903,7 @@
       $('seeall-view').classList.remove('settled');
       $('seeall-view').classList.remove('open');
       if(!$('drawer').classList.contains('open') && !$('details-view').classList.contains('open')) document.body.classList.remove('locked');
+      nkDropOverlay();
     }
     function toggleSeeAllFilters(){ $('seeall-filter-shutter').classList.toggle('open'); }
     function renderSeeAllFilterChips(){
