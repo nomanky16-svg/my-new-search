@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>NK Flix</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="preconnect" href="https://api.themoviedb.org">
   <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta name="theme-color" content="#030812">
   <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="NK Flix">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -830,7 +833,7 @@
         </div>
       </div>
       <span id="setting-last-updated" style="display:block;margin-top:8px;color:#9deeff;font-weight:600;">Auto-updated just now</span>
-      <span style="display:block;margin-top:4px;color:#7f8fa6;font-size:11px;font-weight:600;">Build 2026-12-23 · v2</span>
+      <span style="display:block;margin-top:4px;color:#7f8fa6;font-size:11px;font-weight:600;">Build 2026-12-24 · domains checked</span>
       <button class="setting-btn" onclick="manualRefreshHome()">
         <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
         Refresh All Sections Now
@@ -986,21 +989,21 @@
 
     const defaultSites = [
       { name:"Source 01", label:"MovieLinkBD", base:"https://jqke4b.movielinkbd.cx", mirrors:["https://movielinkbd.cx"], path:"/search?q=", cat:"bengali", quality:"1080p", manual:false, salt:1 },
-      { name:"Source 02", label:"RogMovies", base:"https://rogmovies.beauty", mirrors:["https://rogmovies.beauty"], path:"/?s=", cat:"hindi", quality:"1080p", manual:false, salt:2 },
+      { name:"Source 02", label:"RogMovies", base:"https://rogmovies.hair", mirrors:["https://rogmovies.beauty"], path:"/search.html?q=", cat:"hindi", quality:"1080p", manual:false, salt:2 },
       { name:"Source 03", label:"YoMovies", base:"https://yomovies.org.im", mirrors:["https://yomovies.org.im"], path:"/?s=", cat:"bollywood", quality:"4K", manual:false, salt:3 },
       { name:"Source 04", label:"PRMovies", base:"https://prmovies.style", mirrors:["https://prmovies.style"], path:"/?s=", cat:"indian", quality:"1080p", manual:false, salt:4 },
-      { name:"Source 05", label:"Cinevood", base:"https://new3.cinevood.plus", mirrors:["https://cinevood.plus"], path:"/search.html?q=", cat:"hollywood", quality:"4K", manual:false, salt:5 },
-      { name:"Source 06", label:"HDPlay4u", base:"https://hdplay4u.tv", mirrors:["https://hdplay4u.tv"], path:"/?q=", cat:"action", quality:"1080p", manual:false, salt:6 },
+      { name:"Source 05", label:"Cinevood", base:"https://new4.cinevood.plus", mirrors:["https://new3.cinevood.plus","https://cinevood.plus"], path:"/search.html?q=", cat:"hollywood", quality:"4K", manual:false, salt:5 },
+      { name:"Source 06", label:"HDPlay4u", base:"https://hdplay4u.net", mirrors:["https://hdplay4u.tv"], path:"/?q=", cat:"action", quality:"1080p", manual:false, salt:6 },
       { name:"Source 07", label:"CinoTV", base:"https://www.cinotv.online", mirrors:["https://cinotv.online"], path:"/#/search/", cat:"kdrama", quality:"4K", manual:false, salt:7 },
       { name:"Source 08", label:"MwsGuy", base:"https://v4-mwsguy.blogspot.com", mirrors:["https://mwsguy.blogspot.com"], path:"/p/search.html#", cat:"series", quality:"1080p", manual:false, salt:8 },
-      { name:"Source 09", label:"HiStream", base:"https://histream.lol", mirrors:["https://histream.lol"], path:"/search?q=", cat:"scifi", quality:"4K", manual:false, salt:9 },
+      { name:"Source 09", label:"HiStream", base:"https://histream.app", mirrors:["https://histream.lol"], path:"/?s=", cat:"scifi", quality:"4K", manual:false, salt:9 },
       { name:"Source 10", label:"Ghostflix", base:"https://ghostflix.st", mirrors:["https://ghostflix.st"], path:"/browse?q=", cat:"horror", quality:"1080p", manual:false, salt:10 },
       { name:"Source 11", label:"Chillflix", base:"https://www.chillflix.lol", mirrors:["https://chillflix.lol"], path:"/search?q=", cat:"comedy", quality:"1080p", manual:false, salt:11 },
       { name:"Source 12", label:"FlyStream", base:"https://flystream.net", mirrors:["https://flystream.net"], path:"/search?q=", cat:"adventure", quality:"4K", manual:false, salt:12 },
       { name:"Source 13", label:"Zoryva X", base:"https://zoryva.me", mirrors:["https://zoryva.me"], path:"/search?q=", cat:"turkish", quality:"1080p", manual:false, salt:13 },
       { name:"Source 14", label:"CinemaOS", base:"https://cinemaos.me", mirrors:["https://cinemaos.me"], path:"/search?q=", cat:"crime", quality:"4K", manual:false, salt:14 },
       { name:"Source 15", label:"SonixHub", base:"https://sonixhub.net", mirrors:["https://sonixhub.net"], path:"/search?q=", cat:"drama", quality:"1080p", manual:false, salt:15 },
-      { name:"Source 16", label:"Yoflix", base:"https://yupflix.org", mirrors:["https://yupflix.org"], path:"/search?q=", cat:"anime", quality:"1080p", manual:false, salt:16 },
+      { name:"Source 16", label:"Yoflix", base:"https://yupflix.com", mirrors:["https://yupflix.org"], path:"/search?q=", cat:"anime", quality:"1080p", manual:false, salt:16 },
       { name:"Source 17", label:"Movy", base:"https://www.movy.sc", mirrors:["https://www.movy.sc"], path:"", cat:"top", quality:"4K", manual:true, salt:17 },
       { name:"Source 18", label:"Cinejoy", base:"https://cinejoy.pk", mirrors:["https://cinejoy.pk"], path:"/search?q=", cat:"romance", quality:"1080p", manual:false, salt:18 }
     ];
@@ -1314,10 +1317,10 @@
       saveSearchHistory(q);
       if(activeSite.manual || !activeSite.path){
         copyText(q);
-        window.open(activeSite.base, '_blank', 'noopener,noreferrer');
+        openExternal(activeSite.base);
         showToast(`Copied "${q}" — paste on ${activeSite.label||activeSite.name}`);
       } else {
-        window.open(buildSearchUrl(activeSite, q), '_blank', 'noopener,noreferrer');
+        openExternal(buildSearchUrl(activeSite, q));
         showToast(`Searching "${q}" on ${activeSite.label||activeSite.name}`);
       }
     }
@@ -1703,10 +1706,10 @@
       const title = currentDetail.title;
       if(activeSite.manual || !activeSite.path){
         navigator.clipboard?.writeText(title).catch(()=>{});
-        window.open(activeSite.base, '_blank', 'noopener,noreferrer');
+        openExternal(activeSite.base);
         showToast(`Copied "${title}" — paste on ${activeSite.label||activeSite.name}`);
       } else {
-        window.open(buildSearchUrl(activeSite, title), '_blank', 'noopener,noreferrer');
+        openExternal(buildSearchUrl(activeSite, title));
         showToast(`Opening on ${activeSite.label||activeSite.name}...`);
       }
     }
@@ -1822,6 +1825,30 @@
         el.addEventListener('mouseup', cancel);
         el.addEventListener('mouseleave', cancel);
       });
+    }
+
+    /* EXTERNAL LINKS: installed app me bhi link phone ke default browser me khule (app ke andar nahi) */
+    function buildIntentUrl(url){
+      const u = new URL(url, location.href);
+      const rest = u.host + u.pathname + u.search + u.hash;
+      return 'intent://' + rest + '#Intent;scheme=' + u.protocol.replace(':','') +
+        ';action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE' +
+        ';S.browser_fallback_url=' + encodeURIComponent(u.href) + ';end';
+    }
+    function openExternal(url){
+      if(!url) return;
+      const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      if(standalone && isAndroid){
+        try{ window.location.href = buildIntentUrl(url); return; }catch(e){}
+      }
+      const w = window.open(url, '_blank', 'noopener,noreferrer');
+      if(w) try{ w.opener = null; }catch(e){}
+    }
+
+    /* PWA: installable app + offline shell + updates */
+    if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')){
+      window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js', { scope:'./' }).catch(()=>{}); });
     }
 
     /* GLOBAL CLICK */
@@ -2185,10 +2212,10 @@
       if(s.manual || !s.path){
         if(!q){ showToast('Type a movie name first'); return; }
         copyText(q);
-        window.open(s.base, '_blank', 'noopener,noreferrer');
+        openExternal(s.base);
         showToast(`Copied "${q}" — paste on ${s.label||s.name}`);
       } else {
-        window.open(buildSearchUrl(s, q), '_blank', 'noopener,noreferrer');
+        openExternal(buildSearchUrl(s, q));
         showToast(`Searching "${q}" on ${s.label||s.name}`);
       }
     }
