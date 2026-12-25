@@ -1,30 +1,38 @@
 name: Liquid Glass Pro Auto Bot
+
 on:
   schedule:
     - cron: '0 */1 * * *'
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   update-domains:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
       - name: Check redirects and update domains
         run: |
-          python3 -c "
+          python3 - <<'PY'
           import json, urllib.request, urllib.parse
+
           with open('domains.json', 'r') as f:
               sites = json.load(f)
+
           updated = False
           headers = {'User-Agent': 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36'}
+
           for site in sites:
               urls_to_try = [site['base']]
               if '://www.' in site['base']:
                   urls_to_try.append(site['base'].replace('://www.', '://'))
               else:
                   urls_to_try.append(site['base'].replace('://', '://www.'))
+
               for test_url in urls_to_try:
                   try:
                       req = urllib.request.Request(test_url, headers=headers)
@@ -38,10 +46,12 @@ jobs:
                               break
                   except Exception:
                       pass
+
           if updated:
               with open('domains.json', 'w') as f:
                   json.dump(sites, f, indent=2)
-          "
+          PY
+
       - name: Commit updated domains
         run: |
           git config user.name "Auto Domain Bot"
