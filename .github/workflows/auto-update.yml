@@ -15,23 +15,58 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Locate domains.json
+        run: |
+          echo "Current directory:"
+          pwd
+          echo "Files in root:"
+          ls -la
+          echo "Searching domains.json..."
+          find . -maxdepth 4 -name "domains.json" -print
+
       - name: Check redirects and update domains
         run: |
           python3 - <<'PY'
-          import json, urllib.request, urllib.parse
+          import json, urllib.request, urllib.parse, os, sys
 
-          with open('domains.json', 'r') as f:
+          target_name = "domains.json"
+          target_path = None
+
+          # 1. Root me direct check
+          if os.path.isfile(target_name):
+              target_path = os.path.abspath(target_name)
+          else:
+              # 2. Poore repo me search
+              for root, dirs, files in os.walk("."):
+                  # .git folder skip karo
+                  if ".git" in root.split(os.sep):
+                      continue
+                  if target_name in files:
+                      target_path = os.path.abspath(os.path.join(root, target_name))
+                      break
+
+          if not target_path:
+              print("ERROR: domains.json kisi bhi folder me nahi mili!")
+              sys.exit(1)
+
+          print(f"Found domains.json at: {target_path}")
+
+          with open(target_path, "r", encoding="utf-8") as f:
               sites = json.load(f)
 
           updated = False
-          headers = {'User-Agent': 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36'}
+          headers = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36"}
 
           for site in sites:
-              urls_to_try = [site['base']]
-              if '://www.' in site['base']:
-                  urls_to_try.append(site['base'].replace('://www.', '://'))
+              base = site.get("base", "").rstrip("/")
+              if not base:
+                  continue
+
+              urls_to_try = [base]
+              if "://www." in base:
+                  urls_to_try.append(base.replace("://www.", "://"))
               else:
-                  urls_to_try.append(site['base'].replace('://', '://www.'))
+                  urls_to_try.append(base.replace("://", "://www."))
 
               for test_url in urls_to_try:
                   try:
@@ -39,22 +74,36 @@ jobs:
                       with urllib.request.urlopen(req, timeout=15) as resp:
                           final_url = resp.geturl()
                           parsed = urllib.parse.urlparse(final_url)
-                          new_base = f'{parsed.scheme}://{parsed.netloc}'
-                          if new_base != site['base'].rstrip('/') and parsed.netloc and 'cloudflare' not in parsed.netloc:
-                              site['base'] = new_base + '/'
+                          new_base = f"{parsed.scheme}://{parsed.netloc}"
+                          if (
+                              new_base != base
+                              and parsed.netloc
+                              and "cloudflare" not in parsed.netloc.lower()
+                          ):
+                              print(f"Updated: {base} -> {new_base}")
+                              site["base"] = new_base + "/"
                               updated = True
                               break
-                  except Exception:
-                      pass
+                  except Exception as e:
+                      print(f"Skip {test_url}: {e}")
 
           if updated:
-              with open('domains.json', 'w') as f:
-                  json.dump(sites, f, indent=2)
+              with open(target_path, "w", encoding="utf-8") as f:
+                  json.dump(sites, f, indent=2, ensure_ascii=False)
+              print("domains.json updated successfully.")
+          else:
+              print("No domain changes found.")
           PY
 
       - name: Commit updated domains
         run: |
           git config user.name "Auto Domain Bot"
           git config user.email "bot@github.com"
-          git add domains.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update domains" && git push)
+          git add -A
+          if git diff --quiet && git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Auto-update domains"
+            git push
+            echo "Changes pushed."
+          fi
